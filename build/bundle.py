@@ -11,6 +11,7 @@ for f in re.findall(r'<script src="([^"]+)"',s):
     if f=='links.js':t='window.SCN='+json.dumps(SCN)+';'+t
     s=s.replace(f'<script src="{f}"></script>','<script>'+t+'</script>')
 s=s.replace('href="collection.html"','href="https://adminmrobo.github.io/drawing_lab_engine_part01/collection.html"')
+s=re.sub(r'value="(index\.?\w*\.html)"',r'value="https://adminmrobo.github.io/drawing_lab_engine_part01/\1"',s)
 open('/home/claude/out/lab_drawing_doll.html','w').write(s)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:

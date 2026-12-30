@@ -1,7 +1,7 @@
 """총집편: 각 편의 원리를 일곱 캐릭터 인형으로 보여 주는 그림과, 그 화면을 여는 주소를 만든다"""
 from playwright.sync_api import sync_playwright
 from PIL import Image
-import io,base64,json,os,html
+import io,base64,json,os,html,re,sys
 A='adminmrobo-structure_first_drawing_lab';W=['haru','moa','sia','teacher','x1','x2','x3']
 # 주소, 표시, 제목, 배우는 것, 인형으로 볼 것, 상태(자세, 옆, 위아래, 거리, 범위, 보기 방식, 표정, 세기)
 G=[('구조와 옷',[
@@ -31,34 +31,49 @@ G=[('구조와 옷',[
  ('drawing_lab_16','16편','실사에 가까운 애니 특강','셀 애니와 실사풍 애니의 빛, 윤곽, 질감을 비교합니다.','화풍만 바꿔 그려 볼 밑그림(인형은 셀 애니풍만 보여 줍니다)',('leanwall',25,0,3,'full',0)),
  ('drawing_lab_prompt_design_00','프롬프트 0','프롬프트 설계 연구실','그림 한 장을 일곱 갈래로 읽고 문장으로 조립합니다.','인물, 옷, 자세, 표정, 카메라를 나누어 적을 장면',('hammer',30,5,3,'full',0)),
  ('fruitfly-lab-expressions','라이브러리','표정 라이브러리','캐릭터의 표정 24가지를 모았습니다.','윙크',('stand',0,0,1.2,'face',0,'E10'))])]
-os.makedirs('collect',exist_ok=True);H={};T=[]
-with sync_playwright() as p:
-    b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/index.html');g.wait_for_timeout(1800);NM=g.evaluate("Object.keys(CASTS).map(k=>[k,CASTS[k].n])")
-    for w in W:
-        if w!='haru':g.evaluate("w=>VIEW.setWho(w)",w);g.wait_for_timeout(3500)
-        for _,L in G:
-            for a in L:
-                s=a[5];s=s+(None,100)[len(s)-6:] if len(s)<8 else s
-                r=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);V.own=false;document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
-                 if(ex){const x=FACES[V.who].filter(f=>f.id===ex)[0];V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(x.v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':m===3?'wear':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[480,720]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",list(s))
-                im=Image.open(io.BytesIO(base64.b64decode(r[1].split(',')[1]))).convert('RGB').resize((200,300) if s[4]=='full' else (240,240),Image.LANCZOS);f=f"collect/{a[0].replace('adminmrobo-','')}_{w}.webp";im.save(f,quality=78,method=6);H[a[0],w]=(r[0],f,im.size)
-E_=html.escape;o=''
-for t,L in G:
-    o+=f'<section><h2>{t}</h2>\n'
-    for a in L:
-        o+=f'<article class="ep"><div class="t"><p class="no">{a[1]}</p><h3>{a[2]}</h3><p>{a[3]}</p><p class="see"><b>인형으로 볼 것</b> {a[4]}</p><a class="go" href="https://adminmrobo.github.io/{a[0]}/">이 편 읽기</a></div><div class="row">'
-        for w,n in NM:
-            h,f,z=H[a[0],w];o+=f'<a href="index.html{h}" title="{n} 인형으로 열기"><img src="{f}" width="{z[0]}" height="{z[1]}" loading="lazy" alt="{E_(n)} 인형, {E_(a[4])}"><span>{n.replace('(','<br>(')}</span></a>'
-        o+='</div></article>\n'
-    o+='</section>\n'
-n=sum(len(L) for _,L in G)
-P=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>캐릭터 엔진 총집편 — 그림 강의 {n}편을 일곱 인형으로</title><meta name="description" content="구조 먼저 그리기 연구실 {n}편의 원리를 입체 인형 일곱 명으로 보고, 같은 장면을 바로 움직여 봅니다"><meta property="og:title" content="캐릭터 엔진 총집편"><meta property="og:description" content="그림 강의 {n}편의 원리를 일곱 인형으로 보고 직접 움직여 봅니다"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_engine_part01/og.png"><meta name="twitter:card" content="summary_large_image">
+def shoot():
+    os.makedirs('collect',exist_ok=True);H={};T=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/index.html');g.wait_for_timeout(1800);NM=g.evaluate("Object.keys(CASTS).map(k=>[k,CASTS[k].n])")
+        for w in W:
+            if w!='haru':g.evaluate("w=>VIEW.setWho(w)",w);g.wait_for_timeout(3500)
+            for _,L in G:
+                for a in L:
+                    s=a[5];s=s+(None,100)[len(s)-6:] if len(s)<8 else s
+                    r=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);V.own=false;document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
+                     if(ex){const x=FACES[V.who].filter(f=>f.id===ex)[0];V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(x.v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':m===3?'wear':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[480,720]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",list(s))
+                    im=Image.open(io.BytesIO(base64.b64decode(r[1].split(',')[1]))).convert('RGB').resize((200,300) if s[4]=='full' else (240,240),Image.LANCZOS);f=f"collect/{a[0].replace('adminmrobo-','')}_{w}.webp";im.save(f,quality=78,method=6);H[a[0],w]=(r[0],f,im.size)
+    json.dump([[v[1],v] for v in H.values()],open('collect/data.json','w'))
+E_=html.escape
+def page(l,NM):
+    import i18n
+    ko=l=='ko';K=(lambda x:x) if ko else (lambda x:i18n.BK[l][x]);C=(lambda x:x) if ko else (lambda x:i18n.D[l][x]);H=dict(json.load(open('collect/data.json')));x='' if ko else f'.{l}'
+    def no(s):
+        if ko or s in i18n.BK[l]:return K(s)
+        k=re.search(r'\d+',s)[0];return {'그리기 1편':{'en':'Drawing Lab 1','zh':'绘画 研究室1','ja':'描く 1編','uz':'Rasm, 1-laboratoriya','ru':'Рисование, лаб. 1','vi':'Vẽ, Bài 1'},'프롬프트 0':{'en':'Prompt Lab 0','zh':'提示词 0','ja':'プロンプト 0','uz':'Prompt 0','ru':'Промпт 0','vi':'Câu lệnh 0'}}[s][l] if not re.fullmatch(r'\d+편',s) else i18n.ref(s,l)
+    o='';n=sum(len(L) for _,L in G)
+    for t,L in G:
+        o+=f'<section><h2>{K(t)}</h2>\n'
+        for a in L:
+            u=a[0]+'/' if ko else i18n.url(a[0]+'/',l)
+            o+=f'<article class="ep"><div class="t"><p class="no">{no(a[1])}</p><h3>{K(a[2])}</h3><p>{K(a[3])}</p><p class="see"><b>{K("인형으로 볼 것")}</b> {K(a[4])}</p><a class="go" href="https://adminmrobo.github.io/{u}">{K("이 편 읽기")}</a></div><div class="row">'
+            for w,q in NM:
+                h,f,z=H[f"collect/{a[0].replace('adminmrobo-','')}_{w}.webp"];q=C(q);br=q.replace('（','<br>（').replace(' (','(').replace('(','<br>(')
+                o+=f'<a href="index{x}.html{h}" title="{E_(K("%s 인형으로 열기").replace("%s",q))}"><img src="{f}" width="{z[0]}" height="{z[1]}" loading="lazy" alt="{E_(K("%s 인형, ").replace("%s",q)+K(a[4]))}"><span>{br}</span></a>'
+            o+='</div></article>\n'
+        o+='</section>\n'
+    N=lambda k:K(k).replace('%d',str(n));T=K('캐릭터 엔진 총집편')
+    P=f'''<!doctype html><html lang="{'ko' if ko else i18n.HL.get(l,l)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T} — {N("그림 강의 %d편을 일곱 인형으로")}</title><meta name="description" content="{E_(N("구조 먼저 그리기 연구실 %d편의 원리를 입체 인형 일곱 명으로 보고, 같은 장면을 바로 움직여 봅니다"))}"><meta property="og:title" content="{T}"><meta property="og:description" content="{E_(N("그림 강의 %d편을 일곱 인형으로"))}"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_engine_part01/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{{--ink:#26283e;--sub:#5b6078;--line:#dfe2ec;--ac:#26366f}}*{{box-sizing:border-box}}body{{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}}main,footer{{max-width:1240px;margin:0 auto;padding:24px 20px}}h1{{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0}}h2{{font-size:25px;margin:44px 0 6px}}h3{{font-size:20px;margin:0}}p{{margin:4px 0}}a{{color:#2f4b9c}}.by,.no,footer{{color:var(--sub);font-size:15px}}.start{{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:16px 0}}.start ul{{margin:0;padding-left:20px}}
 .ep{{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;padding:20px 0;border-top:1px solid var(--line);align-items:center}}.see{{font-size:15.5px}}.see b{{color:var(--ac)}}.go{{display:inline-flex;align-items:center;min-height:42px;padding:4px 16px;margin-top:8px;border-radius:7px;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:15px}}
 .row{{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}}.row a{{display:flex;flex-direction:column;text-decoration:none;color:var(--sub);font-size:12.5px;line-height:1.35;text-align:center;border:1px solid transparent;border-radius:7px;padding:4px}}.row a:hover,.row a:focus-visible{{border-color:var(--ac);color:var(--ac)}}.row img{{width:100%;height:auto;display:block}}.row span{{margin-top:4px}}
 @media(max-width:900px){{.ep{{grid-template-columns:minmax(0,1fr);gap:10px}}}}@media(max-width:560px){{.row{{grid-template-columns:repeat(4,minmax(0,1fr))}}}}
-</style></head><body><main id="top"><h1>캐릭터 엔진 총집편<br>그림 강의 {n}편을 일곱 인형으로</h1><p class="by">글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · <a href="index.html">캐릭터 엔진 1부로</a></p>
-<div class="start" id="start"><b>처음 오신 분께</b><ul><li><b>무엇을</b> 「구조 먼저 그리기 연구실」 강의와 자료 {n}편을 한자리에 모으고, 편마다 배우는 것을 입체 인형으로 보여 줍니다.</li><li><b>왜</b> 같은 원리를 일곱 캐릭터로 나란히 보면, 사람마다 달라지는 것과 그대로인 것이 보입니다.</li><li><b>어떻게</b> 인형을 누르면 그 장면이 그대로 열립니다. 자세와 카메라를 바꿔 본 다음 그 편을 읽어 보세요.</li></ul></div>
-{o}</main><footer>인형 그림은 모두 캐릭터 엔진으로 만들었습니다. 각 편의 원자료와 출처는 그 편의 바닥글에 있습니다. 캐릭터 저작권: 안상선. 캐릭터는 모두 성인입니다.</footer></body></html>'''
-open('collection.html','w').write(P);print(n,len(P)//1024,'KB',sum(os.path.getsize('collect/'+f) for f in os.listdir('collect'))//1024,'KB')
+</style></head><body><main id="top"><h1>{T}<br>{N("그림 강의 %d편을 일곱 인형으로")}</h1><p class="by">{K("글 안상선 ((주)M-Robo 대표)")} · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">{K("저자 소개")}</a> · <a href="index{x}.html">{K("캐릭터 엔진 1부로")}</a></p>
+<div class="start" id="start"><b>{K("처음 오신 분께")}</b><ul><li><b>{K("무엇을")}</b> {N("「구조 먼저 그리기 연구실」 강의와 자료 %d편을 한자리에 모으고, 편마다 배우는 것을 입체 인형으로 보여 줍니다.")}</li><li><b>{K("왜")}</b> {K("같은 원리를 일곱 캐릭터로 나란히 보면, 사람마다 달라지는 것과 그대로인 것이 보입니다.")}</li><li><b>{K("어떻게")}</b> {K("인형을 누르면 그 장면이 그대로 열립니다. 자세와 카메라를 바꿔 본 다음 그 편을 읽어 보세요.")}</li></ul></div>
+{o}</main><footer>{K("인형 그림은 모두 캐릭터 엔진으로 만들었습니다. 각 편의 원자료와 출처는 그 편의 바닥글에 있습니다. 캐릭터 저작권: 안상선. 캐릭터는 모두 성인입니다.")}</footer></body></html>'''
+    open(f'collection{x}.html','w').write(i18n.head(P if ko else i18n.face(P,l),l,'collection'));print(l,len(P)//1024,'KB')
+if __name__=='__main__':
+    if 'shoot' in sys.argv:shoot()
+    NM=list(zip(W,['캐릭터1(하루)','캐릭터2(모아)','캐릭터3(시아)','캐릭터4(작화선생)','캐릭터5(X1)','캐릭터6(X2)','캐릭터7(X3)']))
+    for l in['ko','en','zh','ja','uz','ru','vi']:page(l,NM)
