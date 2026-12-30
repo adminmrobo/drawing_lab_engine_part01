@@ -41,12 +41,19 @@ SIA={'E09':(None,dict(gx=.6,gy=.45,ba=.4,bt=-.2,mw=.6,mc=.1,mx=.2,hr=6)),'E10':(
  'E06':(None,dict(ol=.7,o_r=.7,gx=.65,bt=.7,bh=-.3,mo=.25,mw=.8,mc=-.8,ht=22)),'E16':('a proud calm face, warm eyes looking at the viewer, closed-mouth satisfied smile, head slightly turned',dict(ol=.9,o_r=.9,ll=.2,bh=.2,mw=1.05,mc=1,bl=.5,hr=-6)),
  'E18':(None,dict(ol=.8,o_r=.8,gx=.7,bt=.6,bh=-.2,mw=.45,mc=-.6,wv=.4,bl=.5,ht=-22)),'E20':('a comic awkward face, half-lidded blank eyes with square dark irises, flat mouth',dict(ol=.55,o_r=.55,bt=-.3,bh=.1,mw=.6,mc=-.2)),
  'E17':(None,dict(ol=.22,o_r=.22,ar=-.8,bt=-.25,mo=.55,mw=.65,mc=0,te=.3,bl=.4,hr=6,hn=4))}
+TEA={'E07':(None,dict(ol=.9,o_r=.9,bh=.15,mo=.35,mw=.85,mc=.6)),'E08':(None,dict(ol=.85,o_r=.85,ll=.2,bh=.1,mw=1,mc=.85,bl=.15)),
+ 'E09':(None,dict(ol=.9,o_r=.9,gx=-.6,gy=.45,ba=.35,bt=-.3,mw=.5,mc=-.6)),'E10':('a confident smile with a playful wink of her left eye',dict(ol=0,ar=.9,ll=.1,bh=.1,mw=1,mc=.9,bl=.25,hr=4)),
+ 'E13':('a calm neutral face, relaxed eyebrows, narrow mature eyes looking at the viewer, closed straight mouth',dict(mw=.85,mc=.1)),
+ 'E14':(None,dict(ol=.8,o_r=.8,gx=.6,bt=-.55,bh=.1,mo=.3,mw=1.05,mc=.8,bl=.6,ht=8)),'E16':('a proud calm face, narrow knowing eyes, one corner of the closed mouth lifted in a smirk',dict(ol=.7,o_r=.7,ll=.15,bh=.1,ba=.3,mw=.95,mc=.85,mx=.2,hr=5)),
+ 'E17':(None,dict(ol=0,o_r=0,ar=-.6,bt=-.5,bh=.1,mo=.6,mw=.6,mc=0,te=.25,hr=6)),'E18':(None,dict(ol=.65,o_r=.65,gx=-.6,bt=.65,bh=-.3,mw=.45,mc=-.5,wv=.3,ht=-14)),
+ 'E20':('a deadpan awkward face, half-lidded eyes, slightly downturned closed mouth',dict(ol=.5,o_r=.5,bt=-.3,bh=.05,mw=.75,mc=-.4)),'E19':(None,dict(ol=1.15,o_r=1.15,ir=.9,sp=1,bh=.6,mo=.75,mw=1.05,mc=.9,bl=.35)),
+ 'E21':(None,dict(ol=0,o_r=0,ar=-.6,bt=-1,bh=.2,mo=.8,mw=1.05,mc=-.7,wv=.3,te=1,bl=.3))}
 ALL={}
-for who,U in(('haru',{}),('moa',MOA),('sia',SIA)):
+for who,U in(('haru',{}),('moa',MOA),('sia',SIA),('teacher',TEA)):
     D=[];os.makedirs(f'faces/{who}',exist_ok=True)
     for i,s,n,en,v,u,t in E:
         m=Image.open(f'/home/claude/ext_ab/fruitfly-lab-expressions/images/{who}/{i}_{s}.png').convert('RGB')
-        if who!='haru':m=m.crop((0,0,452,452))   # 오른쪽 끝의 옆 그림 조각과 검은 띠를 뺀다
+        if who in('moa','sia'):m=m.crop((0,0,452,452))   # 오른쪽 끝의 옆 그림 조각과 검은 띠를 뺀다
         w=min(m.size);x=(m.width-w)//2;m=m.crop((x,0,x+w,w)).resize((400,400),Image.LANCZOS);m.save(f'faces/{who}/{i}.webp',quality=78,method=6)
         if i in U:en=U[i][0] or en;v=U[i][1]
         v={('or' if k=='o_r' else k):a for k,a in v.items()};D.append(dict(id=i,n=n,en=en,v=v,u=u,t=t))

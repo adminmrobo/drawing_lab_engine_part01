@@ -85,7 +85,8 @@ def cardigan(P):
     d=smax(d,78.6-y,.5);d=d-.3*clip((82.4-y)/1.,0,1);d=w3.collar(P,d,(6.8,7.4,9.6),(0,132.4,3.));d=np.maximum(d,-(d+1.3));w=2.+4.4*clip((118-y)/39,0,1)**.8;return np.where(P[...,2]>1,smax(d,w-abs(P[...,0]),.3),d)
 def bowtie(P):
     q=P-np.array((0,125.6,7.4),np.float32);Q=np.stack([abs(q[...,0]),q[...,1]-.0,(q[...,2]-.22*q[...,1]*-1)*1.5],-1);d=cone(Q,(0,0,.4),(.01,0,.4),1.05,1.05);w=sm(cone(Q,(.4,0,0),(4.2,1.,0),.7,1.75),cone(Q,(.4,0,0),(4.2,-1.,0),.7,1.75),1.);d=sm(d,w,.3);return sm(d,smax(chain(Q,[(.4,-.6,0),(1.5,-3.2,.4),(2.3,-5.6,.8)],[.6,1.,1.15],.2),-5.4-q[...,1],.3),.3)*.7
-CAST={'sia':dict(K=6.12,w=(46.4,82.),tor=(.89,.925,.975,.985),armk=.965,inn=0.),
+CAST={'teacher':dict(K=6.14,w=(46.6,82.),tor=(.93,.96,.99,1.),armk=.985,inn=-.1),
+ 'sia':dict(K=6.12,w=(46.4,82.),tor=(.89,.925,.975,.985),armk=.965,inn=0.),
  'moa':dict(K=6.01,w=(46.6,81.2),tor=(.95,.955,.985,1.),armk=.98,inn=-.25)}
 def build(who):
     global MS
@@ -104,11 +105,17 @@ def build(who):
         M['hairL']=mesh(lambda P:sa.sia_hair(P)+.00137,(-18,84,-19),(18,163,17),.52);W['hairL']=sa.sia_hair(M['hairL'][0],True);M['ear']=mesh(sa.ear,(-12,138,-4),(12,149,4),.22);M['drop']=mesh(sa.earring,(-11,135,-1.5),(11,143,2.5),.15)
         for k in('hairS','dress'):G.pop(k,None)
         G.update(maidb=(sa.longdress,(-46,22,-22),(46,134,22),.9),apron=(sa.apron,(-24,33,-24),(24,133,22),.62),trim=(sa.trim,(-46,88,-12),(46,133,13),.42),tie=(bowtie,(-8,117,2),(8,131,13),.28),loafers=(lambda P:w3.shoe(P,7.6),(-19,-1,-9),(19,9,18),.42))
+    if who=='teacher':
+        import teacher3d as te
+        M['head']=mesh(lambda P:te.face(P,B),(-10,131,-11),(10,161,12),.34)
+        M['hairL']=mesh(lambda P:te.hair(P)+.00137,(-15,131,-16),(15,163,14),.42);W['hairL']=te.hair(M['hairL'][0],True);M['ear']=mesh(__import__('sia3d').ear,(-12,138,-4),(12,149,4),.22);M['pencil']=mesh(te.pencil,(8,143,-5),(14,151,6.5),.14);W['pencil']=te.pencil_w(M['pencil'][0])
+        for k in('hairS','dress','blouse'):G.pop(k,None)
+        G.update(shirt=(te.shirt,(-46,88,-13),(46,135,16),.62),slacks=(te.slacks,(-19,7,-13),(19,102,13),.72),loafers=(lambda P:w3.shoe(P,7.6),(-19,-1,-9),(19,9,18),.42))
     for k,(f,lo,hi,h) in G.items():M[k]=mesh(f,lo,hi,h)
     for k,(v,n,t) in M.items():
         e=np.max([np.linalg.norm(v[t[:,i]]-v[t[:,(i+1)%3]],axis=1) for i in range(3)],0);(e>3).any() and print(k,'긴 삼각형',(e>3).sum());M[k]=(v,n,t[e<3.])   # 엉뚱하게 이어진 긴 삼각형 버리기
     for k in M:
-        if k not in W and k not in('head','hand','fist','open','foot','band','ribbon','tie','ear','drop'):W[k]=clip(body(M[k][0],B)[0]/6,0,1)
+        if k not in W and k not in('head','hand','fist','open','foot','band','ribbon','tie','ear','drop','pencil'):W[k]=clip(body(M[k][0],B)[0]/6,0,1)
         assert len(M[k][0])<65536,(k,len(M[k][0]))
     np.savez(f'{who}_all.npz',**{'w_'+k:v for k,v in W.items()},**{k+s:a for k,v in M.items() for s,a in zip(('_v','_n','_t'),v)});print({k:len(v[0]) for k,v in M.items()})
     import json;c1=min(B['leg']);json.dump(dict(ank=(c1[1]+c1[2])/2,knee=float(np.mean([r for r in [(q[1]+q[2])/2 for q in B['leg'] if 44<q[0]<54]])),w=c['w'],arm=[list(map(float,p)) for p in B['arm']]),open(f'{who}_rig.json','w'));print(open(f'{who}_rig.json').read())

@@ -7,7 +7,7 @@ var R={hip:[7.4,84,-.4],knee:[7.6,48.5,-.8],ank:[9.65,8.5,-1.2],sh:[12.1,124.6,-
 var UA=nz(sub(R.el,R.sh)),LUA=Math.hypot.apply(0,sub(R.el,R.sh)),FA=nz(sub(R.wr,R.el)),LFA=Math.hypot.apply(0,sub(R.wr,R.el)),TH=nz(sub(R.knee,R.hip)),SH=nz(sub(R.ank,R.knee));
 /* 식구마다 다른 관절 자리. wy는 무릎과 고관절의 높이 */
 function wy(y){var a=R.knee[1],b=R.hip[1];return y<8.5?y:y<48.5?8.5+(y-8.5)*(a-8.5)/40:y<84?a+(y-48.5)*(b-a)/35.5:y<131?b+(y-84)*(131-b)/47:y}
-function use(c){R.hip=[7.4,c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
+var bob=false;function use(c){bob=c.ey>0;R.hip=[7.4,c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
 function m3(v,p){return [v[0]*p[0]+v[1]*p[1]+v[2]*p[2],v[3]*p[0]+v[4]*p[1]+v[5]*p[2],v[6]*p[0]+v[7]*p[1]+v[8]*p[2]]}
 function mm(a,b){var o=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++)o.push(a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j]);return o}
 function basis(l,u,f){return [l[0],u[0],f[0],l[1],u[1],f[1],l[2],u[2],f[2]]}
@@ -41,15 +41,15 @@ function place(o,opt){var M=[],J={},b=o.bones;function set(i,m,rest,to){M[i]=[m,
  var F=new Float32Array(16*12);M.forEach(function(m,i){for(var r=0;r<3;r++){F[i*12+r*4]=m[0][3*r];F[i*12+r*4+1]=m[0][3*r+1];F[i*12+r*4+2]=m[0][3*r+2];F[i*12+r*4+3]=m[1][r]}});
  return {M:F,J:J,look:o.N.f,wind:wd,hand:o.hand,air:(o.air||0)*H}}
 function ss(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
-var EX={body:0,tee:1,sport:0,blouse:2,dress:1,hoodie:2,labcoat:3.4,coat:3.6,cardigan:3,maid:1.4,maidb:2,apron:2.6,trim:2.6},LOW={skirt:[8,.92,0],dress:[8,.92,0],labcoat:[9,.8,0],coat:[9,.8,0],cardigan:[8,.8,0],maid:[9,.92,.8],maidb:[10,.92,.85],apron:[10,.92,.85]};
+var EX={body:0,tee:1,sport:0,blouse:2,dress:1,hoodie:2,labcoat:3.4,coat:3.6,cardigan:3,maid:1.4,maidb:2,apron:2.6,trim:2.6,shirt:2.2},LOW={skirt:[8,.92,0],dress:[8,.92,0],labcoat:[9,.8,0],coat:[9,.8,0],cardigan:[8,.8,0],maid:[9,.92,.8],maidb:[10,.92,.85],apron:[10,.92,.85]};
 /* 꼭짓점 하나가 따라갈 뼈 네 개와 몫 */
 function weights(k,p,n){var I=new Uint8Array(n*4),W=new Uint8Array(n*4),q=[],D=[0,1,2,0];
  for(var i=0;i<n;i++){var x=p[3*i]/150,y=p[3*i+1]/150,z=p[3*i+2]/150,ax=Math.abs(x),L=x>=0,w=new Float32Array(16),j;
   if(k==='hand'||k==='fist'||k==='open')w[L?5:8]=1;
   else if(k==='foot'||k==='sneaker'||k==='boots'||k==='loafers'){var f=1-ss(6.5,11.5,y),s2=k==='boots'?1:1;w[L?11:14]=f;w[L?10:13]=1-f}
-  else if(k==='band'||k==='ribbon'||k==='ear'||k==='drop')w[2]=1;
+  else if(k==='band'||k==='ribbon'||k==='ear'||k==='drop'||k==='pencil')w[2]=1;
   else if(k==='head'){var nk=Math.hypot(x,z+1.5)<4.9?ss(129,138.5,y):1;w[2]=nk;w[1]=1-nk}
-  else if(k==='hairL'||k==='hairS'){var h=ss(k==='hairL'?126:120,144,y);if(z>-1&&y>139)h=Math.max(h,.8);w[2]=h;w[15]=1-h}
+  else if(k==='hairL'||k==='hairS'){var h=ss(k==='hairL'?(bob?112:126):120,bob?138:144,y);if(z>-1&&y>139)h=Math.max(h,.8);w[2]=h;w[15]=1-h}
   else if(k==='scarf'){var c=ss(127,134,y)*.5;w[2]=c;w[1]=1-c}
   else{var arm=0,s0=0;if(EX[k]!=null&&ax>8.5&&y>80){var dx=ax-R.sh[0],dy=y-R.sh[1],dz=z-R.sh[2];s0=dx*UA[0]+dy*UA[1]+dz*UA[2];var d=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-s0*s0)),g=EX[k],far=ss(9,17,s0);arm=ss(-4,5,s0)*(1-ss(3.3+g*.7+far*(1.3+g*.3),5.6+g*.9+far*(2.8+g*.1),d));if(k==='sport')arm*=.4}
    var body=1-arm;if(arm>0){var e=ss(LUA-3,LUA+3,s0);w[L?3:6]=arm*(1-e);w[L?4:7]=arm*e}
@@ -58,5 +58,5 @@ function weights(k,p,n){var I=new Uint8Array(n*4),W=new Uint8Array(n*4),q=[],D=[
    [[9,lr],[12,1-lr]].forEach(function(a){var u=t*a[1];w[a[0]]+=u*(1-kn);w[a[0]+1]+=u*kn*(1-fo);w[a[0]+2]+=u*kn*fo})}
   for(j=0;j<4;j++){var b=0;for(var m=1;m<16;m++)if(w[m]>w[b])b=m;q[j]=[b,Math.max(0,w[b])];w[b]=-1}var S=q[0][1]+q[1][1]+q[2][1]+q[3][1]||1,sum=0;for(j=3;j>=0;j--){I[4*i+j]=q[j][0];var z1=j?Math.round(q[j][1]/S*255):255-sum;W[4*i+j]=z1;sum+=z1}}
  return [I,W]}
-G.RIG={use:use,place:place,weights:weights,solve:function(k){return P3.solve(POSES[k])},blend:P3.blend,cam:P3.cam,sh:R.sh,ua:UA};
+G.RIG={R:R,use:use,place:place,weights:weights,solve:function(k){return P3.solve(POSES[k])},blend:P3.blend,cam:P3.cam,sh:R.sh,ua:UA};
 })(window);
