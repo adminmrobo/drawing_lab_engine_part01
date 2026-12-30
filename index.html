@@ -1,6 +1,6 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 연구소 식구의 자세와 표정, 카메라, 옷</title>
-<meta name="description" content="연구소 식구 인형의 자세, 표정, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 연구실 도구">
-<meta property="og:title" content="캐릭터 엔진 1부 — 연구소 식구의 자세와 표정, 카메라, 옷"><meta property="og:description" content="입체 인형에 자세를 잡히고 카메라를 놓은 다음 그림 AI, 영상 AI, 3D 도구로 가져갑니다"><meta property="og:type" content="website"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_engine_part01/"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_engine_part01/og.png"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷</title>
+<meta name="description" content="입체 캐릭터 인형의 자세, 표정, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 도구">
+<meta property="og:title" content="캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷"><meta property="og:description" content="입체 인형에 자세를 잡히고 카메라를 놓은 다음 그림 AI, 영상 AI, 3D 도구로 가져갑니다"><meta property="og:type" content="website"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_engine_part01/"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_engine_part01/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#26283e;--sub:#5d6178;--line:#dcdfea;--navy:#27376f;--rose:#c93a66;--soft:#f5f6fa}*{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -33,10 +33,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 .tools{width:100%;border-collapse:collapse;margin-top:12px}.tools td,.tools th{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top;font-size:15px}.tools button{white-space:nowrap}.tools small{display:block}select{font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border:1px solid #bfc4d6;border-radius:6px;background:#fff;color:var(--ink)}.opt{display:flex;flex-wrap:wrap;gap:10px 20px;margin:10px 0}.opt label{display:flex;align-items:center;gap:8px;font-size:15px}#gl.rec{object-fit:contain}.msg{min-height:1.7em;font-weight:700}
 @media(max-width:640px){.tools,.tools tbody,.tools tr,.tools td{display:block}.tools tr{border-bottom:1px solid var(--line);padding:10px 0}.tools td{border:0;padding:3px 0}.tools thead{display:none}}
 .start{border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:14px 0}.start summary,.how summary{cursor:pointer;font-weight:700;min-height:36px;line-height:36px}.start ul{margin:4px 0;padding-left:20px}.start li b,.start p b{margin-right:4px}.how{margin-top:12px}.how ol{margin:4px 0 12px;padding-left:22px}.how li{margin:3px 0}.how dt{font-weight:700}.how dd{margin:0 0 8px}
+@media(max-width:640px){.who{display:grid;grid-template-columns:1fr 1fr}.who button{font-size:14.5px;padding:6px 8px;text-align:left;line-height:1.35}.who img{width:36px;height:36px;flex:none}}
 </style></head><body><main>
-<h1>캐릭터 엔진 1부<br>연구소 식구의 자세와 표정, 카메라, 옷</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+<h1>캐릭터 엔진 1부<br>자세와 표정, 카메라, 옷</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
 <p>인물과 자세를 고르면 그 자세로 그렸던 원래 그림이 옆에 나옵니다. 인형은 그 그림과 같은 카메라에 섭니다. 얼굴을 크게 보며 표정을 바꾸고 옷도 갈아입힌 다음, 그림과 문장을 뽑아 그림 AI에 건네세요.</p>
-<details class="start" open><summary>처음 오신 분께</summary><ul><li><b>무엇을 하나</b> 연구소 식구의 입체 인형에 자세를 잡히고 카메라를 놓습니다.</li><li><b>왜 하나</b> "살짝 왼쪽에서 올려다본 모습"은 글로만 전하기 어렵습니다. 인형 그림을 함께 보여 주면 원하는 각도를 눈으로 알려 줄 수 있습니다.</li><li><b>어디에 쓰나</b> 그림 AI와 영상 AI의 참고 자료, 3D 도구에서 움직이는 인형</li></ul>
+<details class="start" open><summary>처음 오신 분께</summary><ul><li><b>무엇을 하나</b> 캐릭터 네 명의 입체 인형에 자세를 잡히고 카메라를 놓습니다.</li><li><b>왜 하나</b> "살짝 왼쪽에서 올려다본 모습"은 글로만 전하기 어렵습니다. 인형 그림을 함께 보여 주면 원하는 각도를 눈으로 알려 줄 수 있습니다.</li><li><b>어디에 쓰나</b> 그림 AI와 영상 AI의 참고 자료, 3D 도구에서 움직이는 인형</li></ul>
 <p><b>쓰는 순서</b> ① 인물을 고릅니다 → ② 자세와 카메라를 정합니다 → ③ 표정과 옷을 바꿉니다 → ④ 아래에서 그림과 문장을 받거나, 3D 파일과 영상을 받습니다.</p></details><script>if(innerWidth<700)document.querySelector(".start").open=false</script>
 <p id="err" hidden>이 브라우저에서는 3D를 그릴 수 없습니다. 다른 브라우저로 열어 주세요.</p>
 <div class="who" id="who" role="group" aria-label="인물 고르기"></div>
@@ -65,9 +66,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 <div class="row" id="rowdeco"><h3>장식</h3><div class="set" id="deco"></div></div>
 <div class="row"><h3>색</h3><div class="colors" id="colors"></div></div>
 <div class="row"><h3>핏과 길이</h3><label class="sl"><span>품</span><input type="range" id="fit" min="0" max="2" step="0.1" value="0"><output id="fitv"></output></label><label class="sl"><span>하의 길이</span><input type="range" id="len" min="0" max="1" step="0.02" value="0"><output id="lenv"></output></label></div></section>
-<div class="row" style="border:0"><h3>지금 화면을 배운 글</h3><ul class="ln" id="learn"></ul></div>
+<div class="row" style="border:0"><h3>지금 화면을 더 알아보기</h3><p class="hint">15편, 18편 같은 번호는 이 캐릭터들이 나오는 그림 강의 「구조 먼저 그리기 연구실」의 회차입니다.</p><ul class="ln" id="learn"></ul></div>
 </div></div>
-<h2>그림 AI에 건네기</h2><p>지금 화면의 모습을 문장으로 옮겼습니다. 인형 그림을 첫 번째, <a href="face_haru.webp" download="face_haru.webp" id="facea">하루 얼굴 그림</a>을 두 번째 참고로 붙이세요. 인형 그림은 바닥 격자 없이 흰 바탕으로 저장됩니다. 주소를 복사해 두면 같은 인물, 자세, 카메라, 표정, 옷으로 다시 열립니다. 이 문장들로 그림을 만들어 보는 시험은 아직 하지 않았습니다.</p>
+<h2>그림 AI에 건네기</h2><p>지금 화면의 모습을 문장으로 옮겼습니다. 인형 그림을 첫 번째, <a href="face_haru.webp" download="character1_face.webp" id="facea">캐릭터1(하루) 얼굴 그림</a>을 두 번째 참고로 붙이세요. 인형 그림은 바닥 격자 없이 흰 바탕으로 저장됩니다. 주소를 복사해 두면 같은 인물, 자세, 카메라, 표정, 옷으로 다시 열립니다. 이 문장들로 그림을 만들어 보는 시험은 아직 하지 않았습니다.</p>
 <div class="set"><button class="go" id="save">인형 그림 저장</button><button id="link">지금 화면 주소 복사</button></div>
 <h3 style="margin-top:18px">색 읽는 법</h3><div class="legend" id="legend"></div><p class="hint">옷, 자세, 표정, 카메라 색을 누르면 그 부분을 바꾸는 조작판이 열립니다. 복사할 때는 색 없이 글만 나옵니다.</p>
 <div class="outs"><div><h3>처음부터 그릴 때 (GPT, Qwen 공통)</h3><pre id="p1"></pre><button data-c="p1">문장 복사</button></div>
@@ -90,7 +91,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 <div class="set"><button class="go" data-x="video">5초 영상 만들기</button><button data-x="ends">첫 장면과 끝 장면 그림</button><button data-x="seq">장면 그림 120장</button></div><p class="hint" id="vh"></p>
 <h3 style="margin-top:14px">영상 AI에 적을 문장</h3><pre id="pv"></pre><button data-c="pv">문장 복사</button>
 <h2>기준 시트와 겹쳐 보기</h2><p>분홍색이 인형의 윤곽입니다. 막대로 진하기를 바꿔 어긋난 곳을 찾아보세요. 머리카락은 빼고 몸과 옷만 겹쳤습니다.</p><input type="range" id="op" min="0" max="100" value="50" aria-label="인형 윤곽의 진하기" style="max-width:420px"><div class="lay"><img src="sheet_haru.webp" id="sheet" alt="전신 시트의 앞모습과 뒷모습"><img src="sil_haru.webp" id="sil" alt=""></div>
-<footer><p>폭과 길이는 각자의 전신 시트 앞·뒤 모습에서 쟀고, 옆 두께는 비슷한 비율로 정했습니다. 캐릭터 저작권: 주인장(안상선). 하루, 모아, 시아, 작화선생은 20대 성인입니다.</p>
+<footer><p>폭과 길이는 각자의 전신 시트 앞·뒤 모습에서 쟀고, 옆 두께는 비슷한 비율로 정했습니다. 캐릭터 저작권: 안상선. 네 캐릭터는 모두 20대 성인입니다.</p>
 <p>표정 그림은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>의 E01~E24입니다. 인형의 표정값은 그 그림을 보고 맞췄고, 손동작과 만화 기호(땀방울, 느낌표, 연기)는 넣지 않았습니다.</p>
 <p>원래 그림은 18편과 19편의 GPT 생성 그림, 포즈 라이브러리의 로컬 모델(Qwen-Image-2.1) 생성 그림입니다. 18편 그림의 카메라 방향과 거리는 그때 쓴 값이고 화면 속 크기와 위치만 그림에 맞춰 옮겼습니다. 19편과 포즈 라이브러리 그림의 카메라는 정확한 기록이 없어 눈으로 맞췄습니다.</p>
 <p>자세와 카메라 값은 <a href="https://adminmrobo.github.io/drawing_lab_18/">포즈·격투 편</a>, <a href="https://adminmrobo.github.io/drawing_lab_15/">카메라 앵글 편</a>과 같은 방식이고, 일상 자세는 <a href="https://adminmrobo.github.io/fruitfly-lab-pose-female-member/">포즈 프롬프트 라이브러리</a>를 보고 맞췄습니다. 옷의 품과 접점은 <a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">옷장 편</a>의 원리입니다.</p>
