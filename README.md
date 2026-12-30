@@ -10,6 +10,7 @@
 | `cast.js` | 인물마다 다른 글과 옷 구성 |
 | `haru_doll.js`, `moa_doll.js`, `sia_doll.js`, `teacher_doll.js` | 인형과 옷 데이터. 인물을 고를 때 불러옴 |
 | `save.js` | 3D 파일(GLB, 로블록스용 GLB, USDZ, OBJ, BVH), 합성용 그림, 5초 영상(MP4) 저장 |
+| `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |
 | `poses.js` | 자세 값과 동작 순서. 18편의 자세 코드에 일상 자세를 더함 |
 | `rig.js` | 인형의 관절 |
 | `links.js`, `scenes/` | 자세 45가지, 원래 그림(하루 58장, 모아 54장, 시아 58장, 작화선생 54장)의 카메라 값과 배운 글 주소 |

@@ -1,5 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 연구소 식구의 자세와 표정, 카메라, 옷</title>
 <meta name="description" content="연구소 식구 인형의 자세, 표정, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 연구실 도구">
+<meta property="og:title" content="캐릭터 엔진 1부 — 연구소 식구의 자세와 표정, 카메라, 옷"><meta property="og:description" content="입체 인형에 자세를 잡히고 카메라를 놓은 다음 그림 AI, 영상 AI, 3D 도구로 가져갑니다"><meta property="og:type" content="website"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_engine_part01/"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_engine_part01/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#26283e;--sub:#5d6178;--line:#dcdfea;--navy:#27376f;--rose:#c93a66;--soft:#f5f6fa}*{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -31,15 +32,18 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 .k-ref{--k:#8a8fa3;--kb:#ebedf3}.k-who{--k:#d13a6b;--kb:#fde6ee}.k-wear{--k:#c77d0a;--kb:#fdf0d5}.k-pose{--k:#2f8f4e;--kb:#e0f4e4}.k-face{--k:#8a4fc4;--kb:#f0e6fb}.k-yaw{--k:#2560c8;--kb:#dfeafd}.k-pitch{--k:#0d8794;--kb:#d9f3f5}.k-dist{--k:#4a45b0;--kb:#e4e4fa}.k-style{--k:#a2542a;--kb:#f8e8de}.k-base{--k:#c3c7d4;--kb:#f8f9fc}.k-call{--k:#26283e;--kb:#e3e5ee}#p1{line-height:1.85;background:#fff;border:1px solid var(--line)}#p2,#p3,#pv{background:#fff;border:1px solid var(--line);line-height:1.85}
 .tools{width:100%;border-collapse:collapse;margin-top:12px}.tools td,.tools th{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top;font-size:15px}.tools button{white-space:nowrap}.tools small{display:block}select{font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border:1px solid #bfc4d6;border-radius:6px;background:#fff;color:var(--ink)}.opt{display:flex;flex-wrap:wrap;gap:10px 20px;margin:10px 0}.opt label{display:flex;align-items:center;gap:8px;font-size:15px}#gl.rec{object-fit:contain}.msg{min-height:1.7em;font-weight:700}
 @media(max-width:640px){.tools,.tools tbody,.tools tr,.tools td{display:block}.tools tr{border-bottom:1px solid var(--line);padding:10px 0}.tools td{border:0;padding:3px 0}.tools thead{display:none}}
+.start{border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:14px 0}.start summary,.how summary{cursor:pointer;font-weight:700;min-height:36px;line-height:36px}.start ul{margin:4px 0;padding-left:20px}.start li b,.start p b{margin-right:4px}.how{margin-top:12px}.how ol{margin:4px 0 12px;padding-left:22px}.how li{margin:3px 0}.how dt{font-weight:700}.how dd{margin:0 0 8px}
 </style></head><body><main>
 <h1>캐릭터 엔진 1부<br>연구소 식구의 자세와 표정, 카메라, 옷</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
 <p>인물과 자세를 고르면 그 자세로 그렸던 원래 그림이 옆에 나옵니다. 인형은 그 그림과 같은 카메라에 섭니다. 얼굴을 크게 보며 표정을 바꾸고 옷도 갈아입힌 다음, 그림과 문장을 뽑아 그림 AI에 건네세요.</p>
+<details class="start" open><summary>처음 오신 분께</summary><ul><li><b>무엇을 하나</b> 연구소 식구의 입체 인형에 자세를 잡히고 카메라를 놓습니다.</li><li><b>왜 하나</b> "살짝 왼쪽에서 올려다본 모습"을 글로만 적으면 그림 AI가 자주 다르게 그립니다. 인형 그림을 함께 보여 주면 원하는 각도를 눈으로 알려 줄 수 있습니다.</li><li><b>어디에 쓰나</b> 그림 AI와 영상 AI의 참고 자료, 3D 도구에서 움직이는 인형</li></ul>
+<p><b>쓰는 순서</b> ① 인물을 고릅니다 → ② 자세와 카메라를 정합니다 → ③ 표정과 옷을 바꿉니다 → ④ 아래에서 그림과 문장을 받거나, 3D 파일과 영상을 받습니다.</p></details>
 <p id="err" hidden>이 브라우저에서는 3D를 그릴 수 없습니다. 다른 브라우저로 열어 주세요.</p>
 <div class="who" id="who" role="group" aria-label="인물 고르기"></div>
 <div class="lab"><div class="stage"><div class="pair" id="pair"><canvas id="gl" tabindex="0" role="img" aria-label="인형. 끌거나 방향키로 돌릴 수 있음"></canvas><figure id="fig" hidden><img id="orig" alt=""><figcaption id="cap"></figcaption></figure></div><div class="names" id="names" hidden><span>앞</span><span>옆</span><span>뒤</span></div>
 <div class="bar"><div class="set" id="cmp"><button data-v="two">원래 그림과 나란히</button><button data-v="over">겹쳐 보기</button><button data-v="solo">인형만</button><button data-v="tri">앞·옆·뒤</button></div><div class="set" id="mode"><button data-v="0">옷</button><button data-v="1">구조</button><button data-v="2">윤곽</button><button data-v="3">접점</button></div><button id="pin" type="button" aria-pressed="false">인형을 위에 붙여 두기</button></div>
 <label class="sl" id="mixl" hidden style="max-width:420px"><span>그림 진하기</span><input type="range" id="mix" min="0" max="100" value="50"><output id="mixv"></output></label>
-<div class="set" id="back" style="margin-top:8px" hidden><button id="tocam">그림의 카메라로 돌아가기</button></div><p class="hint" id="tip" role="status"></p></div>
+<div class="set" id="back" style="margin-top:8px" hidden><button id="tocam">그림의 카메라로 돌아가기</button></div><p class="hint" id="tip" role="status">인형을 불러오는 중입니다(약 5MB).</p></div>
 <div class="panel">
 <div class="tabs" id="tabs"><button data-v="pose">자세</button><button data-v="face">표정</button><button data-v="camera">카메라</button><button data-v="wear">옷</button></div>
 <section id="t_pose"><div class="row"><h3>이 자세의 원래 그림</h3><div class="ths" id="ths"></div><p class="hint" id="why"></p><div class="set"><button id="same">그림과 비슷한 옷 입히기</button></div></div>
@@ -63,20 +67,24 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 <div class="row"><h3>핏과 길이</h3><label class="sl"><span>품</span><input type="range" id="fit" min="0" max="2" step="0.1" value="0"><output id="fitv"></output></label><label class="sl"><span>하의 길이</span><input type="range" id="len" min="0" max="1" step="0.02" value="0"><output id="lenv"></output></label></div></section>
 <div class="row" style="border:0"><h3>지금 화면을 배운 글</h3><ul class="ln" id="learn"></ul></div>
 </div></div>
-<h2>그림 AI에 건네기</h2><p>지금 화면의 모습을 문장으로 옮겼습니다. 인형 그림을 첫 번째, <a href="face_haru.webp" download="face_haru.webp" id="facea">하루 얼굴 그림</a>을 두 번째 참고로 붙이세요. 이 문장들로 그림을 만들어 보는 시험은 아직 하지 않았습니다.</p>
-<div class="set"><button class="go" id="save">지금 화면을 그림으로 저장</button></div>
+<h2>그림 AI에 건네기</h2><p>지금 화면의 모습을 문장으로 옮겼습니다. 인형 그림을 첫 번째, <a href="face_haru.webp" download="face_haru.webp" id="facea">하루 얼굴 그림</a>을 두 번째 참고로 붙이세요. 인형 그림은 바닥 격자 없이 흰 바탕으로 저장됩니다. 주소를 복사해 두면 같은 인물, 자세, 카메라, 표정, 옷으로 다시 열립니다. 이 문장들로 그림을 만들어 보는 시험은 아직 하지 않았습니다.</p>
+<div class="set"><button class="go" id="save">인형 그림 저장</button><button id="link">지금 화면 주소 복사</button></div>
 <h3 style="margin-top:18px">색 읽는 법</h3><div class="legend" id="legend"></div><p class="hint">옷, 자세, 표정, 카메라 색을 누르면 그 부분을 바꾸는 조작판이 열립니다. 복사할 때는 색 없이 글만 나옵니다.</p>
 <div class="outs"><div><h3>처음부터 그릴 때 (GPT, Qwen 공통)</h3><pre id="p1"></pre><button data-c="p1">문장 복사</button></div>
 <div><h3>이미 있는 그림의 각도만 바꿀 때</h3><p class="hint">LoRA는 그림 모델에 덧붙이는 작은 추가 학습 파일입니다. 완성된 그림 한 장을 넣고 아래 문장만 적습니다.</p><p class="hint">Qwen-Image-2.1과 다각도 LoRA(akhaliq). 세기 0.8~1.0</p><pre id="p2"></pre><button data-c="p2">문장 복사</button><p class="hint" id="n2"></p><p class="hint">Qwen-Image-Edit-2511과 다각도 LoRA(fal)</p><pre id="p3"></pre><button data-c="p3">문장 복사</button><p class="hint" id="n3"></p></div></div>
 <h2>3D 도구로 가져가기</h2><p>지금 고른 인물, 옷, 표정을 그대로 파일로 만듭니다. 화면의 만화풍 외곽선과 그늘은 화면에서 그리는 것이라 파일에는 색과 옷의 선만 들어갑니다.</p>
 <table class="tools"><thead><tr><th>파일</th><th>쓰는 곳</th><th>들어 있는 것</th></tr></thead><tbody>
-<tr><td><button data-x="glb">움직이는 인형 GLB</button></td><td>블렌더, 유니티, 언리얼</td><td>뼈 16개와 색 그림(텍스처), 지금 자세, 동작 6가지<small>표정과 손 모양은 저장할 때의 것으로 굳습니다. 망치를 든 자세에서는 동작이 빠집니다.</small></td></tr>
+<tr><td><button data-x="glb">움직이는 인형 GLB</button></td><td>블렌더, 유니티, 언리얼</td><td>뼈 16개와 색 그림(텍스처), 지금 자세, 동작 6가지<small>표정과 손 모양은 저장할 때의 것으로 굳습니다. 망치와 의자가 나오는 자세에서는 동작이 빠집니다.</small></td></tr>
 <tr><td><button data-x="rbx">가벼운 인형 GLB</button></td><td>로블록스 스튜디오</td><td>조각마다 삼각형을 8천 개 이하로 줄인 같은 인형<small>가져오기 창에서 단위(Scale Unit)를 Meter로 고르세요. 로블록스 아바타 규격(R15)은 아니고 뼈가 있는 일반 모델입니다.</small></td></tr>
 <tr><td><button data-x="usdz">장면 USDZ</button></td><td>VFX: 후디니, 마야, 누크, 블렌더</td><td>지금 자세의 인형과 화면과 같은 카메라<small>누크 등 일부 도구는 압축을 풀어 안의 USD 파일을 불러야 할 수 있습니다.</small></td></tr>
 <tr><td><button data-x="obj">지금 자세 OBJ</button></td><td>거의 모든 3D 도구</td><td>멈춘 인형과 색 그림(텍스처)(zip). 뼈와 카메라는 없습니다.</td></tr>
 <tr><td><button data-x="bvh">움직임 BVH</button></td><td>마야, 모션빌더, 블렌더</td><td>고른 동작의 뼈 움직임만. 동작을 고르지 않았으면 지금 자세</td></tr>
 <tr><td><button data-x="pass">합성용 그림 묶음</button></td><td>누크, 애프터 이펙트, ControlNet</td><td>색, 배경 없는 그림, 깊이, 인물 영역, 선 그림(zip)<small>깊이는 가까울수록 밝습니다.</small></td></tr></tbody></table>
 <p class="msg" id="xm" role="status"></p>
+<details class="how"><summary>파일을 여는 법과 낱말 풀이</summary>
+<h3>블렌더에서 움직이기</h3><ol><li>File → Import → glTF 2.0에서 움직이는 인형 GLB를 엽니다.</li><li>인형의 뼈대를 고르고, 아래쪽 편집 창을 Dope Sheet의 Action Editor로 바꿉니다.</li><li>목록에서 Walk, Punch, SideKick 같은 동작을 고르고 재생합니다. ViewCamera를 고르면 이 화면과 같은 카메라로 봅니다.</li></ol>
+<h3>로블록스 스튜디오에 넣기</h3><ol><li>스튜디오의 3D 가져오기(Importer)에서 가벼운 인형 GLB를 고릅니다.</li><li>미리보기에서 크기를 보고 단위를 Meter로 맞춘 다음 가져옵니다.</li><li>올린 모델은 로블록스의 검수를 거칩니다. 이 순서는 로블록스 안내 문서를 보고 적었고, 직접 넣어 보지는 않았습니다.</li></ol>
+<h3>낱말</h3><dl><dt>텍스처</dt><dd>입체의 겉면에 입히는 색 그림. 얼굴, 머리 색, 옷의 선이 여기에 있습니다.</dd><dt>뼈(본)</dt><dd>인형 속의 움직이는 축. 뼈를 돌리면 둘레의 몸과 옷이 따라갑니다.</dd><dt>GLB, OBJ, USDZ, BVH</dt><dd>3D 파일의 종류. GLB는 모양·색·뼈·동작을 한 파일에, OBJ는 멈춘 모양만, USDZ는 모양과 카메라를, BVH는 뼈의 움직임만 담습니다.</dd><dt>깊이 그림</dt><dd>카메라에서 가까운 곳은 밝게, 먼 곳은 어둡게 칠한 그림. 앞뒤 관계를 알려 줄 때 씁니다.</dd><dt>ControlNet</dt><dd>깊이나 선 그림을 받아 그 모양을 따라 그리게 하는 그림 AI의 보조 장치입니다.</dd></dl></details>
 <h2>영상 AI로 가져가기 (Seedance 등)</h2><p>영상 AI는 3D 파일 대신 그림과 짧은 영상을 참고로 받습니다. 인형이 움직이는 영상으로 동작과 카메라를, 얼굴 그림으로 생김새를 알려 주세요.</p>
 <div class="opt"><label>움직임 <select id="vk"><option value="move">고른 동작</option><option value="turn">카메라가 한 바퀴 돌기</option><option value="push">천천히 확대하기</option></select></label><label>화면 비율 <select id="vr"><option value="1280x720">가로 16:9</option><option value="720x1280">세로 9:16</option><option value="960x960">정사각 1:1</option></select></label></div>
 <div class="set"><button class="go" data-x="video">5초 영상 만들기</button><button data-x="ends">첫 장면과 끝 장면 그림</button><button data-x="seq">장면 그림 120장</button></div><p class="hint" id="vh"></p>
