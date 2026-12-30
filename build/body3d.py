@@ -66,10 +66,10 @@ def hand(P,B,kind='rest'):
         d=sm(d,chain(S,[at(6.8,b,.2),at(6.8+L*.42,b*1.02,-.1),at(6.8+L*.74,b*.96,-.9),at(6.8+L*.97,b*.88,-1.9)],[.84,.76,.66,.5],.3),.3)
     return sm(d,chain(S,[at(1.8,1.4,-.3),at(4.6,3.1,-1.),at(6.9,3.8,-1.5),at(8.9,3.9,-2.)],[1.15,.98,.8,.56],.5),.9)*hs
 def skull(P,B):
-    S=lim(P);d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,143.7,2.),(6.9,6.4,6.4)),3.);d=sm(d,ell(P,(0,137.5,5.),(1.5,1.7,1.9)),5.2)
+    S=lim(P);d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.);d=sm(d,ell(P,(0,138.1,4.6),(2.5,1.9,2.4)),5.)
     d=sm(d,cone(P,(0,142.4,7.3),(0,141.4,8.75),.3,.2),1.1);d=smax(d,-ell(S,(3.9,145.2,10.9),(3.4,2.6,2.6)),1.6);d=sm(d,neck(P),1.3)
     return sm(d,smax(ell(S,(8.,144.2,-.8),(.9,2.6,1.6)),-ell(S,(9.,144.4,-.1),(.7,1.6,.9)),.3),.6)
-HC,HR=np.array((0,149.8,-1.2)),np.array((9.2,11.,10.7))
+HC,HR=np.array((0,149.8,-1.2)),np.array((9.4,10.3,10.7))
 def onhair(th,y,sink):
     t=np.clip((y-HC[1])/HR[1],-1,1);k=np.sqrt(max(0,1-t*t));q=HC+HR*np.array((np.sin(th)*k,t,np.cos(th)*k));n=(q-HC)/HR**2;return q-n/np.linalg.norm(n)*sink
 def strands(long):
@@ -110,7 +110,7 @@ def hair_haru(P,B,long,tag=False):
         p,r=arc(ax,rad,a0,a0+4.6,rr,off=off);pink=sm(pink,chain(S,p,r,.04),.16)
     for p in([(13.6,153.4,-1.2),(15.2,152.3,-.9),(15.9,150.6,-.6),(15.2,149.2,-.4),(14.4,149.5,-.4)],[(10.8,152.6,-.4),(11.,150.8,.3),(11.9,149.5,.6),(12.7,149.9,.6)]):
         n=len(p);q=np.linspace(0,n-1,4*n);pink=sm(pink,chain(S,I(np.arange(n),np.array(p))(q),np.interp(q,[0,(n-1)*.5,n-1],[.42,.32,.2]),.04),.25)
-    a=np.array([(.2,159.,-.4),(-1.6,161.8,-.3),(-2.4,164,-.2),(-1.5,166.2,-.1),(.6,167.2,0),(2.7,166.6,0),(4.2,164.9,0)]);t=np.linspace(0,6,16);pink=sm(pink,chain(P,I(np.arange(7),a)(t),I(np.arange(7),np.array([.95,.85,.76,.66,.52,.36,.12]))(t),.04),.6)
+    a=np.array([(.2,158.4,-.4),(-1.3,160.6,-.3),(-2.,162.5,-.2),(-1.2,164.4,-.1),(.6,165.2,0),(2.4,164.7,0),(3.7,163.3,0)]);t=np.linspace(0,6,16);pink=sm(pink,chain(P,I(np.arange(7),a)(t),I(np.arange(7),np.array([.95,.85,.76,.66,.52,.36,.12]))(t),.04),.6)
     if not long:pink=sm(pink,ell(P,(0,144.6,-6.),(6.6,5.,3.8)),1.5)
     if tag:return np.clip((pink-navy)/.5+.5,0,1)
     return sm(pink,navy,.3)

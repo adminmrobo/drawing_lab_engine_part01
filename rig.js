@@ -14,6 +14,7 @@ function align(a,b){var v=crs(a,b),c=dot(a,b);if(c<-.9995){var p=nz(crs(a,Math.a
 function face(u,f){u=nz(u);f=sub(f,mul(u,dot(f,u)));if(Math.hypot.apply(0,f)<.05)f=Math.abs(u[2])>.8?[0,1,0]:[0,0,1];f=nz(sub(f,mul(u,dot(f,u))));return basis(crs(u,f),u,f)}
 /* 뼈: 0 골반 1 가슴 2 머리 3·4·5 왼팔(위, 아래, 손) 6·7·8 오른팔 9·10·11 왼다리 12·13·14 오른다리 15 늘어지는 머리카락 */
 function place(o,opt){var M=[],J={},b=o.bones;function set(i,m,rest,to){M[i]=[m,sub(to,m3(m,rest))]}function go(i,p){return add(m3(M[i][0],p),M[i][1])}
+ if(opt.head&&(opt.head[0]||opt.head[1]||opt.head[2])){var n0=o.N,rt=function(v,k,d){var c=Math.cos(d*DEG),s=Math.sin(d*DEG);return add(add(mul(v,c),mul(crs(k,v),s)),mul(k,dot(k,v)*(1-c)))},n1={l:n0.l,u:n0.u,f:n0.f},tn=function(k,d){n1={l:rt(n1.l,k,d),u:rt(n1.u,k,d),f:rt(n1.f,k,d)}};tn(n0.f,-opt.head[2]);tn(n0.l,opt.head[1]);tn(n0.u,opt.head[0]);o=Object.assign({},o,{N:n1})}
  var P=basis(o.P.l,o.P.u,o.P.f),K=basis(o.K.l,o.K.u,o.K.f),N=basis(o.N.l,o.N.u,o.N.f);set(0,P,R.pel,[0,0,0]);
  var w=add(go(0,R.waist),mul(sub(o.K.u,o.P.u),1.5));set(1,K,R.waist,w);J.w=w;J.n=go(1,R.neck);var hn=J.n;set(2,N,R.neck,hn);J.pel=[0,0,0];
  /* 뒷머리는 아래로 늘어지되, 앞으로 숙이면 등을 따라 눕는다 */
@@ -35,7 +36,7 @@ function place(o,opt){var M=[],J={},b=o.bones;function set(i,m,rest,to){M[i]=[m,
  var low=1e9;['L','R'].forEach(function(S){low=Math.min(low,J['heel'+S][1],J['t'+S][1]-1,J['ball'+S][1],J['k'+S][1]-4.6,J['wr'+S][1]-5)});low=Math.min(low,J.seat[1]-3);var c=[-(J.aL[0]+J.aR[0]+J.pel[0]*2)/4,-low+(o.air||0)*H,-(J.aL[2]+J.aR[2]+J.pel[2]*2)/4];
  M.forEach(function(m){m[1]=add(m[1],c)});for(var q in J)J[q]=add(J[q],c);
  var F=new Float32Array(16*12);M.forEach(function(m,i){for(var r=0;r<3;r++){F[i*12+r*4]=m[0][3*r];F[i*12+r*4+1]=m[0][3*r+1];F[i*12+r*4+2]=m[0][3*r+2];F[i*12+r*4+3]=m[1][r]}});
- return {M:F,J:J,wind:wd,hand:o.hand,air:(o.air||0)*H}}
+ return {M:F,J:J,look:o.N.f,wind:wd,hand:o.hand,air:(o.air||0)*H}}
 function ss(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 var EX={body:0,tee:1,sport:0,blouse:2,dress:1,hoodie:2,labcoat:3.4,coat:3.6},LOW={skirt:[8,.92,0],dress:[8,.92,0],labcoat:[9,.8,0],coat:[9,.8,0]};
 /* 꼭짓점 하나가 따라갈 뼈 네 개와 몫 */
@@ -46,7 +47,7 @@ function weights(k,p,n){var I=new Uint8Array(n*4),W=new Uint8Array(n*4),q=[],D=[
   else if(k==='head'){var nk=Math.hypot(x,z+1.5)<4.9?ss(129,138.5,y):1;w[2]=nk;w[1]=1-nk}
   else if(k==='hairL'||k==='hairS'){var h=ss(k==='hairL'?126:120,144,y);if(z>-1&&y>139)h=Math.max(h,.8);w[2]=h;w[15]=1-h}
   else if(k==='scarf'){var c=ss(127,134,y)*.5;w[2]=c;w[1]=1-c}
-  else{var arm=0,s0=0;if(EX[k]!=null&&ax>8.5&&y>80){var dx=ax-R.sh[0],dy=y-R.sh[1],dz=z-R.sh[2];s0=dx*UA[0]+dy*UA[1]+dz*UA[2];var d=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-s0*s0)),g=EX[k];arm=ss(-3.5,4,s0)*(1-ss(4.6+g,8.4+g,d))}
+  else{var arm=0,s0=0;if(EX[k]!=null&&ax>8.5&&y>80){var dx=ax-R.sh[0],dy=y-R.sh[1],dz=z-R.sh[2];s0=dx*UA[0]+dy*UA[1]+dz*UA[2];var d=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-s0*s0)),g=EX[k],far=ss(9,17,s0);arm=ss(-4,5,s0)*(1-ss(3.3+g*.7+far*(1.3+g*.3),5.6+g*.9+far*(2.8+g*.1),d));if(k==='sport')arm*=.4}
    var body=1-arm;if(arm>0){var e=ss(LUA-3,LUA+3,s0);w[L?3:6]=arm*(1-e);w[L?4:7]=arm*e}
    var ch=ss(91,107,y),nk2=k==='body'?ss(129,137.5,y):0,yc=81.5+.26*z,lw=LOW[k],th=1-ss(yc-8.5,yc+8,y),lr=lw?ss(-lw[0],lw[0],x):ss(-1.6,1.6,x);if(lw)th*=lw[1];if(k==='tee'||k==='hoodie'||k==='blouse'||k==='sport')th*=.55;
    var kn=lw?0:1-ss(43,54,y),fo=k==='body'?1-ss(5,9,y):0;body*=1;w[2]+=body*nk2;var b1=body*(1-nk2);w[1]+=b1*ch*(1-th);w[0]+=b1*(1-ch)*(1-th);var t=b1*th;
