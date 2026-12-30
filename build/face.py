@@ -29,9 +29,22 @@ E=[
 ('E22','puffed_angry','뿔남','comic cute anger, V-shaped eyebrows, eyes squeezed shut as > <, small tight mouth, red blush',dict(sq=1,bt=1,bh=-.1,mw=.75,mc=-.2,wv=.5,bl=.9),'drawing_lab_17/03_anger.html#s1','17편 분노'),
 ('E23','blank_dot_eyes','멍','a comic blank face, eyes reduced to tiny dots, flat eyebrows, tiny flat mouth',dict(dt=1,bt=-.2,bh=.1,mw=.6,mc=0),'drawing_lab_13/06_negative1.html#s1','13편 어이없음'),
 ('E24','shock','충격','comic shock, eyebrows shot up, round white eyes with tiny pupils, wide trembling open mouth, upper face shaded blue',dict(ol=1.4,o_r=1.4,ir=.24,bt=-.45,bh=1,mo=.6,mw=1.15,mc=-.6,wv=.7,sh=1),'drawing_lab_17/02_surprise.html#s3','17편 쇼크')]
-D=[]
-for i,s,n,en,v,u,t in E:
-    m=Image.open(f'{X}{i}_{s}.png').convert('RGB');w=min(m.size);x=(m.width-w)//2;m=m.crop((x,0,x+w,w)).resize((400,400),Image.LANCZOS);m.save(f'faces/{i}.webp',quality=78,method=6)
-    v={('or' if k=='o_r' else k):a for k,a in v.items()};D.append(dict(id=i,n=n,en=en,v=v,u=u,t=t))
-open('faces.js','w').write('window.FACES='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';')
-print(len(D),sum(os.path.getsize('faces/'+f) for f in os.listdir('faces'))//1024)
+
+# 모아의 그림에서 하루와 다르게 나온 표정
+MOA={'E01':('a gentle joyful smile with eyes closed in happy upward arcs, mouth closed, light blush',dict(ol=0,o_r=0,ar=1,bh=.2,mw=1.05,mc=.9,bl=.7)),
+ 'E07':(None,dict(ba=.15,bh=.2,mo=.45,mw=1,mc=.75,bl=.45)),'E10':(None,dict(o_r=0,ar=.9,bh=.2,mw=1.05,mc=.9,bl=.5)),
+ 'E14':(None,dict(gx=.55,bt=-.5,bh=.2,mo=.3,mw=1.05,mc=.8,bl=.9,hr=4)),
+ 'E16':('a proud, satisfied face with eyes closed in soft upward arcs, closed-mouth smile, light blush',dict(ol=0,o_r=0,ar=.9,bh=.3,mw=1,mc=.95,bl=.6)),
+ 'E18':(None,dict(ol=.8,o_r=.8,gx=-.65,bt=.5,bh=-.2,mw=.5,mc=-.7,wv=.4,bl=.7)),
+ 'E23':(None,dict(dt=1,bt=0,bh=.1,mw=.8,mc=.1))}
+ALL={}
+for who,U in(('haru',{}),('moa',MOA)):
+    D=[];os.makedirs(f'faces/{who}',exist_ok=True)
+    for i,s,n,en,v,u,t in E:
+        m=Image.open(f'/home/claude/ext_ab/fruitfly-lab-expressions/images/{who}/{i}_{s}.png').convert('RGB')
+        if who=='moa':m=m.crop((0,0,452,452))   # 오른쪽 끝의 옆 그림 조각과 검은 띠를 뺀다
+        w=min(m.size);x=(m.width-w)//2;m=m.crop((x,0,x+w,w)).resize((400,400),Image.LANCZOS);m.save(f'faces/{who}/{i}.webp',quality=78,method=6)
+        if i in U:en=U[i][0] or en;v=U[i][1]
+        v={('or' if k=='o_r' else k):a for k,a in v.items()};D.append(dict(id=i,n=n,en=en,v=v,u=u,t=t))
+    ALL[who]=D
+open('faces.js','w').write('window.FACES='+json.dumps(ALL,ensure_ascii=False,separators=(',',':'))+';')

@@ -1,6 +1,6 @@
 """하루 옷장 — 옷도 몸과 같은 방법(단면 관과 둥근 덩어리)으로 직접 만든다. 꼭짓점마다 몸과의 거리를 적어 접점을 보여 준다."""
 from body3d import *
-B=HARU;clip=np.clip
+B=HARU;INN=1.;clip=np.clip
 def sleeves(P,R,n,cut,off):
     S=lim(P);A=np.array(B['arm'][:n],float);u=A[-1]-A[-2];u/=np.linalg.norm(u);c=A[-1]+u*cut
     return smax(chain(S,A,R,1.6)-off,(S-c.astype(np.float32))@u.astype(np.float32),.5)
@@ -29,7 +29,7 @@ def shorts2(P):return shorts(P,B)
 def jeans(P):
     y=P[...,1];d=pelvisleg(P,.75,12,92.5,.4);S=lim(P);cu=smax(smax(tube(S,[(a,b-1.35,c+1.35,e-1.4,f+1.4) for a,b,c,e,f in B['leg'] if a<40],2.1,6,30.)-.45,12.-y,.4),y-17.5,.4);k=np.sin(y*1.5)*.13*clip(1-abs(y-48)/8,0,1);return sm(d+k,cu,.15)
 def jogger(P):
-    y=P[...,1];S=lim(P);g=[(a,b-1.,c+(1.9 if 18<a<80 else .8),e-(1.8 if a>16 else .7),f+(1.6 if a>16 else .7)) for a,b,c,e,f in B['leg']];g=[(a,max(b,.35),c,e,f) for a,b,c,e,f in g]
+    y=P[...,1];S=lim(P);g=[(a,b-INN,c+(1.9 if 18<a<80 else .8),e-(1.8 if a>16 else .7),f+(1.6 if a>16 else .7)) for a,b,c,e,f in B['leg']];g=[(a,max(b,.35),c,e,f) for a,b,c,e,f in g]
     d=smax(smax(sm(torso(P,B),tube(S,g,2.1,6,90.),2.4)-.45,11.-y,.5),y-95,.5);return d+.28*np.sin(y*.9+S[...,0]*.3)*clip((34-y)/12,0,1)*clip((y-15)/3,0,1)+.35*clip((14.5-y)/1.,0,1)
 def coat(P,hem,flare,op,add):
     y=P[...,1];x=P[...,0];S=lim(P);d=torso(P,B,3.2+add)

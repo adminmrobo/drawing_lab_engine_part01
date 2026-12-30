@@ -119,7 +119,7 @@ def grid(lo,hi,h):
 def mesh(f,lo,hi,h):
     ax,P=grid(lo,hi,h);D=f(P);D=D[0] if isinstance(D,tuple) else D;v,t,_,_=marching_cubes(D,0.);v=(v*h+np.array(lo)).astype(np.float32);e=.15
     from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components
-    n,l=connected_components(coo_matrix((np.ones(len(t)),(t[:,0],t[:,1])),shape=(len(v),len(v))),False);keep=np.bincount(l)[l]>300;t=t[keep[t[:,0]]];m=np.cumsum(keep)-1;t=m[t];v=v[keep]   # 떨어진 부스러기 지우기
+    n,l=connected_components(coo_matrix((np.ones(2*len(t)),(np.r_[t[:,0],t[:,0]],np.r_[t[:,1],t[:,2]])),shape=(len(v),len(v))),False);keep=np.bincount(l)[l]>300;t=t[keep[t[:,0]]];m=np.cumsum(keep)-1;t=m[t];v=v[keep]   # 떨어진 부스러기 지우기
     g=lambda q:(lambda r:r[0] if isinstance(r,tuple) else r)(f(q));N=np.stack([g(v+np.eye(3,dtype=np.float32)[i]*e)-g(v-np.eye(3,dtype=np.float32)[i]*e) for i in range(3)],-1);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
     c=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]);
     if (c*N[t[:,0]]).sum()<0:t=t[:,::-1]

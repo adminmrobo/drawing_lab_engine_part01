@@ -4,23 +4,25 @@ import numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 from playwright.sync_api import sync_playwright
-S=json.load(open('scenes.json'))
+WHO=sys.argv[1] if len(sys.argv)>1 else 'haru';S=json.load(open(f'scenes_{WHO}.json'))
 def bb(m):
     y,x=np.where(m);return x.min(),x.max(),y.min(),y.max()
 HB={'P01_eye':(.02,.96,.52),'P01_high':(.05,.97,.55),'P01_low':(.015,.97,.53),'P02_eye':(.015,.97,.49),'P02_high':(.045,.93,.5),'P02_low':(.005,.96,.52),'P03_eye':(.01,.97,.47),'P03_high':(.02,.92,.5),'P03_low':(.01,.965,.47),'P04_eye':(.025,.95,.5),'P04_high':(.005,.9,.47),'P04_low':(.04,.9,.5),'P05_eye':(.03,.99,.52),'P05_high':(.04,.95,.55),'P05_low':(.025,.92,.5),'P06_eye':(.03,.935,.5),'P06_high':(.03,.915,.5),'P06_low':(.015,.89,.5),
 'punch_base':(.01,.97,.22,.74),'punch_low':(0,.98,.28,.77),'punch_high':(.02,.98,.29,.74),'punch_front':(.02,1.15,.14,.89),'punch_back':(.02,.98,.22,.72),'flying_base':(0,.78,.18,.82),'flying_low':(0,.89,.2,.86),'flying_high':(.01,.94,.14,.77),'flying_front':(.01,.97,.15,.87),'flying_back':(.02,.96,.19,.85)}
+if WHO=='moa':HB={'P01_eye':(.02,.975,.49),'P01_high':(.02,.91,.52),'P01_low':(.02,.955,.51),'P02_eye':(.015,.965,.48),'P02_high':(.05,.93,.49),'P02_low':(.02,.965,.48),'P03_eye':(.03,.965,.5),'P03_high':(.035,.95,.52),'P03_low':(.02,.965,.49),'P04_eye':(.045,.91,.5),'P04_high':(.03,.925,.5),'P04_low':(.03,.9,.5),'P05_eye':(.01,.975,.5),'P05_high':(.035,.965,.52),'P05_low':(.015,.97,.5),'P06_eye':(.035,.955,.5),'P06_high':(.045,.9,.5),'P06_low':(.045,.93,.49),
+'hammer_base':(.02,.975,.17,.8),'hammer_low':(.005,.985,.11,.87),'hammer_high':(.005,.99,.21,.76),'hammer_back':(.01,.98,.165,.775)}
 def hand(id):
     t=HB[id];x=(t[2]-.2,t[2]+.2) if len(t)==3 else t[2:];return np.array([x[0]*2-1,x[1]*2-1,1-t[1]*2,1-t[0]*2])
 def fig(id):
-    a=np.asarray(Image.open(f'scenes/{id}.webp').convert('RGB')).astype(int);sat=a.max(2)-a.min(2);lum=a.mean(2)
-    m=lum<205 if id[:2]in('pu','fl') else (sat>62)|(lum<158)|((a[...,0]-a[...,2]>14)&(lum<250))
+    a=np.asarray(Image.open(f'scenes/{WHO}/{id}.webp').convert('RGB')).astype(int);sat=a.max(2)-a.min(2);lum=a.mean(2)
+    m=lum<205 if id[:2]in('pu','fl','ha') else (sat>62)|(lum<158)|((a[...,0]-a[...,2]>14)&(lum<250))
     if id=='s4_1':b=np.zeros_like(m);h,w=m.shape;b[int(.1*h):int(.88*h),int(.18*w):int(.82*w)]=1;m&=b
     l,n=nd.label(nd.binary_dilation(m,iterations=5));z=nd.sum(m,l,range(1,n+1));m&=l==1+int(np.argmax(z));return m
 with sync_playwright() as p:
-    b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':760,'height':760});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/t5.html');g.wait_for_timeout(3000)
+    b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':760,'height':760});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/t5.html');g.wait_for_timeout(2500);g.evaluate('w=>VIEW.load(w)',WHO);g.wait_for_timeout(2500)
     def shot(s,mode,fr,out=None):
         w,h=(400,int(400/s['ar'])) if s['ar']<1 else (600,int(600/s['ar']))
-        g.evaluate("""([s,m,fr,w,h])=>{var c=document.getElementById('gl');c.style.width=w+'px';c.style.height=h+'px';var o={top:'sport',bot:'jogger',outer:'',shoes:'foot',col:{top:'#8f8a9c',bot:'#c9c5d6',outer:'#f7f8fb',scarf:'#3a3b46',shoes:'#b9a3dc'}};if(/^(pu|fl)/.test(s.id))o.bot='shorts';if(s.eng=='q')o={top:'hoodie',bot:'jeans',outer:'labcoat',shoes:'sneaker',col:{top:'#b9a3dc',bot:'#4a72b0',outer:'#f7f8fb',scarf:'#3a3b46',shoes:'#b9a3dc'}};Object.assign(VIEW,o,{mode:m,floor:m!=2,pose:s.pose,ar:s.ar,fr:fr,cam:{yaw:s.cam[0],pitch:s.cam[1],dist:s.cam[2],roll:s.cam[3],shot:'full'}});redraw()}""",[s,mode,fr,w,h]);return Image.open(io.BytesIO(g.locator('#gl').screenshot())).convert('RGB')
+        g.evaluate("""([s,m,fr,w,h])=>{var c=document.getElementById('gl');c.style.width=w+'px';c.style.height=h+'px';var o={top:'sport',bot:'jogger',outer:'',shoes:'foot',col:{top:'#8f8a9c',bot:'#c9c5d6',outer:'#f7f8fb',scarf:'#3a3b46',shoes:'#b9a3dc'}};if(/^(pu|fl|ha)/.test(s.id))o.bot='shorts';if(s.eng=='q')o={top:'hoodie',bot:'jeans',outer:'labcoat',shoes:'sneaker',col:{top:'#b9a3dc',bot:'#4a72b0',outer:'#f7f8fb',scarf:'#3a3b46',shoes:'#b9a3dc'}};if(VIEW.who=='moa'&&s.eng=='q')o={top:'maid',bot:'shorts',outer:'cardigan',shoes:'loafers',col:{top:'#fbfaf8',bot:'#8f8a9c',outer:'#cf9d62',scarf:'#3a3b46',shoes:'#6d3f2c',tie:'#8d2b3b'}};VIEW.band=!/^ha/.test(s.id);Object.assign(VIEW,o,{mode:m,floor:m!=2,pose:s.pose,ar:s.ar,fr:fr,cam:{yaw:s.cam[0],pitch:s.cam[1],dist:s.cam[2],roll:s.cam[3],shot:'full'}});redraw()}""",[s,mode,fr,w,h]);return Image.open(io.BytesIO(g.locator('#gl').screenshot())).convert('RGB')
     T=[]
     for s in S:
         a=np.asarray(shot(s,2,[2.2,0,0])).mean(2)<200;m=fig(s['id'])
@@ -34,7 +36,7 @@ with sync_playwright() as p:
         lo=s['id'] in('d07','d08')
         if lo:fr=[.9,0,-.6]
         best=test(fr);st=[.12,.08,.08] if not lo else [.2,.2,.2]
-        skip=s['id'][0]=='P' or s['id'][:2] in('pu','fl')
+        skip=s['id'][0]=='P' or s['id'][:2] in('pu','fl','ha')
         while max(st)>.004 and not skip:
             up=False
             for q in range(3):
@@ -43,9 +45,9 @@ with sync_playwright() as p:
                     if t>best+1e-4:best=t;fr=f2;up=True
             if not up:st=[x/2 for x in st]
         fr=[round(float(x),3) for x in fr];s['fr']=fr;s['iou']=round(float(best),2)
-        o=Image.open(f"scenes/{s['id']}.webp").convert('RGB');d=shot(s,0,fr).resize(o.size);mx=Image.blend(o,d,.5);r=Image.new('RGB',(o.width*3,o.height));[r.paste(q,(i*o.width,0)) for i,q in enumerate((o,d,mx))];r.thumbnail((480,250));T.append((s['id']+' '+str(s['iou']),r))
+        o=Image.open(f"scenes/{WHO}/{s['id']}.webp").convert('RGB');d=shot(s,0,fr).resize(o.size);mx=Image.blend(o,d,.5);r=Image.new('RGB',(o.width*3,o.height));[r.paste(q,(i*o.width,0)) for i,q in enumerate((o,d,mx))];r.thumbnail((480,250));T.append((s['id']+' '+str(s['iou']),r))
     q=Image.new('RGB',(4*490,-(-len(T)//4)*255),'white');d=ImageDraw.Draw(q)
     for i,(t,r) in enumerate(T):q.paste(r,(i%4*490,i//4*255+12));d.text((i%4*490,i//4*255),t,fill='red')
     H=q.height//2//255*255+255
     q.crop((0,0,1960,H)).save('/tmp/f1.png');q.crop((0,H,1960,q.height)).save('/tmp/f2.png')
-json.dump(S,open('scenes_fit.json','w'),ensure_ascii=False);print({s['id']:s['iou'] for s in S})
+json.dump(S,open(f'scenes_fit_{WHO}.json','w'),ensure_ascii=False);print({s['id']:s['iou'] for s in S})
