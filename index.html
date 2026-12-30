@@ -36,8 +36,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 </style></head><body><main>
 <h1>캐릭터 엔진 1부<br>연구소 식구의 자세와 표정, 카메라, 옷</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
 <p>인물과 자세를 고르면 그 자세로 그렸던 원래 그림이 옆에 나옵니다. 인형은 그 그림과 같은 카메라에 섭니다. 얼굴을 크게 보며 표정을 바꾸고 옷도 갈아입힌 다음, 그림과 문장을 뽑아 그림 AI에 건네세요.</p>
-<details class="start" open><summary>처음 오신 분께</summary><ul><li><b>무엇을 하나</b> 연구소 식구의 입체 인형에 자세를 잡히고 카메라를 놓습니다.</li><li><b>왜 하나</b> "살짝 왼쪽에서 올려다본 모습"을 글로만 적으면 그림 AI가 자주 다르게 그립니다. 인형 그림을 함께 보여 주면 원하는 각도를 눈으로 알려 줄 수 있습니다.</li><li><b>어디에 쓰나</b> 그림 AI와 영상 AI의 참고 자료, 3D 도구에서 움직이는 인형</li></ul>
-<p><b>쓰는 순서</b> ① 인물을 고릅니다 → ② 자세와 카메라를 정합니다 → ③ 표정과 옷을 바꿉니다 → ④ 아래에서 그림과 문장을 받거나, 3D 파일과 영상을 받습니다.</p></details>
+<details class="start" open><summary>처음 오신 분께</summary><ul><li><b>무엇을 하나</b> 연구소 식구의 입체 인형에 자세를 잡히고 카메라를 놓습니다.</li><li><b>왜 하나</b> "살짝 왼쪽에서 올려다본 모습"은 글로만 전하기 어렵습니다. 인형 그림을 함께 보여 주면 원하는 각도를 눈으로 알려 줄 수 있습니다.</li><li><b>어디에 쓰나</b> 그림 AI와 영상 AI의 참고 자료, 3D 도구에서 움직이는 인형</li></ul>
+<p><b>쓰는 순서</b> ① 인물을 고릅니다 → ② 자세와 카메라를 정합니다 → ③ 표정과 옷을 바꿉니다 → ④ 아래에서 그림과 문장을 받거나, 3D 파일과 영상을 받습니다.</p></details><script>if(innerWidth<700)document.querySelector(".start").open=false</script>
 <p id="err" hidden>이 브라우저에서는 3D를 그릴 수 없습니다. 다른 브라우저로 열어 주세요.</p>
 <div class="who" id="who" role="group" aria-label="인물 고르기"></div>
 <div class="lab"><div class="stage"><div class="pair" id="pair"><canvas id="gl" tabindex="0" role="img" aria-label="인형. 끌거나 방향키로 돌릴 수 있음"></canvas><figure id="fig" hidden><img id="orig" alt=""><figcaption id="cap"></figcaption></figure></div><div class="names" id="names" hidden><span>앞</span><span>옆</span><span>뒤</span></div>
