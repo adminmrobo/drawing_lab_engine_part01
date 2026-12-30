@@ -1,12 +1,12 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 하루의 옷과 카메라</title>
-<meta name="description" content="하루 인형에 옷을 갈아입히고 카메라를 옮겨, 그 모습을 그림 AI에 건네는 연구실 도구">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 하루의 자세와 카메라와 옷</title>
+<meta name="description" content="하루 인형의 자세, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 연구실 도구">
 <style>
 :root{--ink:#26283e;--sub:#5d6178;--line:#dcdfea;--navy:#27376f;--rose:#c93a66;--soft:#f5f6fa}*{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
 main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0}h2{font-size:23px;margin:48px 0 4px}h3{font-size:16.5px;margin:0 0 6px}p{margin:8px 0}
 .by,small,footer,.hint{color:var(--sub);font-size:14.5px}
 .lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;margin-top:18px;align-items:start}
-.stage{position:sticky;top:10px}#gl{display:block;width:100%;height:min(760px,82vh);border:1px solid var(--line);border-radius:8px;cursor:grab;touch-action:pan-y}#gl:active{cursor:grabbing}
+.stage{position:sticky;top:10px}.pair{display:grid;gap:10px;position:relative}.pair.two{grid-template-columns:1fr 1fr}.pair.two #gl,.pair.over #gl{height:auto;aspect-ratio:var(--ar)}.pair figure{margin:0}.pair figure[hidden]{display:none}.pair img{width:100%;aspect-ratio:var(--ar);display:block;border-radius:8px}.pair.two img{border:1px solid var(--line)}.pair.over{max-width:calc(78vh*var(--ar));margin:0 auto}.pair.over figure{position:absolute;inset:0;pointer-events:none}.pair figcaption{font-size:14px;color:var(--sub);margin-top:4px}.pair.over figcaption{display:none}#gl{display:block;width:100%;height:min(700px,76vh);border:1px solid var(--line);border-radius:8px;cursor:grab;touch-action:pan-y}#gl:active{cursor:grabbing}
 .names{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:700;font-size:14.5px;color:var(--sub);margin-top:6px}.names[hidden]{display:none}
 .stage .bar{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
 .set{display:flex;gap:6px;flex-wrap:wrap}.row{padding:12px 0;border-bottom:1px solid var(--line)}.row:first-of-type{padding-top:0}
@@ -21,23 +21,35 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:var
 .lay{position:relative;margin-top:12px;max-width:760px}.lay img{width:100%;display:block}.lay img+img{position:absolute;inset:0;opacity:.5}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:940px){.lab{grid-template-columns:1fr;gap:16px}.stage{background:#fff;z-index:2;padding-bottom:8px}#gl{height:46vh}.stage .bar button{min-height:36px;padding:3px 9px}.outs{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin-bottom:12px}.tabs button{border:0;border-radius:6px 6px 0 0;font-size:16px;font-weight:700;flex:1}.g{font-size:14px;color:var(--sub);margin:10px 0 4px}
+.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ths button{padding:4px;text-align:left;font-size:13px;line-height:1.35}.ths img{width:100%;height:110px;object-fit:contain;display:block;margin-bottom:3px;background:#fff;border-radius:3px}.ths button[aria-pressed=true]{background:#fff;color:var(--ink);border:2px solid var(--rose);padding:3px}
+.play{display:flex;gap:10px;align-items:center;margin-top:8px}.play input{flex:1}ul.ln{margin:4px 0 0;padding-left:18px;font-size:15px}ul.ln li{margin:4px 0}a{color:#2c49a8}.sub2{font-size:14px;white-space:nowrap}
 </style></head><body><main>
-<h1>캐릭터 엔진 1부<br>하루의 옷과 카메라</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
-<p>하루에게 옷을 입히고 카메라를 옮겨 보세요. 마음에 드는 모습이 나오면 그림과 문장을 함께 뽑아 그림 AI에 건넵니다.</p>
+<h1>캐릭터 엔진 1부<br>하루의 자세와 카메라와 옷</h1><p class="by">시험판 · 글 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+<p>자세를 고르면 그 자세로 그렸던 하루의 원래 그림이 옆에 나옵니다. 인형은 그 그림과 같은 카메라에 섭니다. 인형을 돌려 보고 옷을 갈아입힌 다음, 그림과 문장을 뽑아 그림 AI에 건네세요.</p>
 <p id="err" hidden>이 브라우저에서는 3D를 그릴 수 없습니다. 다른 브라우저로 열어 주세요.</p>
-<div class="lab"><div class="stage"><canvas id="gl" tabindex="0" role="img" aria-label="하루 인형. 끌거나 방향키로 돌릴 수 있음"></canvas><div class="names" id="names" hidden><span>앞</span><span>옆</span><span>뒤</span></div>
-<div class="bar"><div class="set" id="one"><button data-v="1">카메라 화면</button><button data-v="0">앞·옆·뒤</button></div><div class="set" id="mode"><button data-v="0">옷</button><button data-v="3">접점</button><button data-v="1">구조</button><button data-v="2">윤곽</button></div></div><p class="hint" id="tip"></p></div>
+<div class="lab"><div class="stage"><div class="pair" id="pair"><canvas id="gl" tabindex="0" role="img" aria-label="하루 인형. 끌거나 방향키로 돌릴 수 있음"></canvas><figure id="fig" hidden><img id="orig" alt=""><figcaption id="cap"></figcaption></figure></div><div class="names" id="names" hidden><span>앞</span><span>옆</span><span>뒤</span></div>
+<div class="bar"><div class="set" id="cmp"><button data-v="two">원래 그림과 나란히</button><button data-v="over">겹쳐 보기</button><button data-v="solo">인형만</button><button data-v="tri">앞·옆·뒤</button></div><div class="set" id="mode"><button data-v="0">옷</button><button data-v="1">구조</button><button data-v="2">윤곽</button><button data-v="3">접점</button></div></div>
+<label class="sl" id="mixl" hidden style="max-width:420px"><span>그림 진하기</span><input type="range" id="mix" min="0" max="100" value="50"><output id="mixv"></output></label>
+<div class="set" id="back" style="margin-top:8px" hidden><button id="tocam">그림의 카메라로 돌아가기</button></div><p class="hint" id="tip" role="status"></p></div>
 <div>
-<div class="row"><h3>한 벌로 고르기</h3><div class="set" id="preset"></div></div>
+<div class="tabs" id="tabs"><button data-v="pose">자세</button><button data-v="camera">카메라</button><button data-v="wear">옷</button></div>
+<section id="t_pose"><div class="row"><h3>이 자세의 원래 그림</h3><div class="ths" id="ths"></div><p class="hint" id="why"></p><div class="set"><button id="same">그림과 비슷한 옷 입히기</button></div></div>
+<div class="row"><h3>자세 고르기</h3><div id="poses"></div></div>
+<div class="row"><h3>동작 보기</h3><div class="set" id="moves"></div><div class="play"><button class="go" id="play" disabled>재생</button><input type="range" id="tt" min="0" max="1" step="0.01" value="0" disabled aria-label="동작의 순간"></div><p class="hint" id="now"></p></div></section>
+<section id="t_camera" hidden><div class="row"><h3>카메라 자리</h3><div class="maps"><svg id="mapTop" viewBox="0 0 180 170" tabindex="0" role="img" aria-label="위에서 본 카메라 자리. 눌러서 옮길 수 있음"></svg><svg id="mapSide" viewBox="0 0 180 170" tabindex="0" role="img" aria-label="옆에서 본 카메라 높이. 눌러서 옮길 수 있음"></svg></div><p id="shot" role="status"></p><p class="hint">가까이 설수록 앞에 있는 손발이 커집니다. 멀리 서면 크기 차이가 줄어듭니다.</p>
+<div class="set" id="cams" style="margin-bottom:8px"></div>
+<label class="sl"><span>옆 회전</span><input type="range" id="yaw" min="-180" max="180" step="5"><output id="yawv"></output></label><label class="sl"><span>위아래</span><input type="range" id="pitch" min="-45" max="89" step="1"><output id="pitchv"></output></label><label class="sl"><span>거리</span><input type="range" id="dist" min="0.6" max="8" step="0.1"><output id="distv"></output></label><label class="sl"><span>기울기</span><input type="range" id="roll" min="-25" max="25" step="1"><output id="rollv"></output></label></div>
+<div class="row"><h3>담는 범위</h3><div class="set" id="fr"></div></div>
+<div class="row"><h3>바닥</h3><div class="set" id="grid"><button data-v="1">격자 보이기</button><button data-v="0">격자 숨기기</button></div></div></section>
+<section id="t_wear" hidden><div class="row"><h3>한 벌로 고르기</h3><div class="set" id="preset"></div></div>
 <div class="row"><h3>상의</h3><div class="set" id="top"></div></div>
 <div class="row"><h3>하의</h3><div class="set" id="bot"></div></div>
 <div class="row"><h3>겉옷과 신발</h3><div class="set" id="outer"></div><div class="set" id="shoes" style="margin-top:6px"></div></div>
 <div class="row"><h3>머리</h3><div class="set" id="hair"><button data-v="hairL">긴 머리</button><button data-v="hairS">묶은 머리</button></div></div>
 <div class="row"><h3>색</h3><div class="colors" id="colors"></div></div>
-<div class="row"><h3>핏과 길이</h3><label class="sl"><span>품</span><input type="range" id="fit" min="0" max="2" step="0.1" value="0"><output id="fitv"></output></label><label class="sl"><span>하의 길이</span><input type="range" id="len" min="0" max="1" step="0.02" value="0"><output id="lenv"></output></label></div>
-<div class="row"><h3>카메라</h3><div class="maps"><svg id="mapTop" viewBox="0 0 180 170" tabindex="0" role="img" aria-label="위에서 본 카메라 자리. 눌러서 옮길 수 있음"></svg><svg id="mapSide" viewBox="0 0 180 170" tabindex="0" role="img" aria-label="옆에서 본 카메라 높이. 눌러서 옮길 수 있음"></svg></div><p id="shot" role="status"></p>
-<div class="set" id="cams" style="margin-bottom:8px"></div>
-<label class="sl"><span>옆 회전</span><input type="range" id="yaw" min="-180" max="180" step="5"><output id="yawv"></output></label><label class="sl"><span>위아래</span><input type="range" id="pitch" min="-45" max="89" step="1"><output id="pitchv"></output></label><label class="sl"><span>거리</span><input type="range" id="dist" min="0.7" max="6" step="0.1"><output id="distv"></output></label><label class="sl"><span>화각</span><input type="range" id="fov" min="18" max="75" step="1"><output id="fovv"></output></label><label class="sl"><span>기울기</span><input type="range" id="roll" min="-25" max="25" step="1"><output id="rollv"></output></label></div>
+<div class="row"><h3>핏과 길이</h3><label class="sl"><span>품</span><input type="range" id="fit" min="0" max="2" step="0.1" value="0"><output id="fitv"></output></label><label class="sl"><span>하의 길이</span><input type="range" id="len" min="0" max="1" step="0.02" value="0"><output id="lenv"></output></label></div></section>
+<div class="row" style="border:0"><h3>지금 화면을 배운 글</h3><ul class="ln" id="learn"></ul></div>
 </div></div>
 <h2>그림 AI에 건네기</h2><p>지금 화면의 모습을 문장으로 옮겼습니다. 인형 그림을 첫 번째, <a href="haru_face.webp" download="haru_face.webp">하루 얼굴 그림</a>을 두 번째 참고로 붙이세요. 이 문장들로 그림을 만들어 보는 시험은 아직 하지 않았습니다.</p>
 <div class="set"><button class="go" id="save">지금 화면을 그림으로 저장</button></div>
@@ -45,6 +57,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 <div><h3>이미 있는 그림의 각도만 바꿀 때</h3><p class="hint">LoRA는 그림 모델에 덧붙이는 작은 추가 학습 파일입니다. 완성된 하루 그림 한 장을 넣고 아래 문장만 적습니다.</p><p class="hint">Qwen-Image-2.1과 다각도 LoRA(akhaliq). 세기 0.8~1.0</p><pre id="p2"></pre><button data-c="p2">문장 복사</button><p class="hint" id="n2"></p><p class="hint">Qwen-Image-Edit-2511과 다각도 LoRA(fal)</p><pre id="p3"></pre><button data-c="p3">문장 복사</button><p class="hint" id="n3"></p></div></div>
 <h2>기준 시트와 겹쳐 보기</h2><p>분홍색이 인형의 윤곽입니다. 막대로 진하기를 바꿔 어긋난 곳을 찾아보세요. 머리카락은 빼고 몸과 옷만 겹쳤습니다.</p><input type="range" id="op" min="0" max="100" value="50" aria-label="인형 윤곽의 진하기" style="max-width:420px"><div class="lay"><img src="sheet.webp" alt="하루 전신 시트의 앞모습과 뒷모습"><img src="doll_sil.webp" id="sil" alt=""></div>
 <footer><p>폭과 길이는 하루 전신 시트의 앞·뒤 모습에서 쟀고, 옆 두께는 시트에 없어 비슷한 비율로 정했습니다. 캐릭터 저작권: 주인장(안상선). 하루는 20대 성인입니다.</p>
-<p>카메라 값은 <a href="https://adminmrobo.github.io/drawing_lab_15/">카메라 앵글 편</a>과 같은 방식이고, 자세 문장은 <a href="https://adminmrobo.github.io/fruitfly-lab-pose-female-member/">포즈 프롬프트 라이브러리</a>에서 가져왔습니다. 옷의 품과 접점은 <a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">옷장 편</a>의 원리입니다.</p>
+<p>원래 그림은 18편과 19편의 GPT 생성 그림, 포즈 라이브러리의 로컬 모델(Qwen-Image-2.1) 생성 그림입니다. 18편 그림의 카메라 방향과 거리는 그때 쓴 값이고 화면 속 크기와 위치만 그림에 맞춰 옮겼습니다. 19편과 포즈 라이브러리 그림의 카메라는 정확한 기록이 없어 눈으로 맞췄습니다.</p>
+<p>자세와 카메라 값은 <a href="https://adminmrobo.github.io/drawing_lab_18/">포즈·격투 편</a>, <a href="https://adminmrobo.github.io/drawing_lab_15/">카메라 앵글 편</a>과 같은 방식이고, 일상 자세는 <a href="https://adminmrobo.github.io/fruitfly-lab-pose-female-member/">포즈 프롬프트 라이브러리</a>를 보고 맞췄습니다. 옷의 품과 접점은 <a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">옷장 편</a>의 원리입니다.</p>
 <p>참고: 카메라를 끌어 LoRA 문장으로 바꾸는 생각은 <a href="https://github.com/amrrs/qwenmultiangle">qwenmultiangle</a>, 값이 같으면 같은 몸이 나온다는 생각은 <a href="https://github.com/aigamedev916/anime-body">anime-body</a>에서 배웠습니다. 두 곳의 코드, 모델, 그림은 쓰지 않았습니다. LoRA 이름표 출처: <a href="https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA">akhaliq (Apache-2.0)</a>, <a href="https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA">fal</a>.</p></footer>
-</main><script src="haru_doll.js"></script><script src="viewer.js"></script><script src="ui.js"></script></body></html>
+</main><script src="haru_doll.js"></script><script src="poses.js"></script><script src="rig.js"></script><script src="links.js"></script><script src="viewer.js"></script><script src="ui.js"></script></body></html>
