@@ -9,7 +9,7 @@ for g in K['G']:
         for k,a in(('sidekick','kick'),('xblock','block'),('uppercut','punchcam')):
             if k not in g[1]:g[1].insert(g[1].index(a)+1,k)
 SH={'d07':'knee','d08':'waist'};R={}
-for w in('haru','moa','sia','teacher'):
+for w in('haru','moa','sia','teacher','x1','x2','x3'):
     S=[s for s in json.load(open(f'scenes_fit_{w}.json')) if not s['id'].endswith('_front')]
     for s in S:s['shot0']=SH.get(s['id'],'full');s.pop('iou',None)
     R[w]=S

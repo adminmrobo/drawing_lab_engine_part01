@@ -7,7 +7,9 @@ var R={hip:[7.4,84,-.4],knee:[7.6,48.5,-.8],ank:[9.65,8.5,-1.2],sh:[12.1,124.6,-
 var UA=nz(sub(R.el,R.sh)),LUA=Math.hypot.apply(0,sub(R.el,R.sh)),FA=nz(sub(R.wr,R.el)),LFA=Math.hypot.apply(0,sub(R.wr,R.el)),TH=nz(sub(R.knee,R.hip)),SH=nz(sub(R.ank,R.knee));
 /* 식구마다 다른 관절 자리. wy는 무릎과 고관절의 높이 */
 function wy(y){var a=R.knee[1],b=R.hip[1];return y<8.5?y:y<48.5?8.5+(y-8.5)*(a-8.5)/40:y<84?a+(y-48.5)*(b-a)/35.5:y<131?b+(y-84)*(131-b)/47:y}
-var bob=false;function use(c){bob=c.ey>0;R.hip=[7.4,c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
+var SH0=[12.1,124.6,-1.6];
+/* 남자 몸: 어깨를 넓히고 골반을 좁힌다. 셰이더의 male과 같은 값 */
+var bob=false;function use(c){var ml=c.ml||0;R.sh=[12.1+2.3*ml,124.6,-1.6];R.el=[25.8+2.3*ml,108.5,-2.2];R.wr=[39.8+2.3*ml,93.5,.5];bob=c.ey>0;R.hip=[7.4*(1-.07*ml),c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
 function m3(v,p){return [v[0]*p[0]+v[1]*p[1]+v[2]*p[2],v[3]*p[0]+v[4]*p[1]+v[5]*p[2],v[6]*p[0]+v[7]*p[1]+v[8]*p[2]]}
 function mm(a,b){var o=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++)o.push(a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j]);return o}
 function basis(l,u,f){return [l[0],u[0],f[0],l[1],u[1],f[1],l[2],u[2],f[2]]}
@@ -47,11 +49,11 @@ function weights(k,p,n){var I=new Uint8Array(n*4),W=new Uint8Array(n*4),q=[],D=[
  for(var i=0;i<n;i++){var x=p[3*i]/150,y=p[3*i+1]/150,z=p[3*i+2]/150,ax=Math.abs(x),L=x>=0,w=new Float32Array(16),j;
   if(k==='hand'||k==='fist'||k==='open')w[L?5:8]=1;
   else if(k==='foot'||k==='sneaker'||k==='boots'||k==='loafers'){var f=1-ss(6.5,11.5,y),s2=k==='boots'?1:1;w[L?11:14]=f;w[L?10:13]=1-f}
-  else if(k==='band'||k==='ribbon'||k==='ear'||k==='drop'||k==='pencil')w[2]=1;
+  else if(k==='cord')w[1]=1;else if(k==='bow'||k==='beret'||k==='glass'||k==='hood'||k==='band'||k==='ribbon'||k==='ear'||k==='drop'||k==='pencil')w[2]=1;
   else if(k==='head'){var nk=Math.hypot(x,z+1.5)<4.9?ss(129,138.5,y):1;w[2]=nk;w[1]=1-nk}
   else if(k==='hairL'||k==='hairS'){var h=ss(k==='hairL'?(bob?112:126):120,bob?138:144,y);if(z>-1&&y>139)h=Math.max(h,.8);w[2]=h;w[15]=1-h}
   else if(k==='scarf'){var c=ss(127,134,y)*.5;w[2]=c;w[1]=1-c}
-  else{var arm=0,s0=0;if(EX[k]!=null&&ax>8.5&&y>80){var dx=ax-R.sh[0],dy=y-R.sh[1],dz=z-R.sh[2];s0=dx*UA[0]+dy*UA[1]+dz*UA[2];var d=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-s0*s0)),g=EX[k],far=ss(9,17,s0);arm=ss(-4,5,s0)*(1-ss(3.3+g*.7+far*(1.3+g*.3),5.6+g*.9+far*(2.8+g*.1),d));if(k==='sport')arm*=.4}
+  else{var arm=0,s0=0;if(EX[k]!=null&&ax>8.5&&y>80){var dx=ax-SH0[0],dy=y-SH0[1],dz=z-SH0[2];s0=dx*UA[0]+dy*UA[1]+dz*UA[2];var d=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-s0*s0)),g=EX[k],far=ss(9,17,s0);arm=ss(-4,5,s0)*(1-ss(3.3+g*.7+far*(1.3+g*.3),5.6+g*.9+far*(2.8+g*.1),d));if(k==='sport')arm*=.4}
    var body=1-arm;if(arm>0){var e=ss(LUA-3,LUA+3,s0);w[L?3:6]=arm*(1-e);w[L?4:7]=arm*e}
    var ch=ss(91,107,y),nk2=k==='body'?ss(129,137.5,y):0,yc=81.5+.26*z,lw=LOW[k],th=1-ss(yc-8.5,yc+8,y),lr=lw?ss(-lw[0],lw[0],x):ss(-1.6,1.6,x);if(lw)th*=lw[1];if(k==='tee'||k==='hoodie'||k==='blouse'||k==='sport')th*=.55;
    var kn=lw?lw[2]*(1-ss(40,58,y)):1-ss(43,54,y),fo=k==='body'?1-ss(5,9,y):0;body*=1;w[2]+=body*nk2;var b1=body*(1-nk2);w[1]+=b1*ch*(1-th);w[0]+=b1*(1-ch)*(1-th);var t=b1*th;

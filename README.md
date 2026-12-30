@@ -2,26 +2,28 @@
 
 글: 안상선 ((주)M-Robo 대표)
 
-각자의 전신 시트에서 치수를 재어 세운 입체 인형의 자세, 표정, 카메라, 옷을 바꿔 그 모습을 그림 AI에 건네는 도구입니다. 인물마다 자신의 원래 2D 그림을 같은 카메라로 나란히 또는 겹쳐 보고, 그 자세와 카메라와 동작을 배운 글로 갈 수 있습니다. 지금은 캐릭터1(하루), 캐릭터2(모아), 캐릭터3(시아), 캐릭터4(작화선생)가 있고, 다음은 캐릭터5~7(X1 · X2 · X3)입니다.
+각자의 전신 시트에서 치수를 재어 세운 입체 인형의 자세, 표정, 카메라, 옷을 바꿔 그 모습을 그림 AI에 건네는 도구입니다. 인물마다 자신의 원래 2D 그림을 같은 카메라로 나란히 또는 겹쳐 보고, 그 자세와 카메라와 동작을 배운 글로 갈 수 있습니다. 지금은 캐릭터1(하루), 캐릭터2(모아), 캐릭터3(시아), 캐릭터4(작화선생), 캐릭터5(X1), 캐릭터6(X2), 캐릭터7(X3)이 있습니다.
 
 | 파일 | 내용 |
 |---|---|
 | `index.html`, `ui.js`, `viewer.js` | 화면과 조절 단추. 외부 라이브러리 없음 |
 | `cast.js` | 인물마다 다른 글과 옷 구성 |
-| `haru_doll.js`, `moa_doll.js`, `sia_doll.js`, `teacher_doll.js` | 인형과 옷 데이터. 인물을 고를 때 불러옴 |
+| `haru_doll.js`, `moa_doll.js`, `sia_doll.js`, `teacher_doll.js`, `x1_doll.js`, `x2_doll.js`, `x3_doll.js` | 인형과 옷 데이터. 인물을 고를 때 불러옴 |
 | `save.js` | 3D 파일(GLB, 로블록스용 GLB, USDZ, OBJ, BVH), 합성용 그림, 5초 영상(MP4) 저장 |
 | `results/` | 인형 그림을 함께 준 것과 문장만 준 것의 GPT 결과 비교(네 장면, 2026-12-30) |
 | `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |
 | `poses.js` | 자세 값과 동작 순서. 18편의 자세 코드에 일상 자세를 더함 |
 | `rig.js` | 인형의 관절 |
-| `links.js`, `scenes/` | 자세 45가지, 원래 그림(캐릭터1 58장, 캐릭터2 54장, 캐릭터3 58장, 캐릭터4 54장)의 카메라 값과 배운 글 주소 |
+| `links.js`, `scenes/` | 자세 45가지, 원래 그림(캐릭터1 58장, 캐릭터2 54장, 캐릭터3 58장, 캐릭터4 54장, 캐릭터5~7 각 32장)의 카메라 값과 배운 글 주소 |
 | `faces.js`, `faces/` | 표정 24가지의 값과 원래 표정 그림([표정 라이브러리](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01~E24) |
 | `build/face.py` | 표정값 원본 |
-| `build/cast3d.py`, `build/sia3d.py`, `build/teacher3d.py` | 인물마다 다른 몸 치수, 머리, 장식, 대표 옷 |
+| `build/cast3d.py`, `build/sia3d.py`, `build/teacher3d.py`, `build/x3d.py` | 인물마다 다른 몸 치수, 머리, 장식, 대표 옷 |
 | `build/body3d.py` | 몸과 머리카락, 하루 치수 |
 | `build/wear3d.py` | 옷장 |
 | `build/over_cast.py`, `build/pack.py` | 시트와 윤곽 겹쳐 보기, 데이터 묶기 |
 | `build/scenes.py`, `build/fit.py` | 원래 그림을 모으고 인형과 크기를 맞추기 |
+
+캐릭터5~7은 캐릭터1의 몸과 옷을 함께 쓰고 머리와 장식만 따로 만듭니다(`x3d.py x1 x2 x3` → `pack.py x1`). 캐릭터6의 남자 몸은 화면에서 어깨를 넓히고 골반과 가슴을 줄여 만들며, 폭은 눈으로 맞춘 값입니다.
 
 만들기: 하루는 `body3d.py` → `wear3d.py` → `pack.py haru`, 모아, 시아, 작화선생은 `cast3d.py moa` → `pack.py moa`처럼 이름을 붙임
 

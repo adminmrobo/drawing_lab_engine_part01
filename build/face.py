@@ -58,4 +58,6 @@ for who,U in(('haru',{}),('moa',MOA),('sia',SIA),('teacher',TEA)):
         if i in U:en=U[i][0] or en;v=U[i][1]
         v={('or' if k=='o_r' else k):a for k,a in v.items()};D.append(dict(id=i,n=n,en=en,v=v,u=u,t=t))
     ALL[who]=D
+# 캐릭터5~7: 그림이 있는 여섯 표정은 원래 도트 그림, 나머지는 xface.py가 인형으로 찍은 그림
+for who in('x1','x2','x3'):ALL[who]=[dict(id=i,n=n,en=en.replace('light blush','pink cheeks'),v={('or' if k=='o_r' else k):q for k,q in v.items()},u=u,t=t) for i,s,n,en,v,u,t in E]
 open('faces.js','w').write('window.FACES='+json.dumps(ALL,ensure_ascii=False,separators=(',',':'))+';')
