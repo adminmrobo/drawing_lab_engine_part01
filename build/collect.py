@@ -39,7 +39,7 @@ with sync_playwright() as p:
         for _,L in G:
             for a in L:
                 s=a[5];s=s+(None,100)[len(s)-6:] if len(s)<8 else s
-                r=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
+                r=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);V.own=false;document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
                  if(ex){const x=FACES[V.who].filter(f=>f.id===ex)[0];V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(x.v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':m===3?'wear':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[480,720]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",list(s))
                 im=Image.open(io.BytesIO(base64.b64decode(r[1].split(',')[1]))).convert('RGB').resize((200,300) if s[4]=='full' else (240,240),Image.LANCZOS);f=f"collect/{a[0].replace('adminmrobo-','')}_{w}.webp";im.save(f,quality=78,method=6);H[a[0],w]=(r[0],f,im.size)
 E_=html.escape;o=''

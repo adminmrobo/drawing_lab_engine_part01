@@ -14,7 +14,7 @@ function un(){if(V.sc&&V.sc.ex){V.fr=null;return}V.linked=false;V.fr=null;if(V.c
 function wear(i){var s=SETS[i][1];V.top=s.top;V.bot=s.bot;V.outer=s.outer;V.scarf=s.scarf;V.shoes=s.shoes;CK.forEach(function(k,j){V.col[k]=s.col[j]});if('band' in s)V.band=s.band;if('tie' in s)V.tie=s.tie;V.col.tie=C0.tiec||'#8d2b3b';V.fit=0;V.len=0}
 var FX=window.FACES.haru,F0=V.F0,MOOD={calm:{mc:.3},smile:{},shout:{bt:.7,bh:-.1,mo:.7,mw:1.05,mc:.35},sad:{ol:.6,or:.6,gy:-.4,bt:-.85,mw:.75,mc:-.8},hurt:{ol:.45,or:.45,bt:-.7,mo:.4,mc:-.6,wv:.5}};V.ex='E13';V.pw=100;V.own=false;
 /* 표정: 기본 얼굴에서 고른 표정까지 세기만큼 옮긴다 */
-function mixf(v,p){var o={};for(var k in F0){var b=k in v?v[k]:F0[k];o[k]=k==='sq'||k==='dt'||k==='sp'?(p>=.5?b:0):F0[k]+(b-F0[k])*p}['ol','or'].forEach(function(k){o[k]=Math.max(0,Math.min(1.45,o[k]))});o.ir=Math.max(.2,o.ir);o.mo=Math.max(0,Math.min(1,o.mo));['bl','te','sh'].forEach(function(k){o[k]=Math.min(1,o[k])});return o}
+function mixf(v,p){var o={};for(var k in F0){var b=k in v?v[k]:F0[k];o[k]=k==='sq'||k==='dt'||k==='sp'?(p>=.5?b:0):F0[k]+(b-F0[k])*(k==='mc'&&b<F0.mc&&p<1?Math.min(1,p*2.5):p)}['ol','or'].forEach(function(k){o[k]=Math.max(0,Math.min(1.45,o[k]))});o.ir=Math.max(.2,o.ir);o.mo=Math.max(0,Math.min(1,o.mo));['bl','te','sh'].forEach(function(k){o[k]=Math.min(1,o[k])});return o}
 function mood(k){if(!V.own){V.face=mixf(MOOD[(POSES[k]||{}).e]||{},1);V.ex=null}}
 function exOf(i){return FX.filter(function(x){return x.id===i})[0]}
 function faceYaw(){var o=RIG.solve(V.seq?V.seq[Math.round(V.t)]:V.pose).N.f;return Math.round(Math.atan2(o[0],o[2])/R/5)*5}
