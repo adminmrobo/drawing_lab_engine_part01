@@ -30,13 +30,50 @@ D['18'].update({'part2/'+k:v for k,v in {
 '05_depth.html':('crossed',15,0,2,'waist',0,'허리에서 자른 화면입니다. 관절을 피해 잘라 몸이 화면 밖으로 이어져 보입니다.','담는 범위를 온몸, 허리 위, 가슴 위로 바꾸며 잘리는 곳을 보세요.'),
 '06_framing.html':('joy',10,0,1.6,'bust',0,'두 팔을 들고 기뻐하는 모습을 가슴 위에서 담았습니다. 동작은 줄고 표정이 남습니다.','담는 범위를 온몸으로 바꾸면 이번에는 동작이 먼저 보입니다.'),
 '08_breakdown.html':('wand',25,0,3,'full',0,'한 자세에 인물과 옷만 바꾼 일곱 장입니다. 화풍은 모두 같습니다.','문장의 색을 하나씩 눌러 보세요. 옷, 자세, 표정, 카메라가 어느 말로 적히는지 보입니다.')}.items()})
+D.update({
+'06':{
+'01_parts.html':('stand',0,0,1.2,'face',0,'','','E04',100),
+'02_love.html':('stand',0,0,1.2,'face',0,'','','E18',100),
+'03_trust.html':('stand',0,0,1.2,'face',0,'','','E16',100),
+'04_unease.html':('stand',0,0,1.2,'face',0,'','','E15',100),
+'05_body.html':('stand',0,0,1.2,'face',0,'','','E17',100),
+'06_drama.html':('stand',0,0,1.2,'face',0,'','','E24',100),
+'07_ai_faces.html':('stand',0,0,1.2,'face',0,'','','E09',100)},
+'08':{
+'01_joy.html':('stand',0,0,1.2,'face',0,'','','E01',100),
+'02_anger.html':('stand',0,0,1.2,'face',0,'','','E03',100),
+'03_sad.html':('stand',0,0,1.2,'face',0,'','','E02',100),
+'04_surprise.html':('stand',0,0,1.2,'face',0,'','','E04',100),
+'05_fear.html':('stand',0,0,1.2,'face',0,'','','E05',100),
+'06_disgust.html':('stand',0,0,1.2,'face',0,'','','E06',100)},
+'17':{
+'01_joy.html':('stand',0,0,1.2,'face',0,'','','E19',100),
+'02_surprise.html':('stand',0,0,1.2,'face',0,'','','E24',100),
+'03_anger.html':('stand',0,0,1.2,'face',0,'','','E22',100),
+'04_sad.html':('stand',0,0,1.2,'face',0,'','','E21',100),
+'05_dislike.html':('stand',0,0,1.2,'face',0,'','','E06',100),
+'06_fear.html':('stand',0,0,1.2,'face',0,'','','E05',100),
+'08_gemini_sheet.html':('stand',0,0,1.2,'face',0,'','','E03',50)},
+'15':{
+'01_six_parts.html':('wave',30,0,3,'full',0,'',''),
+'02_yaw.html':('stand',45,0,1.6,'bust',0,'',''),
+'03_pitch.html':('crossed',15,-28,1.4,'full',0,'',''),
+'04_shot.html':('crossed',15,0,2,'waist',0,'',''),
+'05_gaze_light.html':('stand',0,0,1.2,'face',0,'','','E13',100),
+'06_expression.html':('stand',0,28,1.2,'face',0,'','','E13',100),
+'07_motion.html':('chamber',60,0,3,'full',0,'',''),
+'08_shot_sheet.html':('lookback',150,0,2,'waist',0,'','')}})
+D['17']['07_body_angle.html']=('stand',0,-28,1.2,'bust',0,'','','E03',100)
+TX={('06', '01_parts.html'): ('놀란 얼굴입니다. 눈썹이 올라가고, 눈이 커지고, 입이 벌어졌습니다.', '표정 조작판의 하나씩 조절하기에서 입 벌리기만 0으로 줄여 보세요. 눈과 눈썹만으로도 놀람이 남는지 확인합니다.'), ('06', '02_love.html'): ('토라진 얼굴입니다. 눈썹은 안쪽이 내려가 화난 듯하지만, 눈은 크게 부릅뜨지 않았습니다.', '표정에서 삐짐과 분노를 번갈아 눌러 눈썹과 입이 어떻게 다른지 견주어 보세요.'), ('06', '03_trust.html'): ('뿌듯한 얼굴입니다. 입은 조금만 움직이고 눈꺼풀이 내려왔습니다. 모아는 눈을 감고 웃습니다.', '세기를 0%에서 130%까지 천천히 올리며 어느 부품이 먼저 눈에 띄는지 보세요.'), ('06', '04_unease.html'): ('당황한 얼굴입니다. 눈썹이 눈에서 멀어지고 입이 물결처럼 떨립니다. 땀방울 같은 기호는 인형에 없습니다.', '하나씩 조절하기에서 시선 좌우를 움직여, 눈을 피하면 어떻게 읽히는지 보세요.'), ('06', '05_body.html'): ('졸린 얼굴입니다. 위 눈꺼풀이 내려오고 고개가 기울었습니다.', '왼눈 뜨기와 오른눈 뜨기를 조금씩 올려, 언제부터 졸려 보이지 않는지 찾아보세요.'), ('06', '06_drama.html'): ('충격을 받은 얼굴입니다. 눈동자가 작아지고 얼굴 위쪽에 그늘이 졌습니다.', '하나씩 조절하기에서 얼굴 그늘을 0으로 줄여, 그늘이 하는 일을 확인해 보세요.'), ('06', '07_ai_faces.html'): ('생각하는 얼굴입니다. 두 눈썹의 높이가 조금 다릅니다.', '아래 문장에서 표정 색으로 표시된 부분을 읽어 보세요. 감정 이름과 함께 눈썹, 눈, 입의 모양이 적혀 있습니다.'), ('08', '01_joy.html'): ('세기 100%의 기쁨입니다. 눈이 감기며 휘고 입꼬리가 올라갑니다. 모아는 입을 다물고 웃습니다.', '세기를 30%, 60%, 130%로 바꿔 미소에서 큰 웃음까지 이어 보세요.'), ('08', '02_anger.html'): ('세기 100%의 분노입니다. 눈썹 안쪽이 내려와 눈에 가까워졌습니다.', '세기를 30%와 130%로 바꾸며 눈썹과 눈 사이의 거리를 견주어 보세요.'), ('08', '03_sad.html'): ('세기 100%의 슬픔입니다. 눈썹 안쪽이 올라가고 입꼬리가 내려갔습니다.', '하나씩 조절하기에서 눈물만 올려 보고, 세기를 올릴 때와 어떻게 다른지 견주어 보세요.'), ('08', '04_surprise.html'): ('세기 100%의 놀람입니다. 눈썹이 올라가고 입이 세로로 열렸습니다.', '세기를 130%로 올려 눈썹과 입이 얼마나 더 움직이는지 보세요.'), ('08', '05_fear.html'): ('세기 100%의 두려움입니다. 크게 뜬 눈은 놀람을 닮았고, 안쪽이 올라간 눈썹은 슬픔을 닮았습니다.', '표정에서 놀람, 슬픔, 두려움을 차례로 눌러 어느 부품을 빌려 왔는지 찾아보세요.'), ('08', '06_disgust.html'): ('세기 100%의 혐오입니다. 고개를 돌리고 눈을 가늘게 떴습니다. 코와 입가의 주름은 인형에 없습니다.', '하나씩 조절하기에서 고개 돌리기를 0으로 되돌려, 피하는 느낌이 얼마나 줄어드는지 보세요.'), ('15', '01_six_parts.html'): ('자세와 카메라는 그대로 두고 인물과 옷만 바꾼 일곱 장입니다. 프롬프트에서 주제 조각만 바꾼 것과 같습니다.', '아래 문장의 색 이름표에서 카메라를 눌러, 구도 조각이 어떤 말로 적히는지 보세요.'), ('15', '02_yaw.html'): ('옆으로 45도 돌아가 본 모습입니다. 앞얼굴과 옆선이 함께 보입니다.', '옆 회전을 0도, 45도, 90도로 바꾸며 얼굴 폭이 줄어드는 것을 보세요.'), ('15', '03_pitch.html'): ('낮은 카메라로 가까이에서 올려다본 모습입니다. 다리가 길고 머리가 작아 보입니다.', '위아래를 40도로 올려 내려다보세요. 같은 자세인데 머리가 커지고 다리가 짧아집니다.'), ('15', '04_shot.html'): ('허리 위까지 담은 화면입니다. 누구인지와 무엇을 입었는지가 함께 보입니다.', '담는 범위를 얼굴, 가슴 위, 허리 위, 온몸으로 바꾸며 무엇이 사라지고 나타나는지 보세요.'), ('15', '05_gaze_light.html'): ('카메라를 바라보는 기본 표정입니다.', '표정 조작판에서 시선 좌우를 움직여, 비켜 보는 눈으로 바꿔 보세요. 인형의 빛 색은 바꿀 수 없습니다.'), ('15', '06_expression.html'): ('기본 표정을 위에서 내려다본 얼굴입니다. 이마와 머리가 넓어지고 턱이 짧아 보입니다.', '위아래를 -28도로 낮추어, 같은 표정이 어떻게 달라 보이는지 견주어 보세요.'), ('15', '07_motion.html'): ('옆차기를 하기 직전, 무릎을 접어 올린 순간입니다. 옆에 가까운 카메라에서 본 모습입니다.', '동작에서 옆차기를 재생하고, 카메라를 앞과 옆으로 옮기며 같은 동작이 어떻게 읽히는지 견주어 보세요.'), ('15', '08_shot_sheet.html'): ('돌아보는 컷 하나를 일곱 인물로 찍었습니다. 자세와 카메라 값이 모두 같습니다.', '지금 화면 주소 복사를 눌러 샷 시트에 붙여 두세요. 그 주소를 열면 같은 컷이 다시 나옵니다.'), ('17', '01_joy.html'): ('눈을 반짝이며 기뻐하는 얼굴입니다. 눈을 크게 뜬 채 입이 열렸습니다.', '표정에서 기쁨을 눌러 보세요. 같은 기쁨인데 이번에는 눈이 감깁니다.'), ('17', '02_surprise.html'): ('충격을 받은 얼굴입니다. 눈동자가 아주 작아졌습니다.', '하나씩 조절하기에서 눈동자 크기를 100까지 키워, 놀람이 얼마나 약해지는지 보세요.'), ('17', '03_anger.html'): ('두 눈을 꽉 감은 화난 얼굴입니다. 미간 쪽으로 힘이 모였습니다.', '표정에서 분노를 눌러 노려보는 화와 견주어 보세요.'), ('17', '04_sad.html'): ('소리 내어 우는 얼굴입니다. 눈을 꽉 감고 입을 크게 벌렸습니다.', '표정에서 슬픔을 눌러 참는 슬픔과 견주어 보세요.'), ('17', '05_dislike.html'): ('싫어서 고개를 돌린 얼굴입니다. 눈이 가늘어졌습니다.', '하나씩 조절하기에서 눈썹의 좌우 차이를 키워, 한쪽으로 구겨진 얼굴을 만들어 보세요.'), ('17', '06_fear.html'): ('두려워하는 얼굴입니다. 눈이 커지고 얼굴 위쪽에 그늘이 졌습니다.', '하나씩 조절하기에서 입꼬리를 올리고 내리며, 두려움과 놀람이 갈리는 곳을 찾아보세요.'), ('17', '08_gemini_sheet.html'): ('분노를 세기 50%로 맞춘 얼굴입니다. 일곱 명 모두 같은 숫자를 썼습니다.', '세기를 100%로 올리고, 아래 문장에서 표정 부분이 어떻게 바뀌는지 읽어 보세요.'), ('17', '07_body_angle.html'): ('화난 얼굴을 낮은 카메라로 올려다본 모습입니다.', '위아래를 28도로 올려 내려다보세요. 같은 표정이 약해 보이는지 견주어 봅니다.')}
+for (a,f),(x,y) in TX.items():c=D[a][f];D[a][f]=c[:6]+(x,y)+c[8:]
 n=sys.argv[1];R=f'/home/claude/drawing_lab_{n}';os.makedirs(R+'/assets/dolls',exist_ok=True);O={};U='https://adminmrobo.github.io/drawing_lab_engine_part01/'
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/index.html');g.wait_for_timeout(1800)
     for w,k in W:
         if w!='haru':g.evaluate("w=>VIEW.setWho(w)",w);g.wait_for_timeout(3500)
-        for f,(po,y,pt,d,sh,m,see,tr) in D[n].items():
-            h,u=g.evaluate("""([p,y,pt,d,sh,m])=>{const V=VIEW,q=s=>document.querySelector(s);{const L=[...document.querySelectorAll('#preset button')];(['dash','lunge'].includes(p)&&V.who[0]!=='x'&&L.find(b=>b.textContent.includes('운동'))||L[0]).click()};q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();V.own=false;V.ex=null;V.pw=100;V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab='pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[600,800]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",[po,y,pt,d,sh,m])
+        for f,c in D[n].items():
+            po,y,pt,d,sh,m,see,tr=c[:8];ex,pw=(c[8:]+(None,100))[:2] if len(c)<10 else c[8:]
+            h,u=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);{const L=[...document.querySelectorAll('#preset button')];(['dash','lunge'].includes(p)&&V.who[0]!=='x'&&L.find(b=>b.textContent.includes('운동'))||L[0]).click()};q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();if(ex){V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(FACES[V.who].filter(f=>f.id===ex)[0].v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[600,800]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",[po,y,pt,d,sh,m,ex,pw])
             im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB');im=im.resize((270,360) if sh=='full' else (270,270),Image.LANCZOS);s=f"{f.replace('part2/','p2_')[:-5]}_{w}.webp";im.save(f'{R}/assets/dolls/{s}',quality=80,method=6)
             e=O.setdefault(f,{'see':see,'try':tr,'d':[]});e['d'].append({'n':k,'f':s,'u':U+h,'w':im.width,'h':im.height})
 json.dump(O,open(f'{R}/build/dolls.json','w'),ensure_ascii=False,indent=1);print(n,len(O),sum(os.path.getsize(f'{R}/assets/dolls/'+x) for x in os.listdir(R+'/assets/dolls'))//1024,'KB')
