@@ -2,7 +2,7 @@
 (function(){
 var cv=document.getElementById('gl'),gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});if(!gl){document.getElementById('err').hidden=false;return}
 gl.getExtension('OES_standard_derivatives');
-var VS=`attribute vec3 p;attribute vec4 n,bi,bw;uniform vec4 bn[48];uniform mat4 M;uniform float back;uniform vec2 wy;
+var VS=`attribute vec3 p;attribute vec4 n,bi,bw;uniform vec4 bn[48];uniform mat4 M;uniform float back,lb;uniform vec2 wy;
 float W1(float y){return y<8.5?y:y<48.5?8.5+(y-8.5)*(wy.x-8.5)/40.:y<84.?wy.x+(y-48.5)*(wy.y-wy.x)/35.5:y<131.?wy.y+(y-84.)*(131.-wy.y)/47.:y;}
 uniform float bk,sd,ol,part,fit,hout;uniform vec3 wind;varying vec3 P,N,W;varying float w;
 void main(){P=p/150.;N=normalize(n.xyz);w=n.w/127.;if(bk>.5&&bk<1.5){W=N;gl_Position=M*vec4(P,1.);return;}float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/8.4));vec3 q=P;
@@ -11,7 +11,7 @@ void main(){P=p/150.;N=normalize(n.xyz);w=n.w/127.;if(bk>.5&&bk<1.5){W=N;gl_Posi
  vec3 o=vec3(0.),m=vec3(0.);float fl=0.;vec4 h=vec4(q,1.);
  for(int i=0;i<4;i++){float c=bw[i]/255.;int b=int(bi[i]+.5)*3;vec4 A=bn[b],B=bn[b+1],C=bn[b+2];o+=c*vec3(dot(A,h),dot(B,h),dot(C,h));m+=c*vec3(dot(A.xyz,N),dot(B.xyz,N),dot(C.xyz,N));if(b==45)fl+=c;}
  if(hr){float d=max(0.,(141.-P.y)/62.);o+=wind*fl*d*d*30.+wind*fl*d*sin(P.x*.5+P.y*.06)*2.5;o.y=max(o.y,.5+.05*fract(P.x*3.));}
- W=normalize(m);gl_Position=M*vec4(o+W*ol,1.);if(back>0.){float d=gl_Position.w+back;gl_Position.z=(1.0060181*d-24.0722168)/d*gl_Position.w;}}`;
+ W=normalize(m);gl_Position=M*vec4(o+W*ol,1.);float bb=back+(part<.5&&w<.5&&P.y<90.?lb*smoothstep(14.,34.,P.y):0.);if(bb>0.){float d=gl_Position.w+bb;gl_Position.z=(1.0060181*d-24.0722168)/d*gl_Position.w;}}`;
 var FS=`#extension GL_OES_standard_derivatives : enable
 precision highp float;varying vec3 P,N,W;varying float w;uniform float side,back;const vec3 AS=vec3(12.1,124.6,-1.6),AU=vec3(.648,-.761,-.028);uniform float bk;uniform vec2 dr;float gli=0.,gk=0.;uniform float ol,mode,part,px,fit,cut,shoeTop;uniform vec4 cov;uniform vec3 col;uniform vec4 F[6];uniform vec3 pl[10];uniform vec3 lg;uniform vec3 L,V;
 float ln(float d,float s){return 1.-smoothstep(s*.6,s*1.4,abs(d)/max(fwidth(d),1e-4)/px);}
@@ -111,7 +111,7 @@ void paint(){vec3 ink=rgb(38.,40.,62.);float nk=length(vec3(P.x/6.6,(P.y-133.3)/
 void main(){paint();if(bk<1.5)return;if(bk<2.5)gl_FragColor=vec4(vec3(clamp((dr.y-1./gl_FragCoord.w)/(dr.y-dr.x),.04,1.)),1.);else if(bk<3.5)gl_FragColor=vec4(1.);else gl_FragColor=vec4(vec3(1.-max(gk,gli)*.9),1.);}`;
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
 var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'n');gl.bindAttribLocation(pr,2,'bi');gl.bindAttribLocation(pr,3,'bw');gl.linkProgram(pr);gl.useProgram(pr);
-var U={};['bk','sd','dr','F','pl','lg','wy','bn','back','wind','side','M','ol','mode','part','px','L','V','fit','cut','cov','col','hout','shoeTop'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+var U={};['bk','lb','sd','dr','F','pl','lg','wy','bn','back','wind','side','M','ol','mode','part','px','L','V','fit','cut','cov','col','hout','shoeTop'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
 function buf(t,d){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b}
 /* 식구: 색과 관절 자리. pl = 머리, 윤기, 줄무늬 가닥, 그 윤기, 눈동자 어두운 색·밝은 색·테두리·동공, 눈썹, 머리 위 눈썹 */
 var WHO={haru:{pl:[243,132,152,255,192,200,58,76,150,110,132,204,28,62,140,96,196,240,30,52,112,18,30,74,128,56,84,118,36,72],ax:9.65,kx:7.6,knee:48.5,hip:84,lg:[9.8,7.7]},
@@ -166,7 +166,7 @@ function draw(){if(!ready)return;var q=Math.min(3,Math.max(2,devicePixelRatio||1
   gl.uniform1f(U.bk,pk);var sv=Math.abs(A.M[24]*C.f[0]+A.M[28]*C.f[1]+A.M[32]*C.f[2]);gl.uniform1f(U.sd,Math.max(0,Math.min(1,(sv-.72)/.22)));if(pk){var zs=Object.keys(A.J).map(function(k){var p=A.J[k];return [0,1,2].reduce(function(a,i){return a+(p[i]-C.e[i]*160)*C.f[i]},0)});gl.uniform2f(U.dr,Math.min.apply(0,zs)-12,Math.max.apply(0,zs)+12)}
   if(S.floor!==false&&!pk&&!S.clear&&C.e[1]>.02&&S.mode!==2){gl.useProgram(gp);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);[1,2,3].forEach(function(a){gl.disableVertexAttribArray(a)});gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.uniformMatrix4fv(GU.M,false,m);gl.uniform1f(GU.g,S.grid?1:0);gl.uniform1f(GU.px,q);var J=A.J,sp=[];[[J.ballL,9,0],[J.ballR,9,0],[J.heelL,8,0],[J.heelR,8,0],[J.pel,24,14],[J.wrL,7,4],[J.wrR,7,4]].forEach(function(a){sp.push(a[0][0],a[0][2],Math.max(0,a[0][1]-a[2]),a[1])});gl.uniform4fv(GU.s,new Float32Array(sp));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);[1,2,3].forEach(function(a){gl.enableVertexAttribArray(a)});gl.useProgram(pr)}
   gl.uniformMatrix4fv(U.M,false,m);gl.uniform4fv(U.bn,A.M);gl.uniform4fv(U.F,ff());var wh=WHO[S.who];gl.uniform3fv(U.pl,wh.pl.map(function(q){return q/255}));gl.uniform3f(U.lg,wh.lg[0],wh.lg[1],wh.lg[2]||0);gl.uniform2f(U.wy,wh.knee,wh.hip);gl.uniform3f(U.V,C.f[0],C.f[1],C.f[2]);gl.uniform3f(U.wind,A.wind[0],A.wind[1],A.wind[2]);gl.uniform3f(U.L,ld[0]/ln,ld[1]/ln,ld[2]/ln);gl.uniform1f(U.px,q);gl.uniform1f(U.mode,S.mode);
-  gl.uniform4f(U.cov,bare?999:tp[0],bare?-99:Math.max(tp[1],S.outer?33:-99),0,bare?999:md?cut+2:sk?76.5:cut+bt[2]);gl.uniform1f(U.hout,bare?0:(S.outer?4.6:S.top==='hoodie'?3.6:0)+S.fit*.8+(S.scarf?1.6:0));gl.uniform1f(U.shoeTop,!sk&&(S.bot==='jeans'||S.bot==='jogger')&&S.len<.25?16:99);
+  gl.uniform1f(U.lb,sk&&!bare?md?11:5:0);gl.uniform4f(U.cov,bare?999:tp[0],bare?-99:Math.max(tp[1],S.outer?33:-99),0,bare?999:md?52:sk?76.5:cut+bt[2]);gl.uniform1f(U.hout,bare?0:(S.outer?4.6:S.top==='hoodie'?3.6:0)+S.fit*.8+(S.scarf?1.6:0));gl.uniform1f(U.shoeTop,!sk&&(S.bot==='jeans'||S.bot==='jogger')&&S.len<.25?16:99);
   var DL=L.filter(function(it){return G[it[0]]}).concat(!S.seq&&POSES[S.pose].prop&&!bare?[['prop','prop']]:[]);S.DL=DL;S.par={bare:bare,cov:[bare?999:tp[0],bare?-99:Math.max(tp[1],S.outer?33:-99),0,bare?999:md?cut+2:sk?76.5:cut+bt[2]],hout:bare?0:(S.outer?4.6:S.top==='hoodie'?3.6:0)+S.fit*.8+(S.scarf?1.6:0),shoeTop:!sk&&(S.bot==='jeans'||S.bot==='jogger')&&S.len<.25?16:99};
   DL.forEach(function(it){var k=it[0],g=k==='prop'?PG():G[k],under=it[2]===.62,co=hex(S.col[it[1]]||'#ffffff');if(under)co=co.map(function(z){return z*.6});gl.uniform1f(U.back,under?4:0);gl.uniform3f(U.col,co[0],co[1],co[2]);gl.uniform1f(U.cut,it[3]||0);gl.uniform1f(U.side,it[4]||0);
    gl.uniform1f(U.fit,under?0:it[1]==='outer'?S.fit*1.1:it[1]==='top'&&S.top!=='blouse'&&S.top!=='sport'?S.fit*1.05:S.fit*(S.top==='blouse'&&it[1]==='top'?.8:S.top==='sport'&&it[1]==='top'?.15:1));
