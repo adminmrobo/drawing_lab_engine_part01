@@ -27,6 +27,10 @@
 
 만들기: 하루는 `body3d.py` → `wear3d.py` → `pack.py haru`, 모아, 시아, 작화선생은 `cast3d.py moa` → `pack.py moa`처럼 이름을 붙임
 
+## 총집편과 지식 색인
+- [총집편](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.html): 그림 강의와 자료 23편의 원리를 일곱 인형으로 보여 줍니다(161장). 인형을 누르면 그 장면이 열립니다.
+- 첫 페이지 아래의 지식 색인과 온톨로지·서지 꾸러미: 항목 52개, 관계 92개, 문헌 9개. 원본은 `kg/`, 만드는 코드는 `build/mkkg.py`와 `build/rt/`입니다.
+
 ## 저장 형식
 
 | 형식 | 쓰는 곳 | 확인한 것 |

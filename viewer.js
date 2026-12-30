@@ -48,7 +48,7 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
   else if(part>28.5){
    if(part<29.5){c=w<.09?rgb(226.,128.,132.):w<.15?rgb(178.,184.,196.):w<.84?rgb(246.,184.,52.):w<.94?rgb(236.,200.,156.):rgb(52.,50.,60.);}
    else if(part<30.5){if(!arm){if(z>0.&&ax<1.5&&y<120.5){li=max(li,.5*ln(x-1.2,.7));if(abs(x)<.38&&abs(fract((y-99.)/6.)-.5)<.065)c=vec3(.93);}li=max(li,.35*ln(z+3.5-(y-126.)*.2,.6)*step(112.,y));}else{float d=dot(vec3(ax,y,z)-AS,AU);li=max(li,.65*max(ln(d-19.8,.8),ln(d-23.4,.8)));}if(y>126.)li=max(li,.0);}
-   else{if(y>96.5&&(z<0.||ax>2.0))c*=.62;if(y>96.4&&z>0.&&ax<2.){c=rgb(206.,210.,220.);if(ax<1.2&&abs(y-98.)<.8)c=col*.6;}li=max(li,.5*ln(y-96.5,.7));if(z>0.){li=max(li,.45*ln(ax-7.4+(y-95.)*.02,.6)*step(y,80.));li=max(li,.55*ln(ax-9.6-(96.-y)*.42,.7)*step(86.,y)*step(y,96.));li=max(li,.55*ln(x,.7)*step(80.,y)*step(y,96.));}li=max(li,.6*ln(y-11.2,.7));}
+   else{if(y>96.5&&(z<0.||ax>2.0))c*=.62;if(y>96.4&&z>0.&&ax<2.){c=rgb(206.,210.,220.);if(ax<1.2&&abs(y-98.)<.8)c=col*.6;}li=max(li,.5*ln(y-96.5,.7));if(z>0.){li=max(li,.45*ln(ax-7.4+(y-95.)*.02,.6)*step(y,80.));li=max(li,.55*ln(ax-9.6-(96.-y)*.42,.7)*step(86.,y)*step(y,96.));li=max(li,.55*ln(x,.7)*step(80.,y)*step(y,96.));}li=max(li,.6*ln(y-11.2,.7));}if(mode>2.5&&part>29.5){float g=w*6.+fit;c=mix(rgb(230.,84.,120.),mix(rgb(250.,212.,160.),rgb(200.,224.,244.),smoothstep(1.4,3.6,g)),smoothstep(.75,1.5,g));}
   }
   else if(part>25.5){
    if(part<26.5){c=mix(rgb(150.,154.,168.),rgb(250.,251.,255.),smoothstep(-.3,.7,N.x*sign(x)*.4+N.y*.7+N.z*.4));}
