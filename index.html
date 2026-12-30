@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>캐릭터 엔진 1부 — 연구소 식구의 자세와 표정, 카메라, 옷</title>
-<meta name="description" content="하루와 모아 인형의 자세, 표정, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 연구실 도구">
+<meta name="description" content="연구소 식구 인형의 자세, 표정, 카메라, 옷을 바꾸고 원래 2D 그림과 나란히 보는 연구실 도구">
 <style>
 :root{--ink:#26283e;--sub:#5d6178;--line:#dcdfea;--navy:#27376f;--rose:#c93a66;--soft:#f5f6fa}*{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -63,7 +63,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px}
 <div class="outs"><div><h3>처음부터 그릴 때 (GPT, Qwen 공통)</h3><pre id="p1"></pre><button data-c="p1">문장 복사</button></div>
 <div><h3>이미 있는 그림의 각도만 바꿀 때</h3><p class="hint">LoRA는 그림 모델에 덧붙이는 작은 추가 학습 파일입니다. 완성된 그림 한 장을 넣고 아래 문장만 적습니다.</p><p class="hint">Qwen-Image-2.1과 다각도 LoRA(akhaliq). 세기 0.8~1.0</p><pre id="p2"></pre><button data-c="p2">문장 복사</button><p class="hint" id="n2"></p><p class="hint">Qwen-Image-Edit-2511과 다각도 LoRA(fal)</p><pre id="p3"></pre><button data-c="p3">문장 복사</button><p class="hint" id="n3"></p></div></div>
 <h2>기준 시트와 겹쳐 보기</h2><p>분홍색이 인형의 윤곽입니다. 막대로 진하기를 바꿔 어긋난 곳을 찾아보세요. 머리카락은 빼고 몸과 옷만 겹쳤습니다.</p><input type="range" id="op" min="0" max="100" value="50" aria-label="인형 윤곽의 진하기" style="max-width:420px"><div class="lay"><img src="sheet_haru.webp" id="sheet" alt="전신 시트의 앞모습과 뒷모습"><img src="sil_haru.webp" id="sil" alt=""></div>
-<footer><p>폭과 길이는 각자의 전신 시트 앞·뒤 모습에서 쟀고, 옆 두께는 비슷한 비율로 정했습니다. 캐릭터 저작권: 주인장(안상선). 하루와 모아는 20대 성인입니다.</p>
+<footer><p>폭과 길이는 각자의 전신 시트 앞·뒤 모습에서 쟀고, 옆 두께는 비슷한 비율로 정했습니다. 캐릭터 저작권: 주인장(안상선). 하루, 모아, 시아는 20대 성인입니다.</p>
 <p>표정 그림은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>의 E01~E24입니다. 인형의 표정값은 그 그림을 보고 맞췄고, 손동작과 만화 기호(땀방울, 느낌표, 연기)는 넣지 않았습니다.</p>
 <p>원래 그림은 18편과 19편의 GPT 생성 그림, 포즈 라이브러리의 로컬 모델(Qwen-Image-2.1) 생성 그림입니다. 18편 그림의 카메라 방향과 거리는 그때 쓴 값이고 화면 속 크기와 위치만 그림에 맞춰 옮겼습니다. 19편과 포즈 라이브러리 그림의 카메라는 정확한 기록이 없어 눈으로 맞췄습니다.</p>
 <p>자세와 카메라 값은 <a href="https://adminmrobo.github.io/drawing_lab_18/">포즈·격투 편</a>, <a href="https://adminmrobo.github.io/drawing_lab_15/">카메라 앵글 편</a>과 같은 방식이고, 일상 자세는 <a href="https://adminmrobo.github.io/fruitfly-lab-pose-female-member/">포즈 프롬프트 라이브러리</a>를 보고 맞췄습니다. 옷의 품과 접점은 <a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">옷장 편</a>의 원리입니다.</p>

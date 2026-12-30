@@ -37,12 +37,16 @@ MOA={'E01':('a gentle joyful smile with eyes closed in happy upward arcs, mouth 
  'E16':('a proud, satisfied face with eyes closed in soft upward arcs, closed-mouth smile, light blush',dict(ol=0,o_r=0,ar=.9,bh=.3,mw=1,mc=.95,bl=.6)),
  'E18':(None,dict(ol=.8,o_r=.8,gx=-.65,bt=.5,bh=-.2,mw=.5,mc=-.7,wv=.4,bl=.7)),
  'E23':(None,dict(dt=1,bt=0,bh=.1,mw=.8,mc=.1))}
+SIA={'E09':(None,dict(gx=.6,gy=.45,ba=.4,bt=-.2,mw=.6,mc=.1,mx=.2,hr=6)),'E10':('a warm open smile with a playful wink of her right eye',dict(o_r=0,ar=.9,ll=.15,bh=.2,mo=.35,mw=1,mc=.9,bl=.5)),
+ 'E06':(None,dict(ol=.7,o_r=.7,gx=.65,bt=.7,bh=-.3,mo=.25,mw=.8,mc=-.8,ht=22)),'E16':('a proud calm face, warm eyes looking at the viewer, closed-mouth satisfied smile, head slightly turned',dict(ol=.9,o_r=.9,ll=.2,bh=.2,mw=1.05,mc=1,bl=.5,hr=-6)),
+ 'E18':(None,dict(ol=.8,o_r=.8,gx=.7,bt=.6,bh=-.2,mw=.45,mc=-.6,wv=.4,bl=.5,ht=-22)),'E20':('a comic awkward face, half-lidded blank eyes with square dark irises, flat mouth',dict(ol=.55,o_r=.55,bt=-.3,bh=.1,mw=.6,mc=-.2)),
+ 'E17':(None,dict(ol=.22,o_r=.22,ar=-.8,bt=-.25,mo=.55,mw=.65,mc=0,te=.3,bl=.4,hr=6,hn=4))}
 ALL={}
-for who,U in(('haru',{}),('moa',MOA)):
+for who,U in(('haru',{}),('moa',MOA),('sia',SIA)):
     D=[];os.makedirs(f'faces/{who}',exist_ok=True)
     for i,s,n,en,v,u,t in E:
         m=Image.open(f'/home/claude/ext_ab/fruitfly-lab-expressions/images/{who}/{i}_{s}.png').convert('RGB')
-        if who=='moa':m=m.crop((0,0,452,452))   # 오른쪽 끝의 옆 그림 조각과 검은 띠를 뺀다
+        if who!='haru':m=m.crop((0,0,452,452))   # 오른쪽 끝의 옆 그림 조각과 검은 띠를 뺀다
         w=min(m.size);x=(m.width-w)//2;m=m.crop((x,0,x+w,w)).resize((400,400),Image.LANCZOS);m.save(f'faces/{who}/{i}.webp',quality=78,method=6)
         if i in U:en=U[i][0] or en;v=U[i][1]
         v={('or' if k=='o_r' else k):a for k,a in v.items()};D.append(dict(id=i,n=n,en=en,v=v,u=u,t=t))
