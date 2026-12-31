@@ -4,7 +4,7 @@
 
 文 Ahn Sangsun（株式会社M-Robo 代表）
 
-[ツールを開く](https://adminmrobo.github.io/drawing_lab_engine_part01/index.ja.html) · [総集編：絵の講義23編を七体の人形で](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.ja.html)
+[ツールを開く](https://adminmrobo.github.io/drawing_lab_engine_part01/index.ja.html) · [総集編：絵の講義24編を七体の人形で](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.ja.html)
 
 ![](og.png)
 

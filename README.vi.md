@@ -4,7 +4,7 @@
 
 Tác giả: Ahn Sangsun (Giám đốc M-Robo)
 
-[Mở công cụ](https://adminmrobo.github.io/drawing_lab_engine_part01/index.vi.html) · [Tuyển tập: 23 bài học vẽ với bảy búp bê](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.vi.html)
+[Mở công cụ](https://adminmrobo.github.io/drawing_lab_engine_part01/index.vi.html) · [Tuyển tập: 24 bài học vẽ với bảy búp bê](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.vi.html)
 
 ![](og.png)
 

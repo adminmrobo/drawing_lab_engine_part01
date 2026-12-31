@@ -4,7 +4,7 @@
 
 作者 Ahn Sangsun（M-Robo 公司代表）
 
-[打开工具](https://adminmrobo.github.io/drawing_lab_engine_part01/index.zh.html) · [总集篇：用七个人偶看 23 篇绘画课程](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.zh.html)
+[打开工具](https://adminmrobo.github.io/drawing_lab_engine_part01/index.zh.html) · [总集篇：用七个人偶看 24 篇绘画课程](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.zh.html)
 
 ![](og.png)
 

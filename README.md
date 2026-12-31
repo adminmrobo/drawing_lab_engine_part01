@@ -30,7 +30,7 @@
 만들기: 하루는 `body3d.py` → `wear3d.py` → `pack.py haru`, 모아, 시아, 작화선생은 `cast3d.py moa` → `pack.py moa`처럼 이름을 붙임
 
 ## 총집편과 지식 색인
-- [총집편](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.html): 그림 강의와 자료 23편의 원리를 일곱 인형으로 보여 줍니다(161장). 인형을 누르면 그 장면이 열립니다.
+- [총집편](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.html): 그림 강의와 자료 24편의 원리를 일곱 인형으로 보여 줍니다(168장). 인형을 누르면 그 장면이 열립니다.
 - 첫 페이지 아래의 지식 색인과 온톨로지·서지 꾸러미: 항목 52개, 관계 92개, 문헌 9개. 원본은 `kg/`, 만드는 코드는 `build/mkkg.py`와 `build/rt/`입니다.
 
 - 외국어판: 영어, 중국어, 일본어, 우즈베크어, 러시아어, 베트남어. `build/i18n.py`가 `build/tr/`의 번역으로 `index.*.html`, `l/`을 만들고, `build/collect.py`가 총집편을 일곱 언어로 만듭니다. 원어민 검수는 아직 받지 않았습니다.

@@ -4,7 +4,7 @@
 
 Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari)
 
-[Vositani ochish](https://adminmrobo.github.io/drawing_lab_engine_part01/index.uz.html) · [Toʻplam: yetti qoʻgʻirchoq bilan 23 ta rasm darsi](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.uz.html)
+[Vositani ochish](https://adminmrobo.github.io/drawing_lab_engine_part01/index.uz.html) · [Toʻplam: yetti qoʻgʻirchoq bilan 24 ta rasm darsi](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.uz.html)
 
 ![](og.png)
 

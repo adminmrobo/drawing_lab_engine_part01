@@ -4,7 +4,7 @@
 
 By Ahn Sangsun (CEO, M-Robo Inc.)
 
-[Open the tool](https://adminmrobo.github.io/drawing_lab_engine_part01/index.en.html) · [Collection: 23 drawing lessons on seven dolls](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.en.html)
+[Open the tool](https://adminmrobo.github.io/drawing_lab_engine_part01/index.en.html) · [Collection: 24 drawing lessons on seven dolls](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.en.html)
 
 ![](og.png)
 

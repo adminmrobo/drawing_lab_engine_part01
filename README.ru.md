@@ -4,7 +4,7 @@
 
 Автор: Ahn Sangsun (директор M-Robo)
 
-[Открыть инструмент](https://adminmrobo.github.io/drawing_lab_engine_part01/index.ru.html) · [Сборник: 23 урока рисования с семью куклами](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.ru.html)
+[Открыть инструмент](https://adminmrobo.github.io/drawing_lab_engine_part01/index.ru.html) · [Сборник: 24 урока рисования с семью куклами](https://adminmrobo.github.io/drawing_lab_engine_part01/collection.ru.html)
 
 ![](og.png)
 
