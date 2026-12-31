@@ -167,7 +167,7 @@
 173|White ribbon|白色丝带|白いリボン|Oq lenta|Белая лента|Nơ trắng
 174|Bow tie|蝴蝶领结|蝶ネクタイ|Kapalak galstuk|Галстук-бабочка|Nơ cổ
 175|Cardigan and jeans|开衫与牛仔裤|カーディガンとジーンズ|Kardigan va jinsi|Кардиган и джинсы|Áo cardigan và quần jean
-176|Character 3 (Sia)|角色3（西娅）|キャラクター3（シア）|3-personaj (Sia)|Персонаж 3 (Сиа)|Nhân vật 3 (Sia)
+176|Character 3 (Sia)|角色3（西娅）|キャラクター3（シア）|3-personaj (Sia)|Персонаж 3 (Сия)|Nhân vật 3 (Sia)
 177|Silver earrings|银色耳环|銀のイヤリング|Kumush sirgʻalar|Серебряные серьги|Bông tai bạc
 178|Gray ribbon|灰色丝带|灰色のリボン|Kulrang lenta|Серая лента|Nơ xám
 179|White apron|白色围裙|白いエプロン|Oq fartuk|Белый фартук|Tạp dề trắng
