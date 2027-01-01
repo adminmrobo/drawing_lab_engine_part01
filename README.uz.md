@@ -42,6 +42,6 @@ Har bir personajning toʻliq boʻy varagʻidan oʻlchab yasalgan 3D qoʻgʻircho
 
 - Asl rasmlar: [18-laboratoriya](https://adminmrobo.github.io/drawing_lab_18/) va 19-laboratoriyaning GPT rasmlari hamda [pozalar kutubxonasi](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/)ning mahalliy Qwen-Image-2.1 rasmlari. 19-laboratoriya va pozalar kutubxonasi kamerasi koʻz bilan moslangan. Ifodalar: [kutubxona](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01–E24.
 - Kamerani tortib LoRA matniga aylantirish gʻoyasi [qwenmultiangle](https://github.com/amrrs/qwenmultiangle)dan, bir xil qiymat bir xil tana berishi gʻoyasi [anime-body](https://github.com/aigamedev916/anime-body)dan oʻrganilgan. Ularning kodi, modeli va rasmlari ishlatilmagan. LoRA yorliqlari: [akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA).
-- GPTdagi kichik sinovda (jami sakkizta rasm, har usulda bittadan) qoʻgʻirchoq bilan yaratilgan toʻrtta rasmning konturi 83–88%, faqat matndan yaratilganlari 48–57% ustma-ust tushdi.
+- GPTdagi kichik sinovda (toʻrtta sahna, har usulda uchtadan, jami 24 ta rasm) qoʻgʻirchoq bilan yaratilgan oʻn ikki rasmning konturi oʻrtacha 87% (82–91%), faqat matndan yaratilganlari 53% (45–67%) ustma-ust tushdi.
 - Personajlar mualliflik huquqi: Ahn Sangsun. Barcha personajlar voyaga yetgan.
 - Tarjimani hali ona tilida soʻzlovchi tekshirmagan.

@@ -42,6 +42,6 @@
 
 - 元の絵：[18編](https://adminmrobo.github.io/drawing_lab_18/)と19編はGPT生成、[ポーズライブラリ](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/)はローカルのQwen-Image-2.1生成です。19編とポーズライブラリのカメラは目で合わせた値です。表情：[表情ライブラリ](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01〜E24。
 - カメラを動かしてLoRAの文に変える考えは[qwenmultiangle](https://github.com/amrrs/qwenmultiangle)、値が同じなら同じ体になるという考えは[anime-body](https://github.com/aigamedev916/anime-body)から学びました。どちらのコード・モデル・絵も使っていません。LoRAのラベル：[akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)。
-- GPTでの小さな試験（全部で八枚、方法ごとに一枚）では、人形も渡した四枚の輪郭の重なりは83〜88%、文だけの四枚は48〜57%でした。
+- GPTでの小さな試験（四つの場面、方法ごとに三枚、全部で24枚）では、人形も渡した十二枚の輪郭の重なりは平均87%（82〜91%）、文だけの十二枚は53%（45〜67%）でした。
 - キャラクターの著作権：Ahn Sangsun。キャラクターはすべて成人です。
 - 翻訳はまだ母語話者の確認を受けていません。

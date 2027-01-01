@@ -46,7 +46,7 @@ ff=n('Method','first-last-frame','첫 장면과 끝 장면 그림','First and la
 iou=n('Metric','silhouette-overlap','윤곽 겹침','Silhouette overlap','#result',2,'겹친 넓이 ÷ 둘을 합친 넓이. 자세와 방향이 같을수록 커진다','accuracy-metrics',dom=A,fam='evaluation')
 lw=n('Limitation','text-only-angle','글로만 전하기 어려운 각도','Angles are hard to convey in text','#top',1,'"살짝 왼쪽에서 올려다본 모습"은 글로만 전하기 어렵다','prompting',dom=A,fam='language')
 ls=n('Limitation','long-skirt-tear','긴 치마의 큰 동작','Long skirts in large motions','#kickn',2,'긴 치마로 큰 동작을 하면 치마가 찢어지거나 겹쳐 보일 수 있다','clothing-folds',fam='surface')
-lo=n('Limitation','one-image-per-method','한 장씩만 해 본 비교','One image per condition','#result',2,'방법마다 한 장씩 여덟 장만 만들어 다시 하면 숫자가 달라질 수 있다','accuracy-metrics',dom=A,fam='evaluation')
+lo=n('Limitation','one-image-per-method','네 장면만 해 본 비교','Only four scenes compared','#result',2,'네 장면을 방법마다 세 장씩 만들어 본 결과라 다른 자세에서는 숫자가 달라질 수 있다','accuracy-metrics',dom=A,fam='evaluation')
 lt=n('Limitation','cel-shading-not-exported','파일에 담기지 않는 외곽선과 그늘','Screen-only outline and shading','#save',2,'만화풍 외곽선과 그늘은 화면에서 그려 파일에는 들어가지 않는다','light-shadow',fam='tools')
 lay=n('Method','image-layers','겹으로 나눈 그림','Pictures split into layers','#layers',2,'몸, 옷, 머리카락을 따로 그려 켜고 끌 수 있게 한 그림','character-sheet',dom=A)
 clo=n('Method','cloth-simulation','천 계산','Cloth simulation','#kickn',3,'긴 치마를 작은 점으로 나누고 다리와 바닥에 부딪히게 해 늘어진 모양을 구한다','clothing-folds',fam='surface')

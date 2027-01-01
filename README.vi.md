@@ -42,6 +42,6 @@ Tác giả: Ahn Sangsun (Giám đốc M-Robo)
 
 - Tranh gốc: tranh GPT của [Bài 18](https://adminmrobo.github.io/drawing_lab_18/) và Bài 19, tranh Qwen-Image-2.1 cục bộ của [thư viện tư thế](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/). Máy quay của Bài 19 và thư viện tư thế được khớp bằng mắt. Biểu cảm: [thư viện](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01–E24.
 - Ý tưởng kéo máy quay thành câu LoRA học từ [qwenmultiangle](https://github.com/amrrs/qwenmultiangle), ý tưởng cùng giá trị thì cùng cơ thể học từ [anime-body](https://github.com/aigamedev916/anime-body). Không dùng mã, mô hình hay tranh của hai nơi đó. Nhãn LoRA: [akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA).
-- Trong thử nghiệm nhỏ với GPT (tám tranh, mỗi cách một tranh), đường viền của bốn tranh có búp bê trùng 83–88%, bốn tranh chỉ có câu trùng 48–57%.
+- Trong thử nghiệm nhỏ với GPT (bốn cảnh, mỗi cách ba tranh, tổng cộng 24 tranh), đường viền của mười hai tranh có búp bê trùng trung bình 87% (82–91%), mười hai tranh chỉ có câu trùng 53% (45–67%).
 - Bản quyền nhân vật: Ahn Sangsun. Tất cả nhân vật đều là người lớn.
 - Bản dịch chưa được người bản ngữ kiểm tra.

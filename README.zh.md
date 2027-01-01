@@ -42,6 +42,6 @@
 
 - 原图：[研究室18](https://adminmrobo.github.io/drawing_lab_18/) 与研究室19 的 GPT 生成图，以及[姿势库](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/)的本地 Qwen-Image-2.1 生成图。研究室19 与姿势库的镜头由目测匹配。表情：[表情库](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01~E24。
 - 拖动镜头转换成 LoRA 文字的想法来自 [qwenmultiangle](https://github.com/amrrs/qwenmultiangle)，数值相同则身体相同的想法来自 [anime-body](https://github.com/aigamedev916/anime-body)。未使用两者的代码、模型和图片。LoRA 标签：[akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)。
-- 在 GPT 的小型测试中（共八张，每种方法一张），附上人偶的四张与人偶轮廓重合 83~88%，仅用文字的四张为 48~57%。
+- 在 GPT 的小型测试中（四个场景，每种方法三张，共24张），附上人偶的十二张与人偶轮廓平均重合 87%（82~91%），仅用文字的十二张为 53%（45~67%）。
 - 角色著作权：Ahn Sangsun。所有角色均为成年人。
 - 译文尚未经母语者校对。

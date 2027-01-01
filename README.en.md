@@ -42,6 +42,6 @@ Change the pose, expression, camera and clothes of 3D dolls built from each char
 
 - Original art: GPT images from [Lab 18](https://adminmrobo.github.io/drawing_lab_18/) and Lab 19, and local Qwen-Image-2.1 images from the [pose library](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/). Cameras for Lab 19 and the pose library were matched by eye. Expressions: [library](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01–E24.
 - The idea of turning a dragged camera into LoRA text comes from [qwenmultiangle](https://github.com/amrrs/qwenmultiangle), and the idea that the same values give the same body from [anime-body](https://github.com/aigamedev916/anime-body). No code, models or images from either were used. LoRA labels: [akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA).
-- In a small test with GPT (eight images, one per method), the four images made with the doll overlapped its outline by 83–88%; the four made from text only, by 48–57%.
+- In a small test with GPT (four scenes, three images per method, 24 in all), the twelve images made with the doll overlapped its outline by 87% on average (82–91%); the twelve made from text only, by 53% (45–67%).
 - Character copyright: Ahn Sangsun. All characters are adults.
 - This translation has not been checked by a native speaker yet.

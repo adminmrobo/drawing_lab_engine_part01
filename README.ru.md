@@ -42,6 +42,6 @@
 
 - Исходные рисунки: картинки GPT из [лаборатории 18](https://adminmrobo.github.io/drawing_lab_18/) и лаборатории 19, картинки локальной Qwen-Image-2.1 из [библиотеки поз](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/). Камера для лаб. 19 и библиотеки поз подобрана на глаз. Выражения: [библиотека](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01–E24.
 - Идея превращать движение камеры в текст для LoRA — из [qwenmultiangle](https://github.com/amrrs/qwenmultiangle), идея «одни значения — одно тело» — из [anime-body](https://github.com/aigamedev916/anime-body). Код, модели и картинки оттуда не использованы. Метки LoRA: [akhaliq (Apache-2.0)](https://huggingface.co/akhaliq/Qwen-Image-2.1-Multiple-Angles-LoRA), [fal](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA).
-- В небольшой проверке с GPT (восемь картинок, по одной на способ) контур четырёх картинок с куклой совпал на 83–88%, а четырёх только по тексту — на 48–57%.
+- В небольшой проверке с GPT (четыре сцены, по три картинки на способ, всего 24) контур двенадцати картинок с куклой совпал в среднем на 87% (82–91%), двенадцати картинок только по тексту — на 53% (45–67%).
 - Права на персонажей: Ahn Sangsun. Все персонажи взрослые.
 - Перевод ещё не проверен носителем языка.

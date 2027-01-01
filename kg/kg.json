@@ -801,8 +801,8 @@
    "id": "lab:limitation/one-image-per-method",
    "type": "Limitation",
    "label": {
-    "ko": "한 장씩만 해 본 비교",
-    "en": "One image per condition"
+    "ko": "네 장면만 해 본 비교",
+    "en": "Only four scenes compared"
    },
    "page": "drawing_lab_engine_part01",
    "anchor": "#result",
@@ -817,7 +817,7 @@
     "ai"
    ],
    "definition": {
-    "ko": "방법마다 한 장씩 여덟 장만 만들어 다시 하면 숫자가 달라질 수 있다"
+    "ko": "네 장면을 방법마다 세 장씩 만들어 본 결과라 다른 자세에서는 숫자가 달라질 수 있다"
    }
   },
   {
