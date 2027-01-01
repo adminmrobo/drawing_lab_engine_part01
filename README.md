@@ -11,6 +11,7 @@
 | `index.html`, `ui.js`, `viewer.js` | 화면과 조절 단추. 외부 라이브러리 없음 |
 | `cast.js` | 인물마다 다른 글과 옷 구성 |
 | `haru_doll.js`, `moa_doll.js`, `sia_doll.js`, `teacher_doll.js`, `x1_doll.js`, `x2_doll.js`, `x3_doll.js` | 인형과 옷 데이터. 인물을 고를 때 불러옴 |
+| `doctor_doll.js`, `cast_doctor.js` | 박사 인형과 옷 구성(첫 화면에는 아직 넣지 않음). [소품 특집 7장](https://adminmrobo.github.io/drawing_lab_props/07_outfit_camera.html?who=doctor)이 불러 씁니다. 만드는 법: `build/doctor3d.py` → `pack.py doctor` |
 | `save.js` | 3D 파일(GLB, 로블록스용 GLB, USDZ, OBJ, BVH), 합성용 그림, 5초 영상(MP4) 저장 |
 | `results/` | 인형 그림을 함께 준 것과 문장만 준 것의 GPT 결과 비교(네 장면, 2026-12-30) |
 | `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |

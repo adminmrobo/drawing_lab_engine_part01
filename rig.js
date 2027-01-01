@@ -43,13 +43,13 @@ function place(o,opt){var M=[],J={},b=o.bones;function set(i,m,rest,to){M[i]=[m,
  var F=new Float32Array(16*12);M.forEach(function(m,i){for(var r=0;r<3;r++){F[i*12+r*4]=m[0][3*r];F[i*12+r*4+1]=m[0][3*r+1];F[i*12+r*4+2]=m[0][3*r+2];F[i*12+r*4+3]=m[1][r]}});
  return {M:F,J:J,look:o.N.f,wind:wd,hand:o.hand,air:(o.air||0)*H}}
 function ss(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
-var EX={body:0,tee:1,sport:0,blouse:2,dress:1,hoodie:2,labcoat:3.4,coat:3.6,cardigan:3,maid:1.4,maidb:2,apron:2.6,trim:2.6,shirt:2.2},LOW={skirt:[8,.92,0],dress:[8,.92,0],labcoat:[9,.8,0],coat:[9,.8,0],cardigan:[8,.8,0],maid:[9,.92,.8],maidb:[10,.92,.85],apron:[10,.92,.85]};
+var EX={body:0,tee:1,sport:0,blouse:2,dress:1,hoodie:2,labcoat:3.4,coat:3.6,cardigan:3,maid:1.4,maidb:2,apron:2.6,trim:2.6,shirt:2.2,dshirt:2.2},LOW={skirt:[8,.92,0],dress:[8,.92,0],labcoat:[9,.8,0],coat:[9,.8,0],cardigan:[8,.8,0],maid:[9,.92,.8],maidb:[10,.92,.85],apron:[10,.92,.85]};
 /* 꼭짓점 하나가 따라갈 뼈 네 개와 몫 */
 function weights(k,p,n){var I=new Uint8Array(n*4),W=new Uint8Array(n*4),q=[],D=[0,1,2,0];
  for(var i=0;i<n;i++){var x=p[3*i]/150,y=p[3*i+1]/150,z=p[3*i+2]/150,ax=Math.abs(x),L=x>=0,w=new Float32Array(16),j;
   if(k==='hand'||k==='fist'||k==='open')w[L?5:8]=1;
   else if(k==='foot'||k==='sneaker'||k==='boots'||k==='loafers'){var f=1-ss(6.5,11.5,y),s2=k==='boots'?1:1;w[L?11:14]=f;w[L?10:13]=1-f}
-  else if(k==='cord')w[1]=1;else if(k==='bow'||k==='beret'||k==='glass'||k==='hood'||k==='band'||k==='ribbon'||k==='ear'||k==='drop'||k==='pencil')w[2]=1;
+  else if(k==='cord')w[1]=1;else if(k==='bow'||k==='beret'||k==='glass'||k==='glassr'||k==='hood'||k==='band'||k==='ribbon'||k==='ear'||k==='drop'||k==='pencil')w[2]=1;
   else if(k==='head'){var nk=Math.hypot(x,z+1.5)<4.9?ss(129,138.5,y):1;w[2]=nk;w[1]=1-nk}
   else if(k==='hairL'||k==='hairS'){var h=ss(k==='hairL'?(bob?112:126):120,bob?138:144,y);if(z>-1&&y>139)h=Math.max(h,.8);w[2]=h;w[15]=1-h}
   else if(k==='scarf'){var c=ss(127,134,y)*.5;w[2]=c;w[1]=1-c}
