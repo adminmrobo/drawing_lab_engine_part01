@@ -17,6 +17,7 @@
 | `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |
 | `docs/persona_review_2027-01-02.md` | 두 번째 페르소나 검사와 고친 것, 남은 것 |
 | `tex/*_shade.webp`, `build/mkdetail.py` | 겹 그림에서 뽑은 옷 주름의 명암과 만드는 법 |
+| `parts/`, `build/repack.py` | 옷 한 벌씩 나눈 파일과, 인형을 모양 그대로 작게 묶는 도구. 첫 화면은 몸·얼굴·머리카락과 지금 입은 옷만 받는다 |
 | `build/overlap.py` | 인형 그림과 만든 그림의 윤곽 겹침을 재는 도구 |
 | `build/all.sh` | 다른 언어 화면을 다시 만들고 판 번호를 붙인다 |
 | `poses.js` | 자세 값과 동작 순서. 18편의 자세 코드에 일상 자세를 더함 |

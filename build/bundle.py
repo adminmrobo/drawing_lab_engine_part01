@@ -7,7 +7,7 @@ s=s.replace('src="sheet_haru.webp"','src="'+SCN['sheet_haru']+'"').replace('src=
 s=re.sub(r'src="(results/[^"]+)"',lambda m:'src="'+E(m[1])+'"',s)
 for f in re.findall(r'<script src="([^"]+)"',s):
     t=open(f).read()
-    if f=='haru_doll.js':t+=''.join(open(w+'_doll.js').read() for w in W[1:])
+    if f=='haru_doll.js':t+=''.join(open(w+'_doll.js').read() for w in W[1:])+''.join(open(q).read() for q in sorted(__import__('glob').glob('parts/*.js')))
     if f=='links.js':t='window.SCN='+json.dumps(SCN)+';'+t
     s=s.replace(f'<script src="{f}"></script>','<script>'+t+'</script>')
 s=s.replace('href="collection.html"','href="https://adminmrobo.github.io/drawing_lab_engine_part01/collection.html"')

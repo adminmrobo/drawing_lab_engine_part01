@@ -26,7 +26,7 @@ def make(who='haru',scale=5):
     a=np.asarray(big,float);sx,sy=E['skin'];skin=np.median(a[(sy[0]-y0)*scale:(sy[1]-y0)*scale,(sx[0]-x0)*scale:(sx[1]-x0)*scale].reshape(-1,3),axis=0)
     d=np.linalg.norm(a-skin,axis=2);alpha=np.clip((d-22)/30,0,1)*np.clip(near*1.5,0,1);fx=np.linspace(0,1,a.shape[1]);fy=np.linspace(0,1,a.shape[0])[:,None];alpha=alpha*np.clip((1-fx)[None,:]/(.07+.22*np.clip((fy-.5)/.2,0,1)),0,1)*np.clip(fx/.03,0,1)[None,:]   # 그림 가장자리는 서서히 지운다(오른쪽 아래의 얼굴 윤곽선은 더 넓게)
     out=np.dstack([a,alpha*255]).astype(np.uint8)   # 피부색과 다른 곳만 남긴다
-    os.makedirs(os.path.join(ROOT,'tex'),exist_ok=True);p=os.path.join(ROOT,'tex',who+'_eye.png');Image.fromarray(out,'RGBA').save(p,optimize=True)
+    os.makedirs(os.path.join(ROOT,'tex'),exist_ok=True);p=os.path.join(ROOT,'tex',who+'_eye.webp');Image.fromarray(out,'RGBA').save(p,quality=92,method=6,exact=True)
     k=E['k'];cx,cy=E['cm'];rect=(cx+(x0-E['c'][0])*k,cy-(y1-E['c'][1])*k,cx+(x1-E['c'][0])*k,cy-(y0-E['c'][1])*k)
     print(p,out.shape,os.path.getsize(p)//1024,'KB','그림이 덮는 범위(cm) x0,y0,x1,y1 =',[round(v,3) for v in rect]);return rect
 if __name__=='__main__':

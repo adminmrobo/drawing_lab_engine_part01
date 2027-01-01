@@ -21,6 +21,8 @@ function draw(){var nm=T(W.filter(function(q){return q[0]===s.w})[0][1]);pc.repl
  var h=E('div','bu');[['v00','bust',X.v0,X.n],['v30','bust',X.v1,X.n],['v00','bust_chibi',X.v0,X.c],['v30','bust_chibi',X.v1,X.c]].forEach(function(q){var f=E('figure'),t=T(q[3])+' · '+T(q[2]),i=im(s.w+'_'+q[0]+'_'+q[1],nm+' '+t);i.width=i.height=480;f.append(i,E('figcaption','',t));h.append(f)});
  r.append(a,b,c,E('h3','',T(X.b)),h,E('p','hint',T(X.g)+' (2027-01-01)'))}
 draw();if(location.hash==='#layers')box.scrollIntoView()
+/* 비교 그림 주소는 화면이 다 짜인 뒤에 넣는다. 미리 넣으면 아직 짧은 화면에서 가까이 있는 줄 알고 한꺼번에 받는다 */
+requestAnimationFrame(function(){document.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src})});
 /* 긴 화면을 빨리 오가는 바로가기: 제목(h2)에서 만들므로 번역할 글이 따로 없다 */
 var hs=[].slice.call(document.querySelectorAll('main h2')).filter(function(h){return h.offsetParent}),who=document.getElementById('who');
 if(who&&hs.length>2){var nv=E('nav','jump');nv.setAttribute('aria-label',T(X.jump));var st=document.createElement('style');st.textContent='.jump{display:flex;gap:6px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.jump a{flex:none;font-size:14px;line-height:1.4;padding:7px 12px;border:1px solid #d5d9e6;border-radius:999px;color:#26376e;text-decoration:none;background:#fff}.jump a:hover,.jump a:focus-visible{background:#eef1fa}.totop{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid #d5d9e6;background:#fff;color:#26376e;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(30,40,80,.18);z-index:20}.totop[hidden]{display:none}main h2{scroll-margin-top:12px}';document.head.append(st);
