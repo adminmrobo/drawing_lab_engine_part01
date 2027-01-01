@@ -4,11 +4,19 @@
 import numpy as np,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from body3d import HARU,lim,ell,sm,smax,cone,neck,mesh
+def cut(d,S,c,n,k):n=np.array(n,np.float32);n/=np.linalg.norm(n);return smax(d,(S-np.array(c,np.float32))@n,k)
 def skull(P,B=None):   # 귀를 뺀 머리 덩어리(귀는 따로 붙인다)
-    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.);d=sm(d,ell(P,(0,138.1,4.6),(2.5,1.9,2.4)),5.)
-    d=sm(d,cone(P,(0,142.4,7.3),(0,141.4,8.75),.3,.2),1.1);return sm(d,neck(P),1.3)
+    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.)
+    if not SCULPT:d=sm(d,ell(P,(0,138.1,4.6),(2.5,1.9,2.4)),5.);d=sm(d,cone(P,(0,142.4,7.3),(0,141.4,8.75),.3,.2),1.1);return sm(d,neck(P),1.3)
+    S=lim(P);d=sm(d,ell(P,(0,138.0,4.9),(2.1,1.8,2.3)),5.)
+    # 조각: 턱선(볼에서 턱 끝으로 곧게 좁아지는 면, 턱 밑면), 콧대·코끝·콧방울, 눈 둘레의 얕은 골, 입술, 턱 끝
+    d=sm(d,ell(P,(0,137.45,6.7),(1.3,.8,.7)),1.2);d=cut(d,S,(1.5,136.75,5.),(.62,-.78,.08),1.1);d=cut(d,S,(0,136.5,6.6),(0,-.87,-.50),.7)
+    d=sm(d,cone(P,(0,145.3,7.8),(0,141.9,8.95),.50,.32),.9);d=sm(d,ell(P,(0,141.75,9.02),(.38,.34,.46)),.3);d=sm(d,ell(S,(.50,141.5,8.5),(.34,.28,.38)),.28)
+    d=smax(d,-ell(S,(3.3,144.9,8.9),(2.9,2.1,1.25)),1.4)
+    d=sm(d,ell(P,(0,139.42,7.62),(1.0,.27,.30)),.28);d=sm(d,ell(P,(0,138.62,7.5),(.8,.31,.30)),.3);d=smax(d,-ell(P,(0,139.03,8.33),(1.3,.07,.5)),.1)
+    return sm(d,neck(P),1.3)
 def ear(P):S=lim(P);return smax(ell(S,(8.,144.2,-.8),(.9,2.6,1.6)),-ell(S,(9.,144.4,-.1),(.7,1.6,.9)),.3)
-C0=np.array((0,146.5,.5));N=96;M=56;P0=8.;DP=2.625;DT=360./N
+SCULPT=True;C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
 def hit(o,d,r0=17.,r1=1.5,n=80):
     """o에서 d 방향으로 바깥에서 안으로 들어오며 처음 만나는 겉면까지의 거리"""
     o=np.asarray(o,np.float32);d=np.asarray(d,np.float32);r=np.linspace(r0,r1,n,dtype=np.float32);S=skull(o[...,None,:]+r[:,None]*d[...,None,:])<0
@@ -25,13 +33,15 @@ def traced(a,E):
     """그림에서 읽은 눈꺼풀 선(eyetex.EYE) 위에서, 눈 가운데에서 본 방향이 a인 점(cm, 바깥쪽이 +x)"""
     import eyetex;P=(eyetex.outline(E,80)-E['c'])*E['k']*(1,-1);hw,hh=np.ptp(P[:,0])/2,np.ptp(P[:,1])/2;m=(P.max(0)+P.min(0))/2
     pa=np.arctan2((P[:,1]-m[1])/hh,(P[:,0]-m[0])/hw);d=np.angle(np.exp(1j*(np.asarray(a)[:,None]-pa[None,:])));return P[np.abs(d).argmin(1)],m,hw,hh
-def build(es=1.,ey=0.,K=6,sock=.45,tr=None):
-    i=np.arange(M+1);j=np.arange(N);ph=np.radians(P0+DP*i)[:,None];th=np.radians((j-N//2)*DT)[None,:]
-    D=np.stack([np.sin(ph)*np.sin(th),np.cos(ph)*np.ones_like(th),np.sin(ph)*np.cos(th)],-1);G=C0+hit(np.broadcast_to(C0,D.shape),D)[...,None]*D;last=G[-1];Kn=6;rows=[G]
+def build(es=1.,ey=0.,K=8,sock=.12,tr=None):
+    i=np.arange(M+1);j=np.arange(N);th=np.radians((j-N//2)*DT)[None,:];i9=90;pm=151.+13.*(.5+.5*np.cos(th))**1.5;ph=np.radians(np.where(i[:,None]<=i9,P0+DP*i[:,None],P0+DP*i9+(pm-P0-DP*i9)*(i[:,None]-i9)/(M-i9)))   # 아래 끝은 앞쪽만 턱 밑까지 내려간다
+    D=np.stack([np.sin(ph)*np.sin(th),np.cos(ph)*np.ones_like(th),np.sin(ph)*np.cos(th)],-1);G=C0+hit(np.broadcast_to(C0,D.shape),D)[...,None]*D;last=G[-1];Kn=12;rows=[G]
     for k in range(1,Kn+1):   # 목: 마지막 줄에서 몸통 위까지 수평으로 쏘아 잇는다
-        y=last[:,1]+(131.-last[:,1])*k/Kn;o=np.c_[np.zeros(N),y,-2.9+(y-126)/14*3.1];d=np.c_[np.sin(th[0]),np.zeros(N),np.cos(th[0])];rows.append((o+hit(o,d,12.,.3)[:,None]*d)[None])
-    V=np.vstack(rows).reshape(-1,3).tolist();MM=M+Kn
-    vid=lambda a,b:a*N+b%N;Q=[];W=[.5]*len(V);holes=[(27,42,N//2+2,N//2+18,1),(27,42,N//2-18,N//2-2,-1)]
+        y=last[:,1]+(131.-last[:,1])*k/Kn;o=np.c_[np.zeros(N),y,-2.9+(y-126)/14*3.1];d=np.c_[np.sin(th[0]),np.zeros(N),np.cos(th[0])];o=o.astype(np.float32);d=d.astype(np.float32);hh=np.where(skull(o+5.5*d)<0,hit(o,d,12.,.3),hit(o,d,5.5,.3));rows.append((o+hh[:,None]*d)[None])   # 턱 밑에서는 가까이에서 쏘아 턱 앞면에 걸리지 않게 한다
+    V=np.vstack(rows).reshape(-1,3);MM=M+Kn
+    ax=np.c_[V[:,0],np.zeros(len(V)),V[:,2]-(-2.9+(V[:,1]-126)/14*3.1)];ax/=np.linalg.norm(ax,axis=1,keepdims=True)+1e-9   # 목은 몸의 목과 같은 자리라 살짝 바깥으로 내어 겹침 무늬를 막는다
+    V=(V+ax*(.07*np.clip((135.8-V[:,1])/1.2,0,1))[:,None]).tolist()
+    vid=lambda a,b:a*N+b%N;Q=[];W=[.5]*len(V);holes=[(54,84,N//2+4,N//2+36,1),(54,84,N//2-36,N//2-4,-1)]
     for a in range(MM):
         for b in range(N):
             if not any(h[0]<=a<h[1] and h[2]<=b<h[3] for h in holes):Q.append((vid(a,b),vid(a,b+1),vid(a+1,b+1),vid(a+1,b)))
@@ -47,13 +57,14 @@ def build(es=1.,ey=0.,K=6,sock=.45,tr=None):
             X[1:K]=(np.roll(X,1,1)[1:K]+np.roll(X,-1,1)[1:K]+X[:K-1]+X[2:])/4
         prev=loop
         for k in range(1,K+2):
-            if k<=K:t=k/K;xy=X[k];u=np.clip((t-.5)/.5,0,1);dz=sock*u*u*(3-2*u)
-            else:xy=(cx,cy)+(T-(cx,cy))*.95;dz=sock+.3   # 눈꺼풀 안쪽 벽
+            up=np.clip(np.sin(ang)*1.6+.35,0,1)   # 윗눈꺼풀 쪽 1, 아랫눈꺼풀 쪽 0
+            if k<=K:t=k/K;xy=X[k];u=np.clip((t-.45)/.55,0,1);u=u*u*(3-2*u);dz=sock*u-(.20*up+.05)*u**3   # 윗눈꺼풀은 도톰하게 나온다
+            else:xy=(cx,cy)+(T-(cx,cy))*.96;dz=sock-.20*up-.05+.16+.26*up   # 눈꺼풀 두께만큼 들어간 안쪽 벽
             p=front(xy);p[:,2]-=dz;cur=list(range(len(V),len(V)+n));V+=p.tolist();W+=[.5]*n
             for m in range(n):RQ.append((prev[m],cur[m],cur[(m+1)%n],prev[(m+1)%n]))
             prev=cur
         g=13;u=np.linspace(-1,1,g);hw,hh=(thw*1.1,thh*1.1) if tr else (2.28*1.19*es*1.06,1.95*1.19*es*1.08);X2,Y2=np.meshgrid(u*hw,u*hh);pxy=np.c_[X2.ravel()+cx+(tm[0]*s if tr else 0),Y2.ravel()+cy+(tm[1] if tr else 0)]
-        o=len(V);pb=front(pxy);pb[:,2]-=sock+.25;V+=pb.tolist();W+=[1.]*(g*g)   # 눈알 판: 얼굴 겉면을 따라 휘게 해서 옆에서도 보인다
+        o=len(V);rr=np.clip(1-(X2.ravel()/hw)**2-(Y2.ravel()/hh)**2,-.4,1);pb=front(pxy);pb[:,2]-=sock+.16-.42*rr;V+=pb.tolist();W+=[1.]*(g*g)   # 눈알 판: 얼굴 겉면을 따라 휘게 해서 옆에서도 보인다
         for a in range(g-1):
             for b in range(g-1):BQ.append((o+a*g+b,o+a*g+b+1,o+(a+1)*g+b+1,o+(a+1)*g+b))
     V=np.array(V);W=np.array(W,np.float32)
