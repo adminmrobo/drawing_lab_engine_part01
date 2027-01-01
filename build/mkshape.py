@@ -7,7 +7,9 @@ def sm(v,k=5):
 for k,r in R.items():
     y=r[:,0];f=sm(r[:,5])/np.maximum(sm(r[:,4]),3);b=sm(r[:,6])/np.minimum(sm(r[:,3]),-3)
     fade=np.clip((y-75)/7,0,1)*np.clip((130-y)/7,0,1);fade=fade*fade*(3-2*fade)
-    f=1+(np.clip(f,.72,1.3)-1)*fade;b=1+(np.clip(b,.8,1.42)-1)*fade
+    f=1+(np.clip(f,.72,1.3)-1)*fade
+    b=np.where(y>104,np.clip(b,.9,1.03),b)   # 등 위쪽은 그림의 기댄 자세가 섞여 있어 거의 그대로 둔다
+    b=sm(1+(np.clip(b,.8,1.42)-1)*fade)
     j=(y>=82)&(y<=94);hb=float(np.max((b[j]-1)*np.abs(r[j,3])));j=(y>=110)&(y<=120);hf=float(np.min((f[j]-1)*r[j,4]))
     O[k]=[[round(float(np.interp(q,y,v)),3) for q in Y] for v in(f,b)]+[[round(hf,2),round(hb,2)]]
 open('../shape.js','w').write('''/* 옆모습 그림으로 잰 앞뒤 두께에 인형을 맞춘다. 높이 74cm부터 2cm마다 [앞 비율], [뒤 비율], 그리고 머리카락을 옮길 거리 [앞, 뒤](cm). 만드는 법: build/mkshape.py
