@@ -136,12 +136,12 @@ HARU['arm']=spread(HARU['arm0'])
 if __name__=='__main__':
     B=HARU;M={}
     M['body']=mesh(lambda P:body(P,B),(-44,6.,-13),(44,137.6,16),.7);w=body(M['body'][0],B)[1]
-    M['head']=mesh(lambda P:skull(P,B),(-10,131,-11),(10,161,12),.34)
+    import quadhead;hv,hn,ht,hw,_=quadhead.build();M['head']=(hv,hn,ht)   # 사각형 면 머리(눈 둘레로 줄이 돈다). 예전: mesh(skull,…,.34)
     HB=((-56,72,-9),(56,100,10))
     for k,kd in(('hand','rest'),('fist','fist'),('open','open')):M[k]=mesh(lambda P:hand(P,B,kd),*HB,.3)
     M['foot']=mesh(lambda P:foot(P,B),(-17,-.6,-9),(17,11.5,17),.38)
     M['tee']=mesh(lambda P:tee(P,B),(-27,89,-13),(27,133,16),.62);M['shorts']=mesh(lambda P:shorts(P,B),(-18,70,-13),(18,94,12),.6)
-    W={'body':w}
+    W={'body':w,'head':hw}
     import hair2
     for k,l in(('hairL',True),('hairS',False)):   # 받침과 번은 덩어리로, 다발은 띠로 만들어 합친다
         v,n,t=mesh(lambda P:hair_haru(P,B,l,base=True),(-20,138,-17),(20,169,14.5),.4);rv,rn,rt,rw=hair2.build(l)
