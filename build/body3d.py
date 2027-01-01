@@ -94,11 +94,11 @@ def strands(long):
     for pts,R,nv in L:   # 가닥을 곡선으로 촘촘히 잇는다
         p=np.array(pts,float);t=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];q=np.linspace(0,t[-1],3*len(p)-1);out.append((I(t,p)(q),np.maximum(I(t,np.array(R))(q),.2),nv))
     return out
-def hair_haru(P,B,long,tag=False):
+def hair_haru(P,B,long,tag=False,base=False):
     S=lim(P);Y=P[...,1];th=np.arctan2(P[...,0],P[...,2]+1.2);ang=abs(th)
     c=ell(P,HC,HR);lo=np.where(ang<1.2,150.5,np.where(ang<1.75,150.5-(ang-1.2)*16,141.7-(ang-1.75)*6));c=smax(c,lo-Y,.6);c=smax(c,-ell(P,(0,149.6,-.8),(7.7,9.3,8.8)),.3)
     pink=c;navy=np.full(c.shape,1e3,np.float32)
-    for pts,R,nv in strands(long):
+    for pts,R,nv in ([] if base else strands(long)):   # base: 받침과 번만(앞·옆·뒷머리는 hair2의 띠로 만든다)
         d=chain(P,pts,R,.04)
         if nv:navy=np.minimum(navy,d)
         else:pink=sm(pink,d,.35)
@@ -142,6 +142,8 @@ if __name__=='__main__':
     M['foot']=mesh(lambda P:foot(P,B),(-17,-.6,-9),(17,11.5,17),.38)
     M['tee']=mesh(lambda P:tee(P,B),(-27,89,-13),(27,133,16),.62);M['shorts']=mesh(lambda P:shorts(P,B),(-18,70,-13),(18,94,12),.6)
     W={'body':w}
-    for k,l,h in(('hairL',True,.52),('hairS',False,.46)):
-        M[k]=mesh(lambda P:hair_haru(P,B,l),(-20,74 if l else 125,-17),(20,169,14.5),h);W[k]=hair_haru(M[k][0],B,l,True)
+    import hair2
+    for k,l in(('hairL',True),('hairS',False)):   # 받침과 번은 덩어리로, 다발은 띠로 만들어 합친다
+        v,n,t=mesh(lambda P:hair_haru(P,B,l,base=True),(-20,138,-17),(20,169,14.5),.4);rv,rn,rt,rw=hair2.build(l)
+        M[k]=(np.vstack([v,rv]),np.vstack([n,rn]),np.vstack([t,rt+len(v)]));W[k]=np.r_[hair_haru(v,B,l,True,True),rw]
     np.savez('haru.npz',**{'w_'+k:v for k,v in W.items()},**{k+s:a for k,v in M.items() for s,a in zip(('_v','_n','_t'),v)});print({k:(len(v[0]),len(v[2])) for k,v in M.items()})
