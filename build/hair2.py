@@ -43,11 +43,13 @@ def lock_w(t,w,root=.55,peak=.45,tip=1.5):
 def haru_locks(long=True):
     """(중심선, 폭, 남색, 단면 설정) 목록"""
     L=[]
-    def bang(th0,th1,tip,w,navy,layer,ridge=0.,y0=159.5,n=22):
+    def bang(th0,th1,tip,w,navy,layer,ridge=0.,y0=159.5,n=22,split=True):
         C=[];t=np.linspace(0,1,n)
         for q in t:
             y=y0+(tip-y0)*q**.9;th=th0+(th1-th0)*q**1.35;lift=.12+.2*layer+.55*q*q;C.append(shell(th,y,lift)+np.array((0,0,-.9*max(0,q-.72)/.28)))   # 끝은 얼굴 쪽으로 살짝 든다
         L.append((np.array(C),lock_w(t,w),navy,dict(ridge=ridge,arch=.15)))
+        if w>2.8 and split:   # 넓은 다발 위에 가는 다발을 하나 더 얹어 가닥 선을 만든다
+            sg=1 if th1>=th0 else -1;bang(th0+.05*sg,th1+.10*sg,tip+1.3,w*.45,navy,layer+1.2,ridge,y0,n,split=False)
     bang(0.,.03,144.4,4.,1,3,.15)                                  # 가운데 남색: 미간까지
     for s in(-1,1):
         bang(.13*s,.31*s,147.7,3.3,0,2,.3*s)                      # 눈 안쪽 위: 눈을 가리지 않게 눈썹 높이에서 끝난다

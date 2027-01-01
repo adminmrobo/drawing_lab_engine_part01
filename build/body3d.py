@@ -136,7 +136,7 @@ HARU['arm']=spread(HARU['arm0'])
 if __name__=='__main__':
     B=HARU;M={}
     M['body']=mesh(lambda P:body(P,B),(-44,6.,-13),(44,137.6,16),.7);w=body(M['body'][0],B)[1]
-    import quadhead;hv,hn,ht,hw,_=quadhead.build();M['head']=(hv,hn,ht)   # 사각형 면 머리(눈 둘레로 줄이 돈다). 예전: mesh(skull,…,.34)
+    import quadhead,eyetex;hv,hn,ht,hw,_=quadhead.build(tr=eyetex.EYE['haru']);M['head']=(hv,hn,ht)   # 사각형 면 머리(눈 둘레로 줄이 돈다). 예전: mesh(skull,…,.34)
     HB=((-56,72,-9),(56,100,10))
     for k,kd in(('hand','rest'),('fist','fist'),('open','open')):M[k]=mesh(lambda P:hand(P,B,kd),*HB,.3)
     M['foot']=mesh(lambda P:foot(P,B),(-17,-.6,-9),(17,11.5,17),.38)
