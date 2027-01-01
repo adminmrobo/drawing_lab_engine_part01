@@ -9,7 +9,7 @@ var UA=nz(sub(R.el,R.sh)),LUA=Math.hypot.apply(0,sub(R.el,R.sh)),FA=nz(sub(R.wr,
 function wy(y){var a=R.knee[1],b=R.hip[1];return y<8.5?y:y<48.5?8.5+(y-8.5)*(a-8.5)/40:y<84?a+(y-48.5)*(b-a)/35.5:y<131?b+(y-84)*(131-b)/47:y}
 var SH0=[12.1,124.6,-1.6];
 /* 남자 몸: 어깨를 넓히고 골반을 좁힌다. 셰이더의 male과 같은 값 */
-var bob=false;function use(c){var ml=c.ml||0;R.sh=[12.1+2.3*ml,124.6,-1.6];R.el=[25.8+2.3*ml,108.5,-2.2];R.wr=[39.8+2.3*ml,93.5,.5];bob=c.ey>0;R.hip=[7.4*(1-.07*ml),c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
+var bob=false,hd=0;function use(c){hd=c.hd||0;var ml=c.ml||0;R.sh=[12.1+2.3*ml,124.6,-1.6];R.el=[25.8+2.3*ml,108.5,-2.2];R.wr=[39.8+2.3*ml,93.5,.5];bob=c.ey>0;R.hip=[7.4*(1-.07*ml),c.hip,-.4];R.knee=[c.kx,c.knee,-.8];R.ank=[c.ax,8.5,-1.2];R.waist=[0,wy(99),0];R.pel=[0,wy(83),0];TH=nz(sub(R.knee,R.hip));SH=nz(sub(R.ank,R.knee));B.th=Math.hypot.apply(0,sub(R.knee,R.hip))/H;B.sh=Math.hypot.apply(0,sub(R.ank,R.knee))/H}
 function m3(v,p){return [v[0]*p[0]+v[1]*p[1]+v[2]*p[2],v[3]*p[0]+v[4]*p[1]+v[5]*p[2],v[6]*p[0]+v[7]*p[1]+v[8]*p[2]]}
 function mm(a,b){var o=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++)o.push(a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j]);return o}
 function basis(l,u,f){return [l[0],u[0],f[0],l[1],u[1],f[1],l[2],u[2],f[2]]}
@@ -21,7 +21,7 @@ function face(u,f){u=nz(u);f=sub(f,mul(u,dot(f,u)));if(Math.hypot.apply(0,f)<.05
 function place(o,opt){var M=[],J={},b=o.bones;function set(i,m,rest,to){M[i]=[m,sub(to,m3(m,rest))]}function go(i,p){return add(m3(M[i][0],p),M[i][1])}
  if(opt.head&&(opt.head[0]||opt.head[1]||opt.head[2])){var n0=o.N,rt=function(v,k,d){var c=Math.cos(d*DEG),s=Math.sin(d*DEG);return add(add(mul(v,c),mul(crs(k,v),s)),mul(k,dot(k,v)*(1-c)))},n1={l:n0.l,u:n0.u,f:n0.f},tn=function(k,d){n1={l:rt(n1.l,k,d),u:rt(n1.u,k,d),f:rt(n1.f,k,d)}};tn(n0.f,-opt.head[2]);tn(n0.l,opt.head[1]);tn(n0.u,opt.head[0]);o=Object.assign({},o,{N:n1})}
  var P=basis(o.P.l,o.P.u,o.P.f),K=basis(o.K.l,o.K.u,o.K.f),N=basis(o.N.l,o.N.u,o.N.f);set(0,P,R.pel,[0,0,0]);
- var w=add(go(0,R.waist),mul(sub(o.K.u,o.P.u),1.5));set(1,K,R.waist,w);J.w=w;J.n=go(1,R.neck);var hn=J.n;set(2,N,R.neck,hn);J.pel=[0,0,0];
+ var w=add(go(0,R.waist),mul(sub(o.K.u,o.P.u),1.5));set(1,K,R.waist,w);J.w=w;J.n=go(1,R.neck);var hn=J.n;set(2,N,R.neck,hd?sub(hn,mul(o.N.u,hd)):hn);J.pel=[0,0,0];
  /* 뒷머리는 아래로 늘어지되, 앞으로 숙이면 등을 따라 눕는다 */
  var hf=[o.N.f[0]*.4+o.K.f[0]*.6,0,o.N.f[2]*.4+o.K.f[2]*.6];if(Math.hypot(hf[0],hf[2])<.15)hf=[o.K.u[0],0,o.K.u[2]];var lean=Math.max(0,Math.min(1,-o.K.f[1]*1.9)),fu=nz(add(mul([0,1,0],1-lean),mul(o.K.u,lean))),fall=face(fu,lean>.5?o.K.f:nz(hf));var wd=o.wind||[0,0,0],bk=opt.wind||0;
  set(15,fall,R.fall,go(2,R.fall));
