@@ -19,6 +19,7 @@
 | `rig.js` | 인형의 관절 |
 | `shape.js` | 옆모습 그림으로 잰 앞뒤 두께에 몸과 옷을 맞추는 비율(`build/measure_side.py` → `build/mkshape.py`) |
 | `cloth.js` | 긴 치마가 다리에 닿으면 밀려나고 아래로 처지게 하는 천 계산. 메이드복 두 벌과 앞치마에만 켬 |
+| `*_doll.js`, `tex/` | 인형과 눈 그림. 캐릭터1~4의 얼굴·눈·머리카락은 2부에서 다듬은 것을 가져왔다(`build/body3d.py`, `hair2.py`, `eyetex.py`). 머리카락 면을 만드는 절차는 공개 가이드 [Anime Character AI Guide](https://github.com/toyxyz/Anime-Character-AI-Guide)를 참고했고 메시·코드는 쓰지 않았다 |
 | `clips.js` | 새 동작 12가지(`build/bakeclips.py` → `build/mkclips.py`). 출처는 파일 첫머리 |
 | `layers.js`, `layers/` | 인형을 밑그림으로 GPT가 그린 캐릭터1~4의 몸·옷·머리카락 겹과 상반신 그림(`build/cutlayers.py` → `build/addlayers.py`) |
 | `links.js`, `scenes/` | 자세 45가지, 원래 그림(캐릭터1 58장, 캐릭터2 54장, 캐릭터3 58장, 캐릭터4 54장, 캐릭터5~7 각 32장)의 카메라 값과 배운 글 주소 |

@@ -1,6 +1,6 @@
 """옆모습 그림(GPT, 2027-01-01)으로 잰 앞뒤 두께에 인형을 맞추는 비율표 → ../shape.js
 입력: meas.py가 만든 prof.npy. 줄마다 높이, 그림 앞뒤, 인형 뒤·앞, 맞춘 그림 앞·뒤(cm)"""
-import numpy as np,json,sys
+import numpy as np,json,sys   # 앞머리 가닥은 가슴에 묻히지 않게 0.8cm 더 앞에 둔다
 R=np.load(sys.argv[1],allow_pickle=True).item();Y=np.arange(74,133,2);O={}
 def sm(v,k=5):
     w=np.hanning(k+2)[1:-1];return np.convolve(np.pad(v,k//2,'edge'),w/w.sum(),'valid')
@@ -10,7 +10,7 @@ for k,r in R.items():
     f=1+(np.clip(f,.72,1.3)-1)*fade
     b=np.where(y>104,np.clip(b,.9,1.03),b)   # 등 위쪽은 그림의 기댄 자세가 섞여 있어 거의 그대로 둔다
     b=sm(1+(np.clip(b,.8,1.42)-1)*fade)
-    j=(y>=82)&(y<=94);hb=float(np.max((b[j]-1)*np.abs(r[j,3])));j=(y>=110)&(y<=120);hf=float(np.min((f[j]-1)*r[j,4]))
+    j=(y>=82)&(y<=94);hb=float(np.max((b[j]-1)*np.abs(r[j,3])));j=(y>=110)&(y<=120);hf=float(np.max((f[j]-1)*r[j,4]))+.8
     O[k]=[[round(float(np.interp(q,y,v)),3) for q in Y] for v in(f,b)]+[[round(hf,2),round(hb,2)]]
 open('../shape.js','w').write('''/* 옆모습 그림으로 잰 앞뒤 두께에 인형을 맞춘다. 높이 74cm부터 2cm마다 [앞 비율], [뒤 비율], 그리고 머리카락을 옮길 거리 [앞, 뒤](cm). 만드는 법: build/mkshape.py
    몸과 옷을 같은 비율로 옮기므로 몸이 옷 밖으로 나오지 않는다. 머리카락은 꺾이지 않게 아래로 갈수록 그대로 옮긴다. 머리·손·발·장식과 팔은 그대로 둔다 */

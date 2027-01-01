@@ -94,19 +94,19 @@ def strands(long):
     for pts,R,nv in L:   # 가닥을 곡선으로 촘촘히 잇는다
         p=np.array(pts,float);t=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];q=np.linspace(0,t[-1],3*len(p)-1);out.append((I(t,p)(q),np.maximum(I(t,np.array(R))(q),.2),nv))
     return out
-def hair_haru(P,B,long,tag=False):
+def hair_haru(P,B,long,tag=False,base=False):
     S=lim(P);Y=P[...,1];th=np.arctan2(P[...,0],P[...,2]+1.2);ang=abs(th)
     c=ell(P,HC,HR);lo=np.where(ang<1.2,150.5,np.where(ang<1.75,150.5-(ang-1.2)*16,141.7-(ang-1.75)*6));c=smax(c,lo-Y,.6);c=smax(c,-ell(P,(0,149.6,-.8),(7.7,9.3,8.8)),.3)
     pink=c;navy=np.full(c.shape,1e3,np.float32)
-    for pts,R,nv in strands(long):
+    for pts,R,nv in ([] if base else strands(long)):   # base: 받침과 번만(앞·옆·뒷머리는 hair2의 띠로 만든다)
         d=chain(P,pts,R,.04)
         if nv:navy=np.minimum(navy,d)
         else:pink=sm(pink,d,.35)
-    bc=np.array((11.5,155.8,-2.4));pink=sm(pink,np.linalg.norm(S-bc.astype(np.float32),axis=-1)-3.35,.3);pink=sm(pink,cone(S,(7.4,154.2,-2.2),(9.2,155,-2.4),2.8,2.5),.9)
+    bc=np.array((11.2,157.2,-2.2) if base else (11.5,155.8,-2.4));pink=sm(pink,np.linalg.norm(S-bc.astype(np.float32),axis=-1)-(4.15 if base else 3.35),.3);pink=sm(pink,cone(S,(7.4,154.2,-2.2),(9.2,155.6 if base else 155,-2.4),2.8,2.5),.9)
     def arc(ax,rad,a0,a1,rr,n=15,off=0.):   # 번을 감는 띠: ax를 축으로 도는 호
         ax=np.array(ax,float);ax/=np.linalg.norm(ax);u=np.cross(ax,(0,1,.3));u/=np.linalg.norm(u);v=np.cross(ax,u);t=np.linspace(a0,a1,n);k=np.sin(np.pi*np.linspace(.12,.88,n))
         return [bc+ax*off+rad*(u*np.cos(x)+v*np.sin(x)) for x in t],[max(rr*q,.18) for q in k]
-    for ax,off,rad,rr,a0 in(((.9,.2,.45),1.7,2.35,1.35,0.),((.9,.2,.45),-.3,2.95,1.5,2.2),((.25,.95,.2),.9,2.95,1.35,1.),((.5,-.5,.7),.6,2.95,1.35,3.6),((.9,.2,.45),2.9,1.2,1.15,3.)):
+    for ax,off,rad,rr,a0 in() if base else (((.9,.2,.45),1.7,2.35,1.35,0.),((.9,.2,.45),-.3,2.95,1.5,2.2),((.25,.95,.2),.9,2.95,1.35,1.),((.5,-.5,.7),.6,2.95,1.35,3.6),((.9,.2,.45),2.9,1.2,1.15,3.)):
         p,r=arc(ax,rad,a0,a0+4.6,rr,off=off);pink=sm(pink,chain(S,p,r,.04),.16)
     for p in([(13.6,153.4,-1.2),(15.2,152.3,-.9),(15.9,150.6,-.6),(15.2,149.2,-.4),(14.4,149.5,-.4)],[(10.8,152.6,-.4),(11.,150.8,.3),(11.9,149.5,.6),(12.7,149.9,.6)]):
         n=len(p);q=np.linspace(0,n-1,4*n);pink=sm(pink,chain(S,I(np.arange(n),np.array(p))(q),np.interp(q,[0,(n-1)*.5,n-1],[.42,.32,.2]),.04),.25)
@@ -136,12 +136,14 @@ HARU['arm']=spread(HARU['arm0'])
 if __name__=='__main__':
     B=HARU;M={}
     M['body']=mesh(lambda P:body(P,B),(-44,6.,-13),(44,137.6,16),.7);w=body(M['body'][0],B)[1]
-    M['head']=mesh(lambda P:skull(P,B),(-10,131,-11),(10,161,12),.34)
+    import quadhead,eyetex;hv,hn,ht,hw,_=quadhead.build(tr=eyetex.EYE['haru']);M['head']=(hv,hn,ht)   # 사각형 면 머리(눈 둘레로 줄이 돈다). 예전: mesh(skull,…,.34)
     HB=((-56,72,-9),(56,100,10))
     for k,kd in(('hand','rest'),('fist','fist'),('open','open')):M[k]=mesh(lambda P:hand(P,B,kd),*HB,.3)
     M['foot']=mesh(lambda P:foot(P,B),(-17,-.6,-9),(17,11.5,17),.38)
     M['tee']=mesh(lambda P:tee(P,B),(-27,89,-13),(27,133,16),.62);M['shorts']=mesh(lambda P:shorts(P,B),(-18,70,-13),(18,94,12),.6)
-    W={'body':w}
-    for k,l,h in(('hairL',True,.52),('hairS',False,.46)):
-        M[k]=mesh(lambda P:hair_haru(P,B,l),(-20,74 if l else 125,-17),(20,169,14.5),h);W[k]=hair_haru(M[k][0],B,l,True)
+    W={'body':w,'head':hw}
+    import hair2
+    for k,l in(('hairL',True),('hairS',False)):   # 받침과 번은 덩어리로, 다발은 띠로 만들어 합친다
+        v,n,t=mesh(lambda P:hair_haru(P,B,l,base=True),(-20,138,-17),(20,169,14.5),.4);rv,rn,rt,rw=hair2.build(l)
+        M[k]=(np.vstack([v,rv]),np.vstack([n,rn]),np.vstack([t,rt+len(v)]));W[k]=np.r_[hair_haru(v,B,l,True,True),rw]
     np.savez('haru.npz',**{'w_'+k:v for k,v in W.items()},**{k+s:a for k,v in M.items() for s,a in zip(('_v','_n','_t'),v)});print({k:(len(v[0]),len(v[2])) for k,v in M.items()})
