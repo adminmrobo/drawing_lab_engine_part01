@@ -17,7 +17,7 @@ def skull(P,B=None):   # 귀를 뺀 머리 덩어리(귀는 따로 붙인다)
     d=sm(d,ell(P,(0,my-.45,7.42),(.7,.25,.22)),.35);d=smax(d,-ell(P,(0,my,8.25),(1.1,.05,.45)),.1)   # 입: 가는 홈과 아랫입술의 옅은 볼록함
     return sm(d,neck(P),1.3)
 def ear(P):S=lim(P);return smax(ell(S,(8.,144.2,-.8),(.9,2.6,1.6)),-ell(S,(9.,144.4,-.1),(.7,1.6,.9)),.3)
-SCULPT=True;FACES=dict(haru=dict(ny=142.36,my=139.6,cy=134.69),moa=dict(ny=143.42,my=141.03,cy=137.63),sia=dict(ny=143.0,my=140.53,cy=136.94));FACE=dict(FACES['haru']);C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
+SCULPT=True;FACES=dict(haru=dict(ny=142.36,my=139.6,cy=134.69),moa=dict(ny=143.42,my=141.03,cy=137.63),sia=dict(ny=143.0,my=140.53,cy=136.94),teacher=dict(ny=141.5,my=139.3,cy=134.9));FACE=dict(FACES['haru']);C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
 def hit(o,d,r0=17.,r1=1.5,n=80):
     """o에서 d 방향으로 바깥에서 안으로 들어오며 처음 만나는 겉면까지의 거리"""
     o=np.asarray(o,np.float32);d=np.asarray(d,np.float32);r=np.linspace(r0,r1,n,dtype=np.float32);S=skull(o[...,None,:]+r[:,None]*d[...,None,:])<0
