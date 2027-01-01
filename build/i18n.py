@@ -39,7 +39,7 @@ for l in LG:
 CL='/home/claude/'
 def url(u,l,pre=''):   # 번역판이 있는 강의는 그 언어로
     m=re.match(r'^([\w-]+)/([\w./-]*\.html)?(#.*)?$',u)
-    if not m or not re.match(r'(drawing_lab_\d|structure_first|adminmrobo-)',m[1]):return u
+    if not m or not re.match(r'(drawing_lab_\d|drawing_lab_engine|structure_first|adminmrobo-)',m[1]):return u
     f=(m[2] or 'index.html').replace('.html',f'.{l}.html')
     return f'{m[1]}/{f}{m[3] or ""}' if os.path.exists(f'{CL}{m[1]}/{f}') else u
 miss=set()

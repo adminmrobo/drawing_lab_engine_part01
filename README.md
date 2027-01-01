@@ -17,6 +17,10 @@
 | `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |
 | `poses.js` | 자세 값과 동작 순서. 18편의 자세 코드에 일상 자세를 더함 |
 | `rig.js` | 인형의 관절 |
+| `shape.js` | 옆모습 그림으로 잰 앞뒤 두께에 몸과 옷을 맞추는 비율(`build/measure_side.py` → `build/mkshape.py`) |
+| `cloth.js` | 긴 치마가 다리에 닿으면 밀려나고 아래로 처지게 하는 천 계산. 메이드복 두 벌과 앞치마에만 켬 |
+| `clips.js` | 새 동작 12가지(`build/bakeclips.py` → `build/mkclips.py`). 출처는 파일 첫머리 |
+| `layers.js`, `layers/` | 인형을 밑그림으로 GPT가 그린 캐릭터2~4의 몸·옷·머리카락 겹과 상반신 그림(`build/cutlayers.py` → `build/addlayers.py`) |
 | `links.js`, `scenes/` | 자세 45가지, 원래 그림(캐릭터1 58장, 캐릭터2 54장, 캐릭터3 58장, 캐릭터4 54장, 캐릭터5~7 각 32장)의 카메라 값과 배운 글 주소 |
 | `faces.js`, `faces/` | 표정 24가지의 값과 원래 표정 그림([표정 라이브러리](https://adminmrobo.github.io/fruitfly-lab-expressions/) E01~E24) |
 | `build/face.py` | 표정값 원본 |
