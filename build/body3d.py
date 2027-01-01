@@ -102,11 +102,11 @@ def hair_haru(P,B,long,tag=False,base=False):
         d=chain(P,pts,R,.04)
         if nv:navy=np.minimum(navy,d)
         else:pink=sm(pink,d,.35)
-    bc=np.array((11.5,155.8,-2.4));pink=sm(pink,np.linalg.norm(S-bc.astype(np.float32),axis=-1)-3.35,.3);pink=sm(pink,cone(S,(7.4,154.2,-2.2),(9.2,155,-2.4),2.8,2.5),.9)
+    bc=np.array((11.5,155.8,-2.4));pink=sm(pink,np.linalg.norm(S-bc.astype(np.float32),axis=-1)-(3.7 if base else 3.35),.3);pink=sm(pink,cone(S,(7.4,154.2,-2.2),(9.2,155,-2.4),2.8,2.5),.9)
     def arc(ax,rad,a0,a1,rr,n=15,off=0.):   # 번을 감는 띠: ax를 축으로 도는 호
         ax=np.array(ax,float);ax/=np.linalg.norm(ax);u=np.cross(ax,(0,1,.3));u/=np.linalg.norm(u);v=np.cross(ax,u);t=np.linspace(a0,a1,n);k=np.sin(np.pi*np.linspace(.12,.88,n))
         return [bc+ax*off+rad*(u*np.cos(x)+v*np.sin(x)) for x in t],[max(rr*q,.18) for q in k]
-    for ax,off,rad,rr,a0 in(((.9,.2,.45),1.7,2.35,1.35,0.),((.9,.2,.45),-.3,2.95,1.5,2.2),((.25,.95,.2),.9,2.95,1.35,1.),((.5,-.5,.7),.6,2.95,1.35,3.6),((.9,.2,.45),2.9,1.2,1.15,3.)):
+    for ax,off,rad,rr,a0 in() if base else (((.9,.2,.45),1.7,2.35,1.35,0.),((.9,.2,.45),-.3,2.95,1.5,2.2),((.25,.95,.2),.9,2.95,1.35,1.),((.5,-.5,.7),.6,2.95,1.35,3.6),((.9,.2,.45),2.9,1.2,1.15,3.)):
         p,r=arc(ax,rad,a0,a0+4.6,rr,off=off);pink=sm(pink,chain(S,p,r,.04),.16)
     for p in([(13.6,153.4,-1.2),(15.2,152.3,-.9),(15.9,150.6,-.6),(15.2,149.2,-.4),(14.4,149.5,-.4)],[(10.8,152.6,-.4),(11.,150.8,.3),(11.9,149.5,.6),(12.7,149.9,.6)]):
         n=len(p);q=np.linspace(0,n-1,4*n);pink=sm(pink,chain(S,I(np.arange(n),np.array(p))(q),np.interp(q,[0,(n-1)*.5,n-1],[.42,.32,.2]),.04),.25)

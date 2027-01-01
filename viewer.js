@@ -12,7 +12,7 @@ void main(){P=p/150.;N=normalize(n.xyz);w=n.w/127.;if(bk>.5&&bk<1.5){W=N;gl_Posi
  vec3 o=vec3(0.),m=vec3(0.);float fl=0.;vec4 h=vec4(q,1.);
  for(int i=0;i<4;i++){float c=bw[i]/255.;int b=int(bi[i]+.5)*3;vec4 A=bn[b],B=bn[b+1],C=bn[b+2];o+=c*vec3(dot(A,h),dot(B,h),dot(C,h));m+=c*vec3(dot(A.xyz,N),dot(B.xyz,N),dot(C.xyz,N));if(b==45)fl+=c;}
  if(hr){float d=max(0.,(141.-P.y)/62.);o+=wind*fl*d*d*30.+wind*fl*d*sin(P.x*.5+P.y*.06)*2.5;o.y=max(o.y,.5+.05*fract(P.x*3.));}
- W=normalize(m);gl_Position=M*vec4(o+W*ol,1.);float bb=back+(part<.5&&w<.5&&P.y<90.?lb*smoothstep(14.,34.,P.y):0.);if(bb>0.){float d=gl_Position.w+bb;gl_Position.z=(1.0060181*d-24.0722168)/d*gl_Position.w;}}`;
+ W=normalize(m);gl_Position=M*vec4(o+W*ol*(hr?1.8:1.),1.);float bb=back+(part<.5&&w<.5&&P.y<90.?lb*smoothstep(14.,34.,P.y):0.);if(bb>0.){float d=gl_Position.w+bb;gl_Position.z=(1.0060181*d-24.0722168)/d*gl_Position.w;}}`;
 var FS=`#extension GL_OES_standard_derivatives : enable
 precision highp float;varying vec3 P,N,W;varying float w;uniform float side,back;const vec3 AS=vec3(12.1,124.6,-1.6),AU=vec3(.648,-.761,-.028);uniform float bk,xf;uniform vec3 sk,ac,ik;uniform vec2 dr;float gli=0.,gk=0.;uniform float ol,mode,part,px,fit,cut,shoeTop;uniform vec4 cov;uniform vec3 col;uniform vec4 F[6];uniform vec3 pl[10];uniform vec3 lg;uniform vec3 L,V;
 float ln(float d,float s){return 1.-smoothstep(s*.6,s*1.4,abs(d)/max(fwidth(d),1e-4)/px);}
@@ -26,7 +26,7 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
  vec3 n=normalize(N),c;float x=P.x,y=P.y,z=P.z,ax=abs(x),li=0.;bool arm=w>.45;vec3 skin=sk;
  if(mode>1.5&&mode<2.5){gl_FragColor=vec4(rgb(45.,50.,78.),1.);return;}bool cl=mode<.5||mode>2.5;
  float df=dot(normalize(W),L)*.5+.5;
- if(part>3.5&&part<4.5){c=w>.5?pl[2]:pl[0];float th=atan(x,z+1.2),zg=abs(fract(th*3.1)-.5)*2.,by=(y-(155.2+.55*zg+.25*sin(th*17.)))*.8;if(ax<8.3&&y>150.)c=mix(c,w>.5?pl[3]:pl[1],.6*(1.-smoothstep(.3,.62,abs(by)))*smoothstep(.1,.45,zg));
+ if(part>3.5&&part<4.5){bool nv=w>.47;float tt=w<.47?clamp((w-.04)/.41,0.,1.):w<.97?clamp((w-.54)/.41,0.,1.):0.;c=nv?pl[2]:pl[0];if(w>.02&&w<.97){c*=mix(.90,1.05,smoothstep(.0,.55,tt));float zz=tt+.03*sin(x*2.3+z*1.7);if(y<149.)c=mix(c,nv?pl[3]:pl[1],.55*smoothstep(.05,.0,abs(zz-.30)-.025)+.35*smoothstep(.03,.0,abs(zz-.38)-.008));}float th=atan(x,z+1.2),zg=abs(fract(th*3.1)-.5)*2.,by=(y-(155.2+.55*zg+.25*sin(th*17.)))*.8;if(ax<8.3&&y>150.)c=mix(c,nv?pl[3]:pl[1],.6*(1.-smoothstep(.3,.62,abs(by)))*smoothstep(.1,.45,zg));
   if(y<146.&&z<-3.){float q=x*(lg.z>0.?.36:.62)+.35*sin(y*.06)+lg.z*.36*smoothstep(136.,118.,y)*sin(y*.27+x*.2);li=max(li,.14*ln(fract(q)-.5,.6)*step(.2,abs(n.z)));}if(mode>.5&&mode<1.5)c=mix(c,vec3(.93),.45);}
  else if(part>4.5){c=col;float hy=cut>0.?cut:0.;bool fr=z>0.;
   if(part<5.5||part>17.5&&part<18.5){ /* 티셔츠·블라우스 */
@@ -127,8 +127,8 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
  }
  if(cl&&xf<.5&&part>.5&&z>3.&&(part<1.5||(part>3.5&&part<4.5))){vec2 e=vec2((ax-3.9),y-144.9-F[5].w-3.7*F[5].z-F[1].w*1.0-F[2].x*(x>0.?.6:-.6));if(abs(e.x)<1.75&&abs(e.y+.09*e.x*e.x-(.10+.36*F[1].z)*e.x)<(.20+.05*abs(F[1].z))*mix(1.,.38,smoothstep(-.6,1.75,e.x)))c=mix(c,pl[9],part>1.5?.85:.95);}
  gli=li;if(bk>.5&&bk<1.5){gl_FragColor=vec4(mix(c,ink,li*.85),1.);return;}if(bk>3.5&&part>.5&&part<1.5)gli=max(gli,smoothstep(.62,.4,dot(c,vec3(.3,.6,.1))));
- bool skn=cl&&xf<.5&&part<3.5,fc=skn&&part>.5&&part<1.5;float s=fc?smoothstep(.46,.42,df):smoothstep(.50,.44,df);vec2 g=gl_FragCoord.xy/px;float h=smoothstep(.25,.75,abs(fract((g.x+g.y*1.15)/5.2)-.5)*2.);if(skn&&part<1.5&&w<.45&&P.z>-1.5&&abs(P.x)<5.2&&P.y>129.){float cs=smoothstep(134.7,135.2,P.y-.07*P.x*P.x)*smoothstep(136.9,136.3,P.y+.02*P.x*P.x);if(cs>s){s=cs;h=1.;}}if(fc)h=1.;
- c=mix(c,c*(skn?vec3(.94,.80,.80):vec3(.80,.78,.88)),s*(.62+.38*h));float s2=smoothstep(.27,.21,df);c=mix(c,c*(skn?vec3(.95,.86,.88):vec3(.86,.84,.92)),s2);
+ bool skn=cl&&xf<.5&&part<3.5,fc=skn&&part>.5&&part<1.5;float s=fc?smoothstep(.46,.42,df):smoothstep(.50,.44,df);vec2 g=gl_FragCoord.xy/px;float h=smoothstep(.25,.75,abs(fract((g.x+g.y*1.15)/5.2)-.5)*2.);if(skn&&part<1.5&&w<.45&&P.z>-1.5&&abs(P.x)<5.2&&P.y>129.){float cs=smoothstep(134.7,135.2,P.y-.07*P.x*P.x)*smoothstep(136.9,136.3,P.y+.02*P.x*P.x);if(cs>s){s=cs;h=1.;}}if(fc)h=1.;bool hf=cl&&part>3.5&&part<4.5;if(hf){s=smoothstep(.58,.53,df);h=1.;}
+ c=mix(c,c*(skn?vec3(.94,.80,.80):hf?(w>.47?vec3(.66,.68,.82):vec3(.86,.66,.76)):vec3(.80,.78,.88)),s*(.62+.38*h));float s2=smoothstep(.27,.21,df);c=mix(c,c*(skn?vec3(.95,.86,.88):vec3(.86,.84,.92)),s2);
  c+=.03*smoothstep(.80,.92,df);c=mix(c,ink,li*.85);gl_FragColor=vec4(c,1.);}
 void main(){paint();if(bk<1.5)return;if(bk<2.5)gl_FragColor=vec4(vec3(clamp((dr.y-1./gl_FragCoord.w)/(dr.y-dr.x),.04,1.)),1.);else if(bk<3.5)gl_FragColor=vec4(1.);else gl_FragColor=vec4(vec3(1.-max(gk,gli)*.9),1.);}`;
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}

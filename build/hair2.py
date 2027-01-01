@@ -35,7 +35,8 @@ def ribbon(C,Wd,arch=.17,thick=.34,ridge=0.,m=6,nfun=outward,roll=None):
     Nv=np.zeros_like(V)
     for k in range(3):np.add.at(Nv,F[:,k],fn)
     Nv/=np.linalg.norm(Nv,axis=1,keepdims=True)+1e-9
-    return V.astype(np.float32),Nv.astype(np.float32),F.astype(np.int64)
+    tt=np.r_[np.repeat(np.linspace(0,1,n),R),0,1]   # 뿌리 0 → 끝 1
+    return V.astype(np.float32),Nv.astype(np.float32),F.astype(np.int64),tt
 def lock_w(t,w,root=.55,peak=.45,tip=1.5):
     """뿌리에서 넓어졌다가 끝으로 뾰족해지는 폭"""
     a=root+(1-root)*np.sin(np.pi*np.clip(t/peak,0,1)/2);b=np.clip((1-t)/(1-peak),0,1)**(1/tip);return w*np.where(t<peak,a,b)+.04
@@ -60,6 +61,11 @@ def haru_locks(long=True):
         for pts,w,nv,rg in(([(8.5*s,151,3.4),(9.1*s,143,4.4),(8.8*s,135,5.3),(8.4*s,126,8.6),(8.5*s,117 if long else 129,13.2 if long else 7.8),(7.6*s,end,13.5 if long else 8.2)],3.1,0,.2*s),
                             ([(9.*s,150,1.8),(9.8*s,141,2.6),(9.8*s,132,4.3),(9.9*s,end+9,11.8 if long else 5.4)],2.5,1,-.2*s)):
             C,_=dense(pts,[],26);t=np.linspace(0,1,26);L.append((C,lock_w(t,w,.7,.35,1.3),nv,dict(ridge=rg,arch=.16)))
+    for s in(-1,1):   # 번: 꼭대기에서 머리 쪽으로 감기는 띠 8개
+        bc=np.array((11.5*s,155.8,-2.4));A=np.array((.9*s,.2,.45));A/=np.linalg.norm(A);U=np.cross(A,(0,1,.3));U/=np.linalg.norm(U);Vv=np.cross(A,U);q=np.linspace(0,1,20)
+        for k in range(8):
+            a=k*np.pi/4+2.5*q*s;ph=.22+1.8*q;C=bc+3.95*(np.outer(np.cos(ph),A)+np.outer(np.sin(ph)*np.cos(a),U)+np.outer(np.sin(ph)*np.sin(a),Vv))
+            L.append((C,2.7*np.sin(np.pi*(.07+.86*q))**.7+.05,0,dict(ridge=.3*s,arch=.2,thick=.5,nfun=(lambda b:(lambda p:(p-b)/(np.linalg.norm(p-b)+1e-9)))(bc))))
     if long:
         rng=np.random.RandomState(4);n=19
         for lay in(0,1):   # 0 안쪽(남색), 1 바깥(분홍)
@@ -75,7 +81,7 @@ def haru_locks(long=True):
 def build(long=True):
     V=[];N=[];F=[];W=[];o=0
     for C,Wd,nv,kw in haru_locks(long):
-        v,n,f=ribbon(C,Wd,**kw);V.append(v);N.append(n);F.append(f+o);W.append(np.full(len(v),float(nv),np.float32));o+=len(v)
+        v,n,f,t=ribbon(C,Wd,**kw);V.append(v);N.append(n);F.append(f+o);W.append((.5*nv+.04+.41*t).astype(np.float32));o+=len(v)   # 색(0 분홍, .5 남색)과 뿌리에서 끝까지의 위치를 한 값에 담는다
     return np.vstack(V),np.vstack(N),np.vstack(F),np.concatenate(W)
 if __name__=='__main__':
     v,n,f,w=build();print(len(v),len(f))
