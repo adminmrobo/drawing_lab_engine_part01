@@ -26,7 +26,7 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
  vec3 n=normalize(N),c;float x=P.x,y=P.y,z=P.z,ax=abs(x),li=0.;bool arm=w>.45;vec3 skin=sk;
  if(mode>1.5&&mode<2.5){gl_FragColor=vec4(rgb(45.,50.,78.),1.);return;}bool cl=mode<.5||mode>2.5;
  float df=dot(normalize(W),L)*.5+.5;
- if(part>3.5&&part<4.5){bool nv=w>.47;float tt=w<.47?clamp((w-.04)/.41,0.,1.):w<.97?clamp((w-.54)/.41,0.,1.):0.;c=nv?pl[2]:pl[0];if(h2>.5&&w>.02&&w<.97){c*=mix(.90,1.05,smoothstep(.0,.55,tt));float zz=tt+.03*sin(x*2.3+z*1.7);if(y<149.)c=mix(c,nv?pl[3]:pl[1],.55*smoothstep(.05,.0,abs(zz-.30)-.025)+.35*smoothstep(.03,.0,abs(zz-.38)-.008));}float th=atan(x,z+1.2),zg=abs(fract(th*3.1)-.5)*2.,by=(y-(155.2+.55*zg+.25*sin(th*17.)))*.8;if(ax<8.3&&y>150.)c=mix(c,nv?pl[3]:pl[1],.6*(1.-smoothstep(.3,.62,abs(by)))*smoothstep(.1,.45,zg));
+ if(part>3.5&&part<4.5){bool nv=w>.47;float tt=w<.47?clamp((w-.04)/.41,0.,1.):w<.97?clamp((w-.54)/.41,0.,1.):0.;c=nv?pl[2]:pl[0];if(h2>.5&&w>.02&&w<.97){c*=mix(.90,1.05,smoothstep(.0,.55,tt));float zz=tt+.03*sin(x*2.3+z*1.7);if(y<149.)c=mix(c,nv?pl[3]:pl[1],.8*smoothstep(.04,.0,abs(zz-.30)-.035)+.5*smoothstep(.03,.0,abs(zz-.39)-.01));c*=mix(1.,.86,smoothstep(.62,.95,tt));}float th=atan(x,z+1.2),zg=abs(fract(th*3.1)-.5)*2.,by=(y-(155.2+.55*zg+.25*sin(th*17.)))*.8;if(ax<8.3&&y>150.)c=mix(c,nv?pl[3]:pl[1],(h2>.5?.75:.6)*(1.-smoothstep(.3,.62,abs(by)))*smoothstep(.1,.45,zg));
   if(y<146.&&z<-3.){float q=x*(lg.z>0.?.36:.62)+.35*sin(y*.06)+lg.z*.36*smoothstep(136.,118.,y)*sin(y*.27+x*.2);li=max(li,.14*ln(fract(q)-.5,.6)*step(.2,abs(n.z)));}if(mode>.5&&mode<1.5)c=mix(c,vec3(.93),.45);}
  else if(part>4.5){c=col;float hy=cut>0.?cut:0.;bool fr=z>0.;
   if(part<5.5||part>17.5&&part<18.5){ /* 티셔츠·블라우스 */
@@ -91,18 +91,18 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
    if(F[4].z>.5){float t=clamp((e.x+1.5)/3.1,0.,1.);if(abs(abs(e.y+.1)-t*1.05)<.23&&e.x>-1.6&&e.x<1.6)c=ink2;}
    else if(F[5].x>.5){if(length(e+vec2(.1,.1))<.42)c=ink2;}
    else{
-   if(op>.12&&abs(e.x)<2.3&&e.y<up&&e.y>lo&&(w<.25||w>.75)){c=vec3(1.);vec2 k=vec2(e.x+.12-F[1].x*s*.95,e.y-.08-F[1].y*.62)/F[0].w;float b=length(k/vec2(1.36,1.72));if(b<1.){
+   if(op>.12&&abs(e.x)<2.3&&e.y<up&&e.y>lo&&(w<.25||w>.75)){c=vec3(1.);vec2 k=vec2(e.x+.12-F[1].x*s*.95,e.y-.08-F[1].y*.62)/F[0].w;float b=length(k/(vec2(1.36,1.72)*(h2>.5?1.22:1.)));if(b<1.){
       float t=clamp(.5-k.y*.36,0.,1.);c=mix(pl[4],pl[5],smoothstep(.22,.92,t));
       float cr=length((k-vec2(0.,-.62))/vec2(1.02,.95));c=mix(c,mix(pl[5],vec3(1.),.42),.85*smoothstep(1.,.5,cr)*smoothstep(-.15,-.95,k.y));
       float an=atan(k.x,k.y);c*=1.-.09*smoothstep(.28,.5,abs(fract(an*5.1)-.5))*smoothstep(.4,.8,b);
       c=mix(c,pl[6],smoothstep(.80,.90,b));
-      float pp=length(k/vec2(.50,.72));c=mix(c,pl[7],.5*smoothstep(1.45,1.1,pp));if(pp<1.)c=pl[7];
+      float pp=length(k/(vec2(.50,.72)*(h2>.5?1.18:1.)));c=mix(c,pl[7],.5*smoothstep(1.45,1.1,pp));if(pp<1.)c=pl[7];
       c=mix(c,pl[7],.50*smoothstep(.2,1.25,k.y));
       if(F[4].y>.5){vec2 h=abs(k-vec2(0.,.1));if(sqrt(h.x)+sqrt(h.y)<1.02)c=rgb(255.,250.,214.);if(length((k-vec2(.6*s,-.85))/vec2(.24,.26))<1.)c=vec3(1.);}
       else{if(length((k-vec2(-.46*s,.66))/vec2(.43,.50))<1.||length((k-vec2(.50*s,-.70))/vec2(.21,.24))<1.)c=vec3(1.);if(length((k-vec2(-.12*s,-1.10))/vec2(.13,.12))<1.)c=mix(c,vec3(1.),.8);}}
       c*=mix(1.,.80,smoothstep(up-.8,up-.15,e.y));
       if(F[3].w>.15&&e.y<lo+.42)c=mix(c,rgb(190.,228.,255.),.85);}
-    float lt=(.22+.20*smoothstep(-1.5,1.9,e.x))*smoothstep(-2.3,-1.4,e.x)+.05;if(e.x>-2.1&&e.x<2.55&&abs(e.y-(e.x>2.2?mix(cl,.2,o1)+(e.x-2.2)*mix(-.3,.55,o1):up)-lt*.3)<lt)c=ink2;
+    float lt=((.22+.20*smoothstep(-1.5,1.9,e.x))*smoothstep(-2.3,-1.4,e.x)+.05)*(h2>.5?1.45:1.);if(e.x>-2.1&&e.x<2.55&&abs(e.y-(e.x>2.2?mix(cl,.2,o1)+(e.x-2.2)*mix(-.3,.55,o1):up)-lt*.3)<lt)c=ink2;
     if(op>.5&&e.x>1.1&&e.x<2.4){float fr=fract((e.x-1.1)*1.55),v=e.y-up-lt*.3;if(v>0.&&v<lt+.34*fr*smoothstep(1.1,1.45,e.x))c=ink2;}
    if(op>.12&&F[0].w<.5&&abs(e.x)<2.3&&abs(e.y-lo)<.09)c=ink2;
    if(op>.2&&e.x>-.6&&e.x<2.1&&abs(e.y-lo)<.04+.06*smoothstep(.6,2.,e.x))c=mix(rgb(150.,100.,112.),ink2,smoothstep(.5,1.6,e.x));if(op>.35&&e.x>-1.5&&e.x<1.9&&abs(e.y-up-.60)<.05)c=rgb(204.,128.,120.);}
@@ -128,7 +128,7 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
  if(cl&&xf<.5&&part>.5&&z>3.&&(part<1.5||(part>3.5&&part<4.5))){vec2 e=vec2((ax-3.9),y-144.9-F[5].w-3.7*F[5].z-F[1].w*1.0-F[2].x*(x>0.?.6:-.6));if(abs(e.x)<1.75&&abs(e.y+.09*e.x*e.x-(.10+.36*F[1].z)*e.x)<(.20+.05*abs(F[1].z))*mix(1.,.38,smoothstep(-.6,1.75,e.x)))c=mix(c,pl[9],part>1.5?.85:.95);}
  gli=li;if(bk>.5&&bk<1.5){gl_FragColor=vec4(mix(c,ink,li*.85),1.);return;}if(bk>3.5&&part>.5&&part<1.5)gli=max(gli,smoothstep(.62,.4,dot(c,vec3(.3,.6,.1))));
  bool skn=cl&&xf<.5&&part<3.5,fc=skn&&part>.5&&part<1.5;float s=fc?smoothstep(.46,.42,df):smoothstep(.50,.44,df);vec2 g=gl_FragCoord.xy/px;float h=smoothstep(.25,.75,abs(fract((g.x+g.y*1.15)/5.2)-.5)*2.);if(skn&&part<1.5&&(part>.5||w<.45)&&P.z>-1.5&&abs(P.x)<5.2&&P.y>129.){float cs=smoothstep(134.7,135.2,P.y-.07*P.x*P.x)*smoothstep(136.9,136.3,P.y+.02*P.x*P.x);if(cs>s){s=cs;h=1.;}}if(fc)h=1.;bool hf=cl&&h2>.5&&part>3.5&&part<4.5;if(hf){s=smoothstep(.58,.53,df);h=1.;}
- c=mix(c,c*(skn?vec3(.94,.80,.80):hf?(w>.47?vec3(.66,.68,.82):vec3(.86,.66,.76)):vec3(.80,.78,.88)),s*(.62+.38*h));float s2=smoothstep(.27,.21,df);c=mix(c,c*(skn?vec3(.95,.86,.88):vec3(.86,.84,.92)),s2);
+ c=mix(c,c*(skn?vec3(.94,.80,.80):hf?(w>.47?vec3(.58,.60,.78):vec3(.78,.54,.66)):vec3(.80,.78,.88)),s*(.62+.38*h));float s2=smoothstep(.27,.21,df);c=mix(c,c*(skn?vec3(.95,.86,.88):vec3(.86,.84,.92)),s2);
  c+=.03*smoothstep(.80,.92,df);c=mix(c,ink,li*.85);gl_FragColor=vec4(c,1.);}
 void main(){paint();if(bk<1.5)return;if(bk<2.5)gl_FragColor=vec4(vec3(clamp((dr.y-1./gl_FragCoord.w)/(dr.y-dr.x),.04,1.)),1.);else if(bk<3.5)gl_FragColor=vec4(1.);else gl_FragColor=vec4(vec3(1.-max(gk,gli)*.9),1.);}`;
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}

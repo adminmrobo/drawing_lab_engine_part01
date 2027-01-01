@@ -58,7 +58,7 @@ def haru_locks(long=True):
         bang(.80*s,1.14*s,141.4,3.,0,1,.2*s)                      # 관자놀이
         bang(1.05*s,1.36*s,143.2,2.6,0,0,.1*s,y0=158.6)
         end=106 if long else 128
-        for pts,w,nv,rg in(([(8.5*s,151,3.4),(9.1*s,143,4.4),(8.8*s,135,5.3),(8.4*s,126,8.6),(8.5*s,117 if long else 129,13.2 if long else 7.8),(7.6*s,end,13.5 if long else 8.2)],3.1,0,.2*s),
+        for pts,w,nv,rg in(([(8.5*s,151,3.4),(9.3*s,143,4.4),(9.1*s,135,5.3),(8.6*s,126,8.6),(8.5*s,117 if long else 129,13.2 if long else 7.8),(7.6*s,end,13.5 if long else 8.2)],4.4,0,.2*s),
                             ([(9.*s,150,1.8),(9.8*s,141,2.6),(9.8*s,132,4.3),(9.9*s,end+9,11.8 if long else 5.4)],2.5,1,-.2*s)):
             C,_=dense(pts,[],26);t=np.linspace(0,1,26);L.append((C,lock_w(t,w,.7,.35,1.3),nv,dict(ridge=rg,arch=.16)))
     for s in(-1,1):   # 번: 꼭대기에서 머리 쪽으로 감기는 띠 8개
