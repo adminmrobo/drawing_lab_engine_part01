@@ -6,17 +6,18 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from body3d import HARU,lim,ell,sm,smax,cone,neck,mesh
 def cut(d,S,c,n,k):n=np.array(n,np.float32);n/=np.linalg.norm(n);return smax(d,(S-np.array(c,np.float32))@n,k)
 def skull(P,B=None):   # 귀를 뺀 머리 덩어리(귀는 따로 붙인다)
-    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,141.6,1.9),(7.0,7.8,6.5)) if SCULPT else ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.)
+    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,142.6,1.9),(6.6,6.6,6.5)) if SCULPT else ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.)
     if not SCULPT:d=sm(d,ell(P,(0,138.1,4.6),(2.5,1.9,2.4)),5.);d=sm(d,cone(P,(0,142.4,7.3),(0,141.4,8.75),.3,.2),1.1);return sm(d,neck(P),1.3)
-    S=lim(P);ny,my,cy=FACE['ny'],FACE['my'],FACE['cy'];m=(my-cy)/5.6
-    # 2D 얼굴 그림을 눈 위치로 맞춰 잰 비율(두 눈 가운데 사이의 절반 s=4.3cm를 1로)에서 코끝·입·턱 끝 높이를 정한다(FACES)
-    d=sm(d,ell(P,(0,cy+2.2,4.6),(2.6,2.4,2.4)),2.5);d=cut(d,S,(3.6,cy+3.6*m-.15,5.),(m,-1.,-.28),1.3);d=cut(d,S,(0,cy-.2,6.5),(0,-.85,-.53),.8)
+    S=lim(P);ny,my,cy=FACE['ny'],FACE['my'],FACE['cy'];m=(my-cy)/5.15
+    # 2D 얼굴 그림을 눈 위치로 맞춰 잰 비율(두 눈 가운데 사이의 절반 s=3.95cm를 1로. 그림의 머리 전체 폭이 s의 2.53배라서 3D 머리 폭 10cm에 맞추면 s=3.95)에서 코끝·입·턱 끝 높이를 정한다(FACES)
+    d=sm(d,ell(P,(0,cy+3.3,3.6),(4.6,4.2,3.3)),3.)   # 턱 덩어리: 입보다 뒤로 물러난 작은 턱
+    d=cut(d,S,(3.3,cy+3.3*m-.15,5.),(m,-1.,0.),1.3);d=cut(d,S,(0,cy-.25,6.6),(0,-.707,-.707),2.0)   # 옆면은 정면에서 V로 보이게, 밑면은 뒤로 45도 올라가게(턱뼈 선이 귀 밑으로 올라간다)
     d=sm(d,cone(P,(0,ny+1.85,8.15),(0,ny+.2,8.8),.34,.22),.8);d=sm(d,ell(P,(0,ny,8.82),(.27,.24,.32)),.25)   # 코: 낮은 콧대와 작은 코끝
-    d=smax(d,-ell(S,(3.6,144.8,8.9),(2.7,2.1,1.2)),1.4)
+    d=smax(d,-ell(S,(3.3,144.8,8.9),(2.6,2.0,1.2)),1.4)
     d=sm(d,ell(P,(0,my-.45,7.42),(.7,.25,.22)),.35);d=smax(d,-ell(P,(0,my,8.25),(1.1,.05,.45)),.1)   # 입: 가는 홈과 아랫입술의 옅은 볼록함
     return sm(d,neck(P),1.3)
 def ear(P):S=lim(P);return smax(ell(S,(8.,144.2,-.8),(.9,2.6,1.6)),-ell(S,(9.,144.4,-.1),(.7,1.6,.9)),.3)
-SCULPT=True;FACES=dict(haru=dict(ny=142.15,my=139.15,cy=133.8),moa=dict(ny=143.3,my=140.7,cy=137.0),sia=dict(ny=142.85,my=140.15,cy=136.25));FACE=dict(FACES['haru']);C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
+SCULPT=True;FACES=dict(haru=dict(ny=142.36,my=139.6,cy=134.69),moa=dict(ny=143.42,my=141.03,cy=137.63),sia=dict(ny=143.0,my=140.53,cy=136.94));FACE=dict(FACES['haru']);C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
 def hit(o,d,r0=17.,r1=1.5,n=80):
     """o에서 d 방향으로 바깥에서 안으로 들어오며 처음 만나는 겉면까지의 거리"""
     o=np.asarray(o,np.float32);d=np.asarray(d,np.float32);r=np.linspace(r0,r1,n,dtype=np.float32);S=skull(o[...,None,:]+r[:,None]*d[...,None,:])<0
