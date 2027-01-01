@@ -53,7 +53,7 @@
 52|Camera: up/down|镜头上下|カメラの上下|Kamera: yuqori/past|Камера: вверх/вниз|Máy quay: lên/xuống
 53|Framing|取景范围|写す範囲|Kadr koʻlami|План|Cỡ khung
 54|Style and background|画风与背景|画風・背景|Uslub va fon|Стиль и фон|Phong cách và nền
-55|Rating and exclusions|分级与禁止项|区分と禁止事項|Yosh chegarasi va taqiqlar|Рейтинг и запреты|Phân loại và điều cấm
+55|Age and things to avoid|年龄与禁止事项|年齢と禁止事項|Yosh va taqiqlangan narsalar|Возраст и запреты|Tuổi và điều cần tránh
 56|Go to this part of the control panel|前往控制面板的这一部分|操作パネルのこの部分へ|Boshqaruv panelining shu qismiga oʻtish|К этой части панели|Đến phần này của bảng điều khiển
 57|This LoRA has no label for looking up. For a low camera, the 2511 version below fits better.|这个 LoRA 没有仰视标签。低机位更适合用下面的 2511 版。|このLoRAには見上げるラベルがありません。低いカメラには下の2511用が合います。|Bu LoRAda pastdan yuqoriga qarash yorligʻi yoʻq. Past kamera uchun quyidagi 2511 varianti mosroq.|У этой LoRA нет метки для взгляда снизу. Для низкой камеры лучше подходит вариант 2511 ниже.|LoRA này không có nhãn nhìn từ dưới lên. Với máy đặt thấp, bản 2511 bên dưới hợp hơn.
 58|There is one side label every 30 degrees. The model card does not say whose left and right it means, so check the direction in your first result.|水平方向每 30 度一个标签。说明里没有写明左右以谁为准，请在第一张结果里确认方向。|横方向は30度ごとにラベルが一つです。左右の基準は説明に書かれていないので、最初の結果で向きを確かめてください。|Yon yoʻnalishda har 30 darajada bitta yorliq bor. Chap va oʻng kimga nisbatan ekani tavsifda yozilmagan, shuning uchun birinchi natijada yoʻnalishni tekshiring.|Вбок — одна метка на каждые 30 градусов. В описании не сказано, чьи это лево и право, поэтому проверьте направление по первому результату.|Mỗi 30 độ theo hướng ngang có một nhãn. Phần mô tả không ghi trái phải tính theo ai, nên hãy kiểm tra hướng ở kết quả đầu tiên.

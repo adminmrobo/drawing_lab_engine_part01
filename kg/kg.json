@@ -843,6 +843,74 @@
    }
   },
   {
+   "id": "lab:method/image-layers",
+   "type": "Method",
+   "label": {
+    "ko": "겹으로 나눈 그림",
+    "en": "Pictures split into layers"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "몸, 옷, 머리카락을 따로 그려 켜고 끌 수 있게 한 그림"
+   }
+  },
+  {
+   "id": "lab:method/cloth-simulation",
+   "type": "Method",
+   "label": {
+    "ko": "천 계산",
+    "en": "Cloth simulation"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#kickn",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "긴 치마를 작은 점으로 나누고 다리와 바닥에 부딪히게 해 늘어진 모양을 구한다"
+   }
+  },
+  {
+   "id": "lab:method/fold-shading",
+   "type": "Method",
+   "label": {
+    "ko": "그림에서 옮긴 옷 주름",
+    "en": "Fold shading taken from a drawing"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#layers",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "겹으로 나눈 옷 그림에서 색을 빼고 주름의 명암만 인형의 티셔츠와 반바지에 입힌다"
+   }
+  },
+  {
    "id": "lab:simulation/character-engine-viewer",
    "type": "Simulation",
    "label": {
@@ -1396,6 +1464,48 @@
    "p": "lab:broader",
    "o": "lab:topic/light-shadow",
    "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/image-layers",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cloth-simulation",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#kickn",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/fold-shading",
+   "p": "lab:broader",
+   "o": "lab:topic/light-shadow",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/fold-shading",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/image-layers",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/fold-shading",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/long-skirt-tear",
+   "p": "lab:addressedBy",
+   "o": "lab:method/cloth-simulation",
+   "anchor": "#kickn",
    "confidence": "high"
   },
   {
