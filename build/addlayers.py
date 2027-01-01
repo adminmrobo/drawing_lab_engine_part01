@@ -9,7 +9,6 @@ FR=json.load(open('layers_fr.json')) if os.path.exists('layers_fr.json') else {}
 for w in CUT:
     K['S'][w]=[s for s in K['S'][w] if s['id'][:2]!='L_'];N=[]
     for a,(v,yaw,pose) in {'front':('v00',0,'quiet'),'q30':('v30',-30,'quiet'),'side':('',90,'stand')}.items():
-        if v and w=='haru':continue
         if v:m=Image.open(f'{O}/{v}_{w}_L3_all.png').convert('RGB')
         else:
             q=Image.open(f'{S}/side_{w}.png').convert('RGB').crop((0,0,CUT[w],1536));m=Image.new('RGB',(1024,1536),'white');m.paste(q,((1024-CUT[w])//2,0));z=np.asarray(m).copy();r=np.where((z.min(2)<200).sum(1)>.9*CUT[w])[0]
@@ -20,7 +19,8 @@ for w in CUT:
     K['S'][w]=N+K['S'][w]
 json.dump(K,open('links.json','w'),ensure_ascii=False);open('../links.js','w').write('window.LINK='+json.dumps(K,ensure_ascii=False,separators=(',',':'))+';')
 B=(270,80,754,1420);n=0
-for w in('moa','sia','teacher'):
+for w in('haru','moa','sia','teacher'):
+    B=(268,66,756,1417) if w=='haru' else (270,80,754,1420)   # 하루는 정수리의 더듬이 머리까지
     for v in('v00','v30'):
         D=f'{P}/{v}_{w}/'
         for k in sorted(os.listdir(D)):
