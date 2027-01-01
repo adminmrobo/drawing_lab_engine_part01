@@ -6,17 +6,17 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from body3d import HARU,lim,ell,sm,smax,cone,neck,mesh
 def cut(d,S,c,n,k):n=np.array(n,np.float32);n/=np.linalg.norm(n);return smax(d,(S-np.array(c,np.float32))@n,k)
 def skull(P,B=None):   # 귀를 뺀 머리 덩어리(귀는 따로 붙인다)
-    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,143.,1.9),(7.9 if SCULPT else 7.5,6.1,6.5)),3.)
+    d=ell(P,(0,149.6,-.8),(8.,9.6,9.1));d=sm(d,ell(P,(0,141.6,1.9),(7.0,7.8,6.5)) if SCULPT else ell(P,(0,143.,1.9),(7.5,6.1,6.5)),3.)
     if not SCULPT:d=sm(d,ell(P,(0,138.1,4.6),(2.5,1.9,2.4)),5.);d=sm(d,cone(P,(0,142.4,7.3),(0,141.4,8.75),.3,.2),1.1);return sm(d,neck(P),1.3)
-    S=lim(P);d=sm(d,ell(P,(0,137.5,4.9),(2.5,1.9,2.3)),5.)
-    # 2D 얼굴 그림에서 잰 비율: 눈높이에서 턱 끝까지를 1로 볼 때 코끝 .385, 입 .67, 턱선 너비는 .57 지점에서 얼굴 반폭의 .85, .74 지점에서 .68
-    d=cut(d,S,(3.3,136.8,5.),(.64,-.77,.08),1.3);d=cut(d,S,(0,135.75,5.6),(0,-.92,-.39),1.6)
-    d=sm(d,cone(P,(0,143.2,8.15),(0,141.5,8.8),.34,.22),.8);d=sm(d,ell(P,(0,141.3,8.82),(.27,.24,.32)),.25)   # 코: 낮은 콧대와 작은 코끝
+    S=lim(P);ny,my,cy=FACE['ny'],FACE['my'],FACE['cy'];m=(my-cy)/5.6
+    # 2D 얼굴 그림을 눈 위치로 맞춰 잰 비율(두 눈 가운데 사이의 절반 s=4.3cm를 1로)에서 코끝·입·턱 끝 높이를 정한다(FACES)
+    d=sm(d,ell(P,(0,cy+2.2,4.6),(2.6,2.4,2.4)),2.5);d=cut(d,S,(3.6,cy+3.6*m-.15,5.),(m,-1.,-.28),1.3);d=cut(d,S,(0,cy-.2,6.5),(0,-.85,-.53),.8)
+    d=sm(d,cone(P,(0,ny+1.85,8.15),(0,ny+.2,8.8),.34,.22),.8);d=sm(d,ell(P,(0,ny,8.82),(.27,.24,.32)),.25)   # 코: 낮은 콧대와 작은 코끝
     d=smax(d,-ell(S,(3.6,144.8,8.9),(2.7,2.1,1.2)),1.4)
-    d=sm(d,ell(P,(0,138.2,7.38),(.7,.25,.22)),.35);d=smax(d,-ell(P,(0,138.65,8.2),(1.1,.05,.45)),.1)   # 입: 가는 홈과 아랫입술의 옅은 볼록함
+    d=sm(d,ell(P,(0,my-.45,7.42),(.7,.25,.22)),.35);d=smax(d,-ell(P,(0,my,8.25),(1.1,.05,.45)),.1)   # 입: 가는 홈과 아랫입술의 옅은 볼록함
     return sm(d,neck(P),1.3)
 def ear(P):S=lim(P);return smax(ell(S,(8.,144.2,-.8),(.9,2.6,1.6)),-ell(S,(9.,144.4,-.1),(.7,1.6,.9)),.3)
-SCULPT=True;C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
+SCULPT=True;FACES=dict(haru=dict(ny=142.15,my=139.15,cy=133.8),moa=dict(ny=143.3,my=140.7,cy=137.0),sia=dict(ny=142.85,my=140.15,cy=136.25));FACE=dict(FACES['haru']);C0=np.array((0,146.5,.5));N=192;M=119;P0=8.;DP=1.3125;DT=360./N
 def hit(o,d,r0=17.,r1=1.5,n=80):
     """o에서 d 방향으로 바깥에서 안으로 들어오며 처음 만나는 겉면까지의 거리"""
     o=np.asarray(o,np.float32);d=np.asarray(d,np.float32);r=np.linspace(r0,r1,n,dtype=np.float32);S=skull(o[...,None,:]+r[:,None]*d[...,None,:])<0
@@ -34,10 +34,10 @@ def traced(a,E):
     import eyetex;P=(eyetex.outline(E,80)-E['c'])*E['k']*(1,-1);hw,hh=np.ptp(P[:,0])/2,np.ptp(P[:,1])/2;m=(P.max(0)+P.min(0))/2
     pa=np.arctan2((P[:,1]-m[1])/hh,(P[:,0]-m[0])/hw);d=np.angle(np.exp(1j*(np.asarray(a)[:,None]-pa[None,:])));return P[np.abs(d).argmin(1)],m,hw,hh
 def build(es=1.,ey=0.,K=8,sock=.12,tr=None):
-    i=np.arange(M+1);j=np.arange(N);th=np.radians((j-N//2)*DT)[None,:];i9=90;pm=151.+13.*(.5+.5*np.cos(th))**1.5;ph=np.radians(np.where(i[:,None]<=i9,P0+DP*i[:,None],P0+DP*i9+(pm-P0-DP*i9)*(i[:,None]-i9)/(M-i9)))   # 아래 끝은 앞쪽만 턱 밑까지 내려간다
+    i=np.arange(M+1);j=np.arange(N);th=np.radians((j-N//2)*DT)[None,:];i9=90;pm=151.+19.*(.5+.5*np.cos(th))**1.5;ph=np.radians(np.where(i[:,None]<=i9,P0+DP*i[:,None],P0+DP*i9+(pm-P0-DP*i9)*(i[:,None]-i9)/(M-i9)))   # 아래 끝은 앞쪽만 턱 밑까지 내려간다
     D=np.stack([np.sin(ph)*np.sin(th),np.cos(ph)*np.ones_like(th),np.sin(ph)*np.cos(th)],-1);G=C0+hit(np.broadcast_to(C0,D.shape),D)[...,None]*D;last=G[-1];Kn=12;rows=[G]
     for k in range(1,Kn+1):   # 목: 마지막 줄에서 몸통 위까지 수평으로 쏘아 잇는다
-        y=last[:,1]+(131.-last[:,1])*k/Kn;o=np.c_[np.zeros(N),y,-2.9+(y-126)/14*3.1];d=np.c_[np.sin(th[0]),np.zeros(N),np.cos(th[0])];o=o.astype(np.float32);d=d.astype(np.float32);hh=np.where(skull(o+5.5*d)<0,hit(o,d,12.,.3),hit(o,d,5.5,.3));rows.append((o+hh[:,None]*d)[None])   # 턱 밑에서는 가까이에서 쏘아 턱 앞면에 걸리지 않게 한다
+        y=last[:,1]+(131.-last[:,1])*k/Kn;o=np.c_[np.zeros(N),y,-2.9+(y-126)/14*3.1];d=np.c_[np.sin(th[0]),np.zeros(N),np.cos(th[0])];o=o.astype(np.float32);d=d.astype(np.float32);rl=np.linalg.norm((last-np.c_[np.zeros(N),last[:,1],-2.9+(last[:,1]-126)/14*3.1])[:,[0,2]],axis=1)+.35;hh=np.array([hit(o[c],d[c],float(rl[c]),.3) for c in range(N)]);rows.append((o+hh[:,None]*d)[None])   # 턱 밑에서는 가까이에서 쏘아 턱 앞면에 걸리지 않게 한다
     V=np.vstack(rows).reshape(-1,3);MM=M+Kn
     ax=np.c_[V[:,0],np.zeros(len(V)),V[:,2]-(-2.9+(V[:,1]-126)/14*3.1)];ax/=np.linalg.norm(ax,axis=1,keepdims=True)+1e-9   # 목은 몸의 목과 같은 자리라 살짝 바깥으로 내어 겹침 무늬를 막는다
     V=(V+ax*(.07*np.clip((135.8-V[:,1])/1.2,0,1))[:,None]).tolist()

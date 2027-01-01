@@ -16,4 +16,4 @@ def save(who,M):
 if __name__=='__main__':
     import quadhead,eyetex
     for who in sys.argv[1:]:
-        M=load(who);v,n,t,w,_=quadhead.build(tr=eyetex.EYE[who]);M['head']=((v*150).round().astype(np.int64),np.c_[(n*127).round(),(w*127).round()].astype(np.int64),t.reshape(-1).astype(np.int64));save(who,M)
+        M=load(who);quadhead.FACE.update(quadhead.FACES.get(who,quadhead.FACES['haru']));v,n,t,w,_=quadhead.build(tr=eyetex.EYE[who]);M['head']=((v*150).round().astype(np.int64),np.c_[(n*127).round(),(w*127).round()].astype(np.int64),t.reshape(-1).astype(np.int64));save(who,M)
