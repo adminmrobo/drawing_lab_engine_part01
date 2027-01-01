@@ -82,6 +82,29 @@ def haru_locks(long=True):
                 nv=1 if (not lay or i in(0,9,18)) else 0
                 L.append((C,lock_w(t,wd,.8,.55,1.6),nv,dict(ridge=.35*(-1)**i,arch=.1,thick=.4)))
     return L
+def front_locks(who):
+    """캐릭터2·3의 앞머리 다발(그림에서 읽은 끝 위치). 옆·뒷머리는 기존 덩어리를 그대로 쓴다."""
+    L=[]
+    def bang(th0,th1,tip,w,layer,ridge=0.,y0=159.5,n=22):
+        C=[];t=np.linspace(0,1,n)
+        for q in t:
+            y=y0+(tip-y0)*q**.9;th=th0+(th1-th0)*q**1.35;lift=.35+.2*layer+.55*q*q;C.append(shell(th,y,lift)+np.array((0,0,-.9*max(0,q-.72)/.28)))
+        L.append((np.array(C),lock_w(t,w),0,dict(ridge=ridge,arch=.15)))
+    if who=='moa':   # 가운데에서 살짝 왼쪽 가르마, 눈 위까지 내려오는 고른 앞머리
+        bang(-.06,.02,145.9,3.4,3,.1);bang(.02,.10,147.6,1.2,4)
+        for s in(-1,1):
+            bang(.12*s,.30*s,146.9,3.2,2,.3*s);bang(.22*s,.24*s,147.8,1.2,3.2);bang(.30*s,.58*s,147.2,3.3,1,.3*s);bang(.42*s,.50*s,146.6,1.1,2.6)
+            bang(.52*s,.86*s,146.4,3.0,2,.25*s);bang(.80*s,1.12*s,139.5,3.0,1,.2*s);bang(1.05*s,1.34*s,141.,2.6,0,.1*s,y0=158.6)
+    else:            # sia: 오른쪽(화면) 가르마에서 왼쪽으로 쓸어 넘긴 앞머리, 오른쪽 이마가 보인다
+        bang(.26,-.18,146.1,4.4,3,-.25);bang(.12,-.50,146.9,3.6,2,-.3);bang(.05,-.30,148.2,1.3,3.6);bang(-.2,-.86,145.4,3.3,1,-.25);bang(-.55,-.72,146.4,1.1,2.4)
+        bang(-.8,-1.14,140.5,3.0,1,-.2);bang(-1.05,-1.36,142.,2.6,0,-.1,y0=158.6)
+        bang(.34,.52,150.2,2.2,2,.2);bang(.48,.92,144.6,3.0,2,.25);bang(.82,1.14,140.5,3.0,1,.2);bang(1.05,1.36,142.,2.6,0,.1,y0=158.6)
+    return L
+def build_front(who):
+    V=[];N=[];F=[];W=[];o=0
+    for C,Wd,nv,kw in front_locks(who):
+        v,n,f,t=ribbon(C,Wd,**kw);V.append(v);N.append(n);F.append(f+o);W.append((.04+.41*t).astype(np.float32));o+=len(v)
+    return np.vstack(V),np.vstack(N),np.vstack(F),np.concatenate(W)
 def build(long=True):
     V=[];N=[];F=[];W=[];o=0
     for C,Wd,nv,kw in haru_locks(long):
