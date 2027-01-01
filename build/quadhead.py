@@ -41,7 +41,7 @@ def build(es=1.,ey=0.,K=8,sock=.12,tr=None):
         y=last[:,1]+(131.-last[:,1])*k/Kn;o=np.c_[np.zeros(N),y,-2.9+(y-126)/14*3.1];d=np.c_[np.sin(th[0]),np.zeros(N),np.cos(th[0])];o=o.astype(np.float32);d=d.astype(np.float32);rl=np.linalg.norm((last-np.c_[np.zeros(N),last[:,1],-2.9+(last[:,1]-126)/14*3.1])[:,[0,2]],axis=1)+.35;hh=np.array([hit(o[c],d[c],float(rl[c]),.3) for c in range(N)]);rows.append((o+hh[:,None]*d)[None])   # 턱 밑에서는 가까이에서 쏘아 턱 앞면에 걸리지 않게 한다
     V=np.vstack(rows).reshape(-1,3);MM=M+Kn
     ax=np.c_[V[:,0],np.zeros(len(V)),V[:,2]-(-2.9+(V[:,1]-126)/14*3.1)];ax/=np.linalg.norm(ax,axis=1,keepdims=True)+1e-9   # 목은 몸의 목과 같은 자리라 살짝 바깥으로 내어 겹침 무늬를 막는다
-    V=(V+ax*(.07*np.clip((135.8-V[:,1])/1.2,0,1))[:,None]).tolist()
+    V=(V+ax*(.07*np.clip((135.8-V[:,1])/1.2,0,1)*np.clip((V[:,1]-131.3)/1.5,0,1))[:,None]).tolist()
     vid=lambda a,b:a*N+b%N;Q=[];W=[.5]*len(V);holes=[(56,88,N//2+6,N//2+32,1),(56,88,N//2-32,N//2-6,-1)]
     for a in range(MM):
         for b in range(N):
