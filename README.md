@@ -17,6 +17,7 @@
 | `docs/persona_review.md` | 페르소나 검사와 고친 것, 남은 것 |
 | `docs/persona_review_2027-01-02.md` | 두 번째 페르소나 검사와 고친 것, 남은 것 |
 | `tex/*_shade.webp`, `build/mkdetail.py` | 겹 그림에서 뽑은 옷 주름의 명암과 만드는 법 |
+| `build/hair2.py`, `build/rehair.py` | 하루의 머리 다발을 만들고 인형에 넣는 도구 |
 | `parts/`, `build/repack.py` | 옷 한 벌씩 나눈 파일과, 인형을 모양 그대로 작게 묶는 도구. 첫 화면은 몸·얼굴·머리카락과 지금 입은 옷만 받는다 |
 | `build/overlap.py` | 인형 그림과 만든 그림의 윤곽 겹침을 재는 도구 |
 | `build/all.sh` | 다른 언어 화면을 다시 만들고 판 번호를 붙인다 |
@@ -57,7 +58,7 @@
 | 가벼운 인형 GLB | 로블록스 스튜디오 | 조각마다 삼각형 8천 개 이하, 꼭짓점마다 뼈 4개 이하. 블렌더에서만 확인했고 로블록스에서는 아직 열어 보지 않음 |
 | 장면 USDZ, 지금 자세 OBJ, 움직임 BVH | 후디니, 마야, 누크, 모션빌더 등 | 블렌더 5.3에서 확인 |
 | 합성용 그림, 장면 그림 120장 | 합성 도구, ControlNet | 색, 배경 없는 그림, 깊이, 인물 영역, 선 |
-| 5초 영상 MP4 | Seedance 등 영상 AI의 참고 영상 | H.264, 1초 24장, 120장. 영상 AI에 넣어 보는 시험은 아직 하지 않음 |
+| 5초 영상 MP4 | 구글 Flow에 올려 겉모습을 바꿀 영상 | H.264, 1초 24장, 120장. 영상 AI에 넣어 보는 시험은 아직 하지 않음 |
 
 원래 그림: [18편 포즈·격투](https://adminmrobo.github.io/drawing_lab_18/)와 19편은 GPT 생성, [포즈 라이브러리](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/)는 로컬 Qwen-Image-2.1 생성입니다. 19편과 포즈 라이브러리 그림의 카메라는 눈으로 맞춘 값입니다.
 

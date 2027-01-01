@@ -25,7 +25,7 @@ Har bir personajning toʻliq boʻy varagʻidan oʻlchab yasalgan 3D qoʻgʻircho
 | Yengil GLB | Roblox Studio | Har boʻlagi 8 mingtagacha uchburchak. Faqat Blenderda tekshirilgan, Robloxda hali ochilmagan |
 | Sahna USDZ, poza OBJ, harakat BVH | Houdini, Maya, Nuke, MotionBuilder | Blender 5.3 da tekshirilgan |
 | Kompozit rasmlar, 120 kadr | Kompozit vositalari, ControlNet | Rang, fonsiz, chuqurlik, personaj sohasi, chiziqlar |
-| 5 soniyali MP4 | Seedance kabi video AI uchun namuna | H.264, soniyasiga 24 kadr, 120 kadr. Video AIda hali sinalmagan |
+| 5 soniyali MP4 | Google Flowga yuklab, koʻrinishini oʻzgartirish uchun video | H.264, soniyasiga 24 kadr, 120 kadr. Video AIda hali sinalmagan |
 
 ## Ombordagi fayllar
 

@@ -36,15 +36,15 @@ def shoot():
     os.makedirs('collect',exist_ok=True);H={};T=[]
     with sync_playwright() as p:
         b=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]);g=b.new_page(viewport={'width':1280,'height':900});g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8150/index.html');g.wait_for_timeout(1800);NM=g.evaluate("Object.keys(CASTS).map(k=>[k,CASTS[k].n])")
-        for w in W:
+        for w in ([x for x in W if x in sys.argv] or W):   # 이름을 주면 그 인물만 다시 찍는다
             if w!='haru':g.evaluate("w=>VIEW.setWho(w)",w);g.wait_for_timeout(3500)
             for _,L in G:
                 for a in L:
                     s=a[5];s=s+(None,100)[len(s)-6:] if len(s)<8 else s
-                    r=g.evaluate("""([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);V.own=false;document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
-                     if(ex){const x=FACES[V.who].filter(f=>f.id===ex)[0];V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(x.v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':m===3?'wear':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[480,720]:[600,600];redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",list(s))
+                    r=g.evaluate("""async([p,y,pt,d,sh,m,ex,pw])=>{const V=VIEW,q=s=>document.querySelector(s);V.own=false;document.querySelectorAll('#preset button')[m===3&&V.who[0]==='x'?2:0].click();q('#poses [data-v='+p+']').click();q('#cmp [data-v=solo]').click();
+                     if(ex){const x=FACES[V.who].filter(f=>f.id===ex)[0];V.own=true;V.ex=ex;V.pw=pw;V.face=V.mixf(x.v,pw/100)}else{V.own=false;V.ex=null;V.pw=100}V.sc=null;V.linked=false;V.fr=null;V.ar=0;V.one=true;V.mode=m;V.tab=ex?'face':m===3?'wear':'pose';V.cam={yaw:y,pitch:pt,dist:d,roll:0,shot:sh};SHOW();const h=V.hash();V.floor=false;V.size=sh==='full'?[480,720]:[600,600];redraw();await V.ready();redraw();const u=document.getElementById('gl').toDataURL();V.size=null;V.floor=true;return [h,u]}""",list(s))
                     im=Image.open(io.BytesIO(base64.b64decode(r[1].split(',')[1]))).convert('RGB').resize((200,300) if s[4]=='full' else (240,240),Image.LANCZOS);f=f"collect/{a[0].replace('adminmrobo-','')}_{w}.webp";im.save(f,quality=78,method=6);H[a[0],w]=(r[0],f,im.size)
-    json.dump([[v[1],v] for v in H.values()],open('collect/data.json','w'))
+    D=dict(json.load(open('collect/data.json'))) if os.path.exists('collect/data.json') else {};D.update({v[1]:v for v in H.values()});json.dump([[k,v] for k,v in D.items()],open('collect/data.json','w'))
 E_=html.escape
 def page(l,NM):
     import i18n
