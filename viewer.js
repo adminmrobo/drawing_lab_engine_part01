@@ -81,7 +81,7 @@ void paint(){vec3 ink=ik;float nk=length(vec3(P.x/6.6,(P.y-133.3)/6.6,(P.z-1.2)/
    else {if(y<1.7)c*=.55;li=max(li,.7*ln(y-1.75,.8));li=max(li,.6*ln(length(vec2((ax-lg.x-.4)/3.6,(z-4.6)/5.2))-1.,.8)*step(3.,y));if(abs(z-5.2)<1.1&&y>3.)c*=.88;}
   }
   else {if(y<2.15)c=rgb(60.,48.,46.);li=max(li,.7*ln(y-2.15,.8));li=max(li,.55*ln(y-(shoeTop<30.?shoeTop:28.),.8));}
-  if(N.y<-.75&&(brw<.01||ax<22.)&&(part>8.5&&part<10.5||part>12.5&&part<14.5||(part>20.5&&part<22.5||part>26.5&&part<28.5)))c*=.5;
+  if(N.y<-.75&&(ax<22.||y<60.&&brw<.01)&&(part>8.5&&part<10.5||part>12.5&&part<14.5||(part>20.5&&part<22.5||part>26.5&&part<28.5)))c*=.5;
   if(mode>2.5&&(part<15.5||part>17.5&&part<18.5||(part>20.5&&part<22.5||part>26.5&&part<28.5))){float g=w*6.+fit;c=mix(rgb(230.,84.,120.),mix(rgb(250.,212.,160.),rgb(200.,224.,244.),smoothstep(1.4,3.6,g)),smoothstep(.75,1.5,g));}
  }
  else if(cl){c=skin;

@@ -25,7 +25,7 @@
 | 軽い人形 GLB | Roblox Studio | パーツごとに三角形8千個以下。Blenderでのみ確認し、Robloxではまだ開いていません |
 | シーン USDZ、ポーズ OBJ、動き BVH | Houdini、Maya、Nuke、MotionBuilder | Blender 5.3で確認 |
 | 合成用の絵、場面の絵120枚 | 合成ツール、ControlNet | 色、背景なし、深度、人物の領域、線画 |
-| 5秒の MP4 | Google Flowにアップロードして見た目を変える映像 | H.264、1秒24枚、120枚。映像AIではまだ試していません |
+| 5秒の MP4 | Google Flowにアップロードして見た目を変える映像 | H.264、1秒24枚、120枚。Google Flowで2回確認 |
 
 ## リポジトリのファイル
 
