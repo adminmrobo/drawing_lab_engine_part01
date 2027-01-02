@@ -25,7 +25,7 @@
 | 轻量人偶 GLB | Roblox Studio | 每个部件不超过 8 千个三角形。仅在 Blender 确认，尚未在 Roblox 打开 |
 | 场景 USDZ、姿势 OBJ、动作 BVH | Houdini、Maya、Nuke、MotionBuilder | 在 Blender 5.3 中确认 |
 | 合成用图组、120 张画面 | 合成工具、ControlNet | 颜色、去背景、深度、人物区域、线稿 |
-| 5 秒 MP4 | 上传到 Google Flow 更换外观的视频 | H.264，每秒 24 张，共 120 张。已在 Google Flow 试过十次 |
+| 5 秒 MP4 | 上传到 Google Flow 更换外观的视频 | H.264，每秒 24 张，共 120 张。已在 Google Flow 试过十一次 |
 
 ## 仓库中的文件
 

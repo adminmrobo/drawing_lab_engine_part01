@@ -25,7 +25,7 @@ Har bir personajning toʻliq boʻy varagʻidan oʻlchab yasalgan 3D qoʻgʻircho
 | Yengil GLB | Roblox Studio | Har boʻlagi 8 mingtagacha uchburchak. Faqat Blenderda tekshirilgan, Robloxda hali ochilmagan |
 | Sahna USDZ, poza OBJ, harakat BVH | Houdini, Maya, Nuke, MotionBuilder | Blender 5.3 da tekshirilgan |
 | Kompozit rasmlar, 120 kadr | Kompozit vositalari, ControlNet | Rang, fonsiz, chuqurlik, personaj sohasi, chiziqlar |
-| 5 soniyali MP4 | Google Flowga yuklab, koʻrinishini oʻzgartirish uchun video | H.264, soniyasiga 24 kadr, 120 kadr. Google Flowda oʻn marta sinalgan |
+| 5 soniyali MP4 | Google Flowga yuklab, koʻrinishini oʻzgartirish uchun video | H.264, soniyasiga 24 kadr, 120 kadr. Google Flowda oʻn bir marta sinalgan |
 
 ## Ombordagi fayllar
 
