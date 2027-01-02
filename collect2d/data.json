@@ -1,0 +1,1714 @@
+{
+"structure_first_drawing_lab_01": [
+{
+"f": "structure_first_drawing_lab_01_cross",
+"w": 600,
+"h": 900,
+"name": [
+"팔짱 낀 하루 — 눌린 자리에서 주름이 시작된다",
+"Haru with arms crossed — Folds start where fabric is pressed",
+"抱着胳膊的Haru — 褶皱从受压处开始",
+"腕を組んだハル — 押された所からしわが始まる",
+"Qoʻllarini chalishtirgan Haru — Burma bosilgan joydan boshlanadi",
+"Хару со скрещёнными руками — Складки начинаются там, где прижато",
+"Haru khoanh tay — Nếp gấp bắt đầu từ chỗ bị ép"
+],
+"link": [
+"structure_first_drawing_lab_01",
+"structure.html#cross"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_01_skirt",
+"w": 600,
+"h": 900,
+"name": [
+"걷는 시아 — 허리에서 밑단으로 퍼지는 선",
+"Sia walking — Lines fanning from waist to hem",
+"行走的西娅 — 从腰部散向下摆的线",
+"歩くシア — 腰から裾へ広がる線",
+"Yurayotgan Sia — Beldan etakka yoyilgan chiziqlar",
+"Идущая Сия — Линии от талии к подолу",
+"Sia đang đi bộ — Các đường tỏa từ eo xuống gấu"
+],
+"link": [
+"structure_first_drawing_lab_01",
+"structure.html#skirt"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_01_crouch",
+"w": 600,
+"h": 900,
+"name": [
+"쪼그려 앉은 하루 — 접힌 안쪽과 당겨진 바깥",
+"Haru crouching — Folded inside, pulled outside",
+"蹲着的Haru — 折叠的内侧和拉紧的外侧",
+"しゃがんだハル — 折れた内側と、引っ張られた外側",
+"Choʻkkalab oʻtirgan Haru — Bukilgan ichki va tortilgan tashqi tomon",
+"Хару на корточках — Согнуто внутри, натянуто снаружи",
+"Haru ngồi xổm — Bên trong bị gập, bên ngoài bị kéo căng"
+],
+"link": [
+"structure_first_drawing_lab_01",
+"structure.html#crouch"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_01_light",
+"w": 600,
+"h": 900,
+"name": [
+"햇빛 받는 시아 — 빛이 주름을 고른다",
+"Sia in sunlight — Light picks the folds",
+"沐浴阳光的西娅 — 光来挑选褶皱",
+"日差しを受けるシア — 光がしわを選ぶ",
+"Quyosh nuridagi Sia — Yorugʻlik burmani tanlaydi",
+"Сия в солнечном свете — Свет выбирает складки",
+"Sia dưới nắng — Ánh sáng chọn nếp gấp"
+],
+"link": [
+"structure_first_drawing_lab_01",
+"structure.html#light"
+],
+"local": false
+}
+],
+"drawing_lab_01": [
+{
+"f": "drawing_lab_01_joy",
+"w": 600,
+"h": 900,
+"name": [
+"기쁜 하루 — 손이 가슴으로 모인다",
+"Happy Haru — The hands gather at the chest",
+"高兴的Haru — 手聚到胸前",
+"喜ぶハル — 手が胸へ集まる",
+"Quvongan Haru — Qoʻllar koʻkrakka yigʻiladi",
+"Радостная Хару — Руки собираются к груди",
+"Haru vui mừng — Đôi tay chụm về ngực"
+],
+"link": [
+"drawing_lab_01",
+"structure.html#joy"
+],
+"local": false
+},
+{
+"f": "drawing_lab_01_bow",
+"w": 600,
+"h": 900,
+"name": [
+"숙인 시아 — 등의 각도가 마음을 말한다",
+"Sia bowing — The angle of the back tells the feeling",
+"弯腰的西娅 — 背部的角度说出心情",
+"おじぎするシア — 背中の角度が心を語る",
+"Egilgan Sia — Orqaning burchagi koʻngildagini aytadi",
+"Склонившаяся Сия — О чувствах говорит угол спины",
+"Sia cúi người — Góc của lưng nói lên tâm trạng"
+],
+"link": [
+"drawing_lab_01",
+"structure.html#bow"
+],
+"local": false
+},
+{
+"f": "drawing_lab_01_pout",
+"w": 600,
+"h": 900,
+"name": [
+"뾰로통한 모아 — 팔이 벽이 된다",
+"Sulky Moa — The arms become a wall",
+"赌气的茉雅 — 手臂成为一堵墙",
+"ふくれっ面のモア — 腕が壁になる",
+"Arazlagan Moa — Qoʻllar devorga aylanadi",
+"Надувшаяся Моа — Руки становятся стеной",
+"Moa hờn dỗi — Cánh tay trở thành bức tường"
+],
+"link": [
+"drawing_lab_01",
+"structure.html#pout"
+],
+"local": false
+},
+{
+"f": "drawing_lab_01_rim",
+"w": 600,
+"h": 900,
+"name": [
+"어둠 속 하루 — 테두리만 밝히기",
+"Haru in the dark — Lighting only the edges",
+"黑暗中的Haru — 只照亮边缘",
+"暗闇の中のハル — 縁だけを明るくする",
+"Qorongʻidagi Haru — Faqat chekkasini yoritish",
+"Хару в темноте — Осветить только край",
+"Haru trong bóng tối — Chỉ làm sáng phần viền"
+],
+"link": [
+"drawing_lab_01",
+"structure.html#rim"
+],
+"local": false
+}
+],
+"drawing_lab_02": [
+{
+"f": "drawing_lab_02_part",
+"w": 600,
+"h": 900,
+"name": [
+"옆 가르마 단발 모아 — 한 점에서 갈라진다",
+"Moa with a side-parted bob — Splitting from one point",
+"侧分短发的茉雅 — 从一点分开",
+"横分けボブのモア — 一点から分かれる",
+"Yon farqli kalta sochli Moa — Bir nuqtadan ajraladi",
+"Моа, каре с боковым пробором — Расходятся из одной точки",
+"Moa tóc bob rẽ ngôi lệch — Tách ra từ một điểm"
+],
+"link": [
+"drawing_lab_02",
+"structure.html#part"
+],
+"local": false
+},
+{
+"f": "drawing_lab_02_pony",
+"w": 600,
+"h": 900,
+"name": [
+"포니테일 시아 — 모였다가 퍼진다",
+"Sia with a ponytail — Gather, then spread",
+"马尾的西娅 — 先汇集再散开",
+"ポニーテールのシア — 集まってから広がる",
+"Dumcha qilib bogʻlagan Sia — Yigʻilib, keyin yoyiladi",
+"Сия с конским хвостом — Собираются и расходятся",
+"Sia tóc đuôi ngựa — Gom lại rồi xòe ra"
+],
+"link": [
+"drawing_lab_02",
+"structure.html#pony"
+],
+"local": false
+},
+{
+"f": "drawing_lab_02_braid",
+"w": 600,
+"h": 900,
+"name": [
+"땋은 머리 하루 — 지그재그 하나",
+"Haru with a braid — One zigzag",
+"扎辫子的Haru — 一条之字线",
+"三つ編みのハル — ジグザグ一本",
+"Sochi oʻrilgan Haru — Bitta zigzag",
+"Хару с косой — Один зигзаг",
+"Haru tóc tết — Một đường ziczac"
+],
+"link": [
+"drawing_lab_02",
+"structure.html#braid"
+],
+"local": false
+},
+{
+"f": "drawing_lab_02_jump",
+"w": 600,
+"h": 900,
+"name": [
+"뛰어내리는 시아 — 바람을 타는 끝",
+"Sia leaping down — Ends that ride the wind",
+"往下跳的西娅 — 随风的发梢",
+"飛び降りるシア — 風に乗る毛先",
+"Pastga sakrayotgan Sia — Shamolga ergashgan uchlar",
+"Сия прыгает вниз — Концы на ветру",
+"Sia nhảy xuống — Ngọn tóc cưỡi gió"
+],
+"link": [
+"drawing_lab_02",
+"structure.html#jump"
+],
+"local": false
+}
+],
+"drawing_lab_03": [
+{
+"f": "drawing_lab_03_gap",
+"w": 600,
+"h": 900,
+"name": [
+"정면의 모아 — 눈 하나만큼 띄우기",
+"Moa facing front — One eye apart",
+"正面的茉雅 — 隔开一只眼睛的距离",
+"正面のモア — 目一つ分あける",
+"Toʻgʻridan koʻringan Moa — Bitta koʻzchalik oraliq",
+"Моа анфас — Расстояние в один глаз",
+"Moa nhìn chính diện — Cách nhau bằng một con mắt"
+],
+"link": [
+"drawing_lab_03",
+"structure.html#gap"
+],
+"local": false
+},
+{
+"f": "drawing_lab_03_profile",
+"w": 600,
+"h": 900,
+"name": [
+"시아의 옆얼굴 — 귀는 가운데보다 뒤",
+"Sia in profile — The ear sits behind the middle",
+"西娅的侧脸 — 耳朵在中间偏后",
+"シアの横顔 — 耳は真ん中より後ろ",
+"Sianing yondan koʻrinishi — Quloq oʻrtadan orqaroqda",
+"Сия в профиль — Ухо дальше середины",
+"Khuôn mặt nhìn nghiêng của Sia — Tai nằm sau điểm giữa"
+],
+"link": [
+"drawing_lab_03",
+"structure.html#profile"
+],
+"local": false
+},
+{
+"f": "drawing_lab_03_glass",
+"w": 600,
+"h": 900,
+"name": [
+"안경 쓴 하루 — 테가 눈을 가리지 않게",
+"Haru with glasses — Keep the frame off the eyes",
+"戴眼镜的Haru — 不让镜框挡住眼睛",
+"メガネをかけたハル — ふちが目を隠さないように",
+"Koʻzoynakli Haru — Gardish koʻzni toʻsmasin",
+"Хару в очках — Чтобы оправа не закрывала глаза",
+"Haru đeo kính — Để gọng không che mắt"
+],
+"link": [
+"drawing_lab_03",
+"structure.html#glass"
+],
+"local": false
+},
+{
+"f": "drawing_lab_03_tilt",
+"w": 600,
+"h": 900,
+"name": [
+"고개를 기울인 모아 — 선도 함께 기운다",
+"Moa tilting her head — The lines tilt together",
+"歪着头的茉雅 — 线也一起倾斜",
+"首をかしげたモア — 線も一緒に傾く",
+"Boshini eggan Moa — Chiziqlar ham birga qiyshayadi",
+"Моа со склонённой головой — Линии наклоняются вместе",
+"Moa nghiêng đầu — Các đường cũng nghiêng theo"
+],
+"link": [
+"drawing_lab_03",
+"structure.html#tilt"
+],
+"local": false
+}
+],
+"drawing_lab_04": [
+{
+"f": "drawing_lab_04_anger",
+"w": 600,
+"h": 900,
+"name": [
+"화내는 하루 — 작아진 눈동자",
+"Angry Haru — Smaller pupils",
+"生气的Haru — 变小的瞳孔",
+"怒るハル — 小さくなった瞳",
+"Jahli chiqqan Haru — Kichraygan qorachiq",
+"Сердитая Хару — Сузившиеся зрачки",
+"Haru nổi giận — Con ngươi thu nhỏ"
+],
+"link": [
+"drawing_lab_04",
+"structure.html#anger"
+],
+"local": false
+},
+{
+"f": "drawing_lab_04_turn",
+"w": 600,
+"h": 900,
+"name": [
+"고개 돌린 시아 — 먼 쪽 눈은 좁다",
+"Sia turning her head — The far eye is narrower",
+"转头的西娅 — 远侧的眼睛较窄",
+"顔を横へ向けたシア — 遠い側の目は狭い",
+"Boshini burgan Sia — Uzoqdagi koʻz torroq",
+"Сия с повёрнутой головой — Дальний глаз уже",
+"Sia quay đầu — Mắt ở xa thì hẹp"
+],
+"link": [
+"drawing_lab_04",
+"structure.html#turn"
+],
+"local": false
+},
+{
+"f": "drawing_lab_04_hold",
+"w": 600,
+"h": 900,
+"name": [
+"눈물을 참는 모아 — 눈썹 안쪽이 올라간다",
+"Moa holding back tears — The inner eyebrows rise",
+"忍住眼泪的茉雅 — 眉毛内侧抬起",
+"涙をこらえるモア — 眉の内側が上がる",
+"Koʻz yoshini tiyayotgan Moa — Qoshning ichki uchi koʻtariladi",
+"Моа сдерживает слёзы — Внутренний край бровей поднимается",
+"Moa cố nén nước mắt — Đầu trong lông mày nâng lên"
+],
+"link": [
+"drawing_lab_04",
+"structure.html#hold"
+],
+"local": false
+},
+{
+"f": "drawing_lab_04_block",
+"w": 600,
+"h": 900,
+"name": [
+"모아의 머리 — 덩어리로 나누기",
+"Moa's hair — Dividing into masses",
+"茉雅的头发 — 分成发块",
+"モアの髪 — かたまりに分ける",
+"Moaning sochi — Boʻlaklarga ajratish",
+"Волосы Моа — Делим на массы",
+"Mái tóc của Moa — Chia thành các mảng"
+],
+"link": [
+"drawing_lab_04",
+"structure.html#block"
+],
+"local": false
+}
+],
+"drawing_lab_05": [
+{
+"f": "drawing_lab_05_depth",
+"w": 900,
+"h": 506,
+"name": [
+"세 사람의 거리 — 발의 자리가 크기를 정한다",
+"Distance between three people — Foot position sets the size",
+"三个人的距离 — 脚的位置决定大小",
+"三人の距離 — 足の位置が大きさを決める",
+"Uch kishining masofasi — Oyoqning oʻrni oʻlchamni belgilaydi",
+"Расстояние между тремя людьми — Место ступней задаёт размер",
+"Khoảng cách của ba người — Vị trí bàn chân quyết định kích thước"
+],
+"link": [
+"drawing_lab_05",
+"structure.html#depth"
+],
+"local": false
+},
+{
+"f": "drawing_lab_05_run",
+"w": 900,
+"h": 506,
+"name": [
+"오른쪽으로 달리는 시아 — 앞을 비워 둔다",
+"Sia running to the right — Leave space ahead",
+"向右跑的西娅 — 在前方留空",
+"右へ走るシア — 前を空けておく",
+"Oʻngga yugurayotgan Sia — Old tomonni boʻsh qoldiramiz",
+"Сия бежит вправо — Впереди оставляем пустоту",
+"Sia chạy sang phải — Chừa trống phía trước"
+],
+"link": [
+"drawing_lab_05",
+"structure.html#run"
+],
+"local": false
+},
+{
+"f": "drawing_lab_05_stairs",
+"w": 900,
+"h": 506,
+"name": [
+"계단을 오르는 하루 — 대각선 두 개",
+"Haru climbing stairs — Two diagonals",
+"上楼梯的Haru — 两条对角线",
+"階段を上るハル — 対角線二本",
+"Zinadan chiqayotgan Haru — Ikkita diagonal",
+"Хару поднимается по лестнице — Две диагонали",
+"Haru leo cầu thang — Hai đường chéo"
+],
+"link": [
+"drawing_lab_05",
+"structure.html#stairs"
+],
+"local": false
+},
+{
+"f": "drawing_lab_05_look",
+"w": 900,
+"h": 506,
+"name": [
+"창밖을 보는 하루 — 시선 앞에 자리를 준다",
+"Haru looking out the window — Give the gaze some room",
+"望向窗外的Haru — 给视线前方留出空间",
+"窓の外を見るハル — 視線の先に場所をあける",
+"Derazadan tashqariga qarayotgan Haru — Nigoh oldiga joy beramiz",
+"Хару смотрит в окно — Даём место взгляду",
+"Haru nhìn ra ngoài cửa sổ — Chừa chỗ trước ánh nhìn"
+],
+"link": [
+"drawing_lab_05",
+"structure.html#look"
+],
+"local": false
+}
+],
+"drawing_lab_06": [
+{
+"f": "drawing_lab_06_shy",
+"w": 600,
+"h": 900,
+"name": [
+"창피한 하루 — 눈은 옆으로, 입은 물결",
+"Embarrassed Haru — Eyes to the side, wavy mouth",
+"害羞的Haru — 眼睛看旁边，嘴像波浪",
+"恥ずかしがるハル — 目は横へ、口は波",
+"Uyalgan Haru — Koʻz yonga, ogʻiz toʻlqin",
+"Смущённая Хару — Глаза в сторону, рот волной",
+"Haru ngượng ngùng — Mắt liếc ngang, miệng gợn sóng"
+],
+"link": [
+"drawing_lab_06",
+"structure.html#shy"
+],
+"local": false
+},
+{
+"f": "drawing_lab_06_smirk",
+"w": 600,
+"h": 900,
+"name": [
+"씩 웃는 시아 — 눈썹은 내려가고 입은 올라간다",
+"Grinning Sia — Eyebrows down, mouth up",
+"咧嘴笑的西娅 — 眉毛压低，嘴角上扬",
+"にやりと笑うシア — 眉は下がり、口は上がる",
+"Tirjaygan Sia — Qosh tushadi, ogʻiz koʻtariladi",
+"Сия ухмыляется — Брови вниз, рот вверх",
+"Sia nhếch mép cười — Lông mày hạ, miệng nhếch lên"
+],
+"link": [
+"drawing_lab_06",
+"structure.html#smirk"
+],
+"local": false
+},
+{
+"f": "drawing_lab_06_sleepy",
+"w": 600,
+"h": 900,
+"name": [
+"졸린 모아 — 눈꺼풀이 반을 덮는다",
+"Sleepy Moa — The eyelids cover half",
+"困倦的茉雅 — 眼皮盖住一半",
+"眠いモア — まぶたが半分をおおう",
+"Uyqusi kelgan Moa — Qovoq yarmini yopadi",
+"Сонная Моа — Веки закрывают половину",
+"Moa buồn ngủ — Mí mắt phủ một nửa"
+],
+"link": [
+"drawing_lab_06",
+"structure.html#sleepy"
+],
+"local": false
+},
+{
+"f": "drawing_lab_06_beam",
+"w": 600,
+"h": 900,
+"name": [
+"활짝 웃는 모아 — 눈은 위로 볼록",
+"Moa beaming — The eyes arch upward",
+"笑容灿烂的茉雅 — 眼睛向上凸",
+"満面の笑みのモア — 目は上にふくらむ",
+"Keng jilmaygan Moa — Koʻz yuqoriga qavariq",
+"Сияющая улыбкой Моа — Глаза выгнуты вверх",
+"Moa cười tươi — Mắt lồi lên trên"
+],
+"link": [
+"drawing_lab_06",
+"structure.html#beam"
+],
+"local": false
+}
+],
+"drawing_lab_08": [
+{
+"f": "drawing_lab_08_anger",
+"w": 600,
+"h": 900,
+"name": [
+"분노 — 눈썹이 눈을 누른다",
+"Anger — The eyebrows press on the eyes",
+"愤怒 — 眉毛压住眼睛",
+"怒り — 眉が目を押さえる",
+"Gʻazab — Qosh koʻzni bosadi",
+"Гнев — Брови давят на глаза",
+"Giận dữ — Lông mày đè lên mắt"
+],
+"link": [
+"drawing_lab_08",
+"structure.html#anger"
+],
+"local": false
+},
+{
+"f": "drawing_lab_08_sad",
+"w": 600,
+"h": 900,
+"name": [
+"슬픔 — 눈물이 볼을 타고 흐른다",
+"Sadness — Tears run down the cheeks",
+"悲伤 — 眼泪顺着脸颊流下",
+"悲しみ — 涙が頬を伝って流れる",
+"Qaygʻu — Koʻz yoshi yonoqdan oqadi",
+"Грусть — Слёзы текут по щекам",
+"Buồn bã — Nước mắt lăn dài trên má"
+],
+"link": [
+"drawing_lab_08",
+"structure.html#sad"
+],
+"local": false
+},
+{
+"f": "drawing_lab_08_wow",
+"w": 600,
+"h": 900,
+"name": [
+"놀람 — 흰자가 눈동자를 둘러싼다",
+"Surprise — White surrounds the pupils",
+"惊讶 — 眼白围住瞳孔",
+"驚き — 白目が瞳を囲む",
+"Hayrat — Koʻz oqi qorachiqni oʻrab oladi",
+"Удивление — Белок окружает зрачок",
+"Ngạc nhiên — Lòng trắng bao quanh con ngươi"
+],
+"link": [
+"drawing_lab_08",
+"structure.html#wow"
+],
+"local": false
+},
+{
+"f": "drawing_lab_08_yuck",
+"w": 600,
+"h": 900,
+"name": [
+"혐오 — 한쪽만 찌푸린다",
+"Disgust — Only one side scrunches",
+"厌恶 — 只皱一侧",
+"嫌悪 — 片側だけをしかめる",
+"Nafrat — Faqat bir tomoni burishadi",
+"Отвращение — Морщится только одна сторона",
+"Ghê tởm — Chỉ nhăn một bên"
+],
+"link": [
+"drawing_lab_08",
+"structure.html#yuck"
+],
+"local": false
+}
+],
+"drawing_lab_09": [
+{
+"f": "drawing_lab_09_base",
+"w": 600,
+"h": 900,
+"name": [
+"평소의 하루 — 위만 묶고 아래는 풀고",
+"Everyday Haru — Tied on top, loose below",
+"平时的Haru — 上面扎起，下面披散",
+"ふだんのハル — 上だけ結び、下はおろす",
+"Odatdagi Haru — Usti bogʻlangan, pasti yoyilgan",
+"Обычная Хару — Верх завязан, низ распущен",
+"Haru ngày thường — Chỉ buộc phía trên, thả phía dưới"
+],
+"link": [
+"drawing_lab_09",
+"structure.html#base"
+],
+"local": false
+},
+{
+"f": "drawing_lab_09_bob",
+"w": 600,
+"h": 900,
+"name": [
+"단발 하루 — 길이 축만 움직이면",
+"Haru with a bob — Moving only the length axis",
+"短发的Haru — 只改变长度这一轴",
+"ボブのハル — 長さの軸だけを動かすと",
+"Kalta sochli Haru — Faqat uzunlik oʻzgarsa",
+"Хару с каре — Если менять только длину",
+"Haru tóc bob — Khi chỉ dịch trục độ dài"
+],
+"link": [
+"drawing_lab_09",
+"structure.html#bob"
+],
+"local": false
+},
+{
+"f": "drawing_lab_09_villain",
+"w": 600,
+"h": 900,
+"name": [
+"빌런 모아 — 삐친 끝이 만드는 긴장",
+"Villain Moa — Tension from stray ends",
+"反派茉雅 — 翘起的发梢带来的紧张感",
+"悪役のモア — はねた毛先が作る緊張感",
+"Yovuz qahramon Moa — Chiqib turgan uchlar bergan taranglik",
+"Моа-злодейка — Напряжение от торчащих концов",
+"Moa phản diện — Sự căng thẳng do ngọn vểnh tạo ra"
+],
+"link": [
+"drawing_lab_09",
+"structure.html#villain"
+],
+"local": false
+},
+{
+"f": "drawing_lab_09_lop",
+"w": 600,
+"h": 900,
+"name": [
+"번 하나 하루 — 기울어진 윤곽",
+"Haru with one bun — A lopsided outline",
+"单个丸子头的Haru — 倾斜的轮廓",
+"お団子一つのハル — 傾いた輪郭",
+"Bitta soch tugunchali Haru — Ogʻgan kontur",
+"Хару с одним пучком — Перекошенный контур",
+"Haru một búi tóc — Đường viền nghiêng lệch"
+],
+"link": [
+"drawing_lab_09",
+"structure.html#lop"
+],
+"local": false
+}
+],
+"drawing_lab_10": [
+{
+"f": "drawing_lab_10_front",
+"w": 600,
+"h": 900,
+"name": [
+"정면의 시아 — 선 두 개로 자리를 잡는다",
+"Sia facing front — Two lines set the positions",
+"正面的西娅 — 用两条线定位置",
+"正面のシア — 線二本で位置を決める",
+"Toʻgʻridan koʻringan Sia — Ikki chiziq bilan joyni belgilash",
+"Сия анфас — Две линии задают все места",
+"Sia nhìn chính diện — Dựng vị trí bằng hai đường"
+],
+"link": [
+"drawing_lab_10",
+"structure.html#front"
+],
+"local": false
+},
+{
+"f": "drawing_lab_10_yaw",
+"w": 600,
+"h": 900,
+"name": [
+"옆으로 돌린 시아 — 가운데 선이 먼 쪽으로 간다",
+"Sia turned to the side — The center line moves to the far side",
+"转向侧面的西娅 — 中线移向远侧",
+"横を向いたシア — 中心線が遠い側へ行く",
+"Yonga burilgan Sia — Markaziy chiziq uzoq tomonga suriladi",
+"Сия с повёрнутым лицом — Средняя линия уходит к дальней стороне",
+"Sia quay sang bên — Đường giữa dời sang phía xa"
+],
+"link": [
+"drawing_lab_10",
+"structure.html#yaw"
+],
+"local": false
+},
+{
+"f": "drawing_lab_10_up",
+"w": 600,
+"h": 900,
+"name": [
+"올려다보는 시아 — 귀는 눈 선보다 아래에 있다",
+"Sia looking up — The ears are below the eye line",
+"仰望的西娅 — 耳朵低于眼线位置线",
+"見上げるシア — 耳は目の線より下にある",
+"Yuqoriga qarayotgan Sia — Quloq koʻz chizigʻidan pastda",
+"Сия смотрит вверх — Уши ниже линии глаз",
+"Sia nhìn lên — Tai nằm dưới đường mắt"
+],
+"link": [
+"drawing_lab_10",
+"structure.html#up"
+],
+"local": false
+},
+{
+"f": "drawing_lab_10_age",
+"w": 600,
+"h": 900,
+"name": [
+"나이 든 유영미 — 선 네 개로 나이를 더한다",
+"Older Yu Yeongmi — Four lines add age",
+"上了年纪的柳英美 — 用四条线增加年龄",
+"年を重ねたユ・ヨンミ — 線四本で年齢を足す",
+"Yoshi oʻtgan Yu Yeongmi — Toʻrtta chiziq bilan yosh qoʻshish",
+"Постаревшая Ю Ёнми — Четыре линии добавляют возраст",
+"Yoo Young-mi khi có tuổi — Thêm tuổi bằng bốn nét"
+],
+"link": [
+"drawing_lab_10",
+"structure.html#age"
+],
+"local": false
+}
+],
+"drawing_lab_11": [
+{
+"f": "drawing_lab_11_shield",
+"w": 600,
+"h": 900,
+"name": [
+"방패를 든 하루 — 둥근 도형 하나가 균형을 깬다",
+"Haru holding a shield — One round shape breaks the balance",
+"拿盾牌的Haru — 一个圆形打破平衡",
+"盾を持ったハル — 丸い図形一つがバランスを崩す",
+"Qalqon tutgan Haru — Bitta dumaloq shakl muvozanatni buzadi",
+"Хару со щитом — Один круг нарушает равновесие",
+"Haru cầm khiên — Một hình tròn phá vỡ thế cân bằng"
+],
+"link": [
+"drawing_lab_11",
+"structure.html#shield"
+],
+"local": false
+},
+{
+"f": "drawing_lab_11_garden",
+"w": 600,
+"h": 900,
+"name": [
+"정원사 모아 — 작은 도형을 여러 개 붙인다",
+"Gardener Moa — Attach several small shapes",
+"园丁茉雅 — 加上多个小图形",
+"庭師のモア — 小さな図形をいくつもつける",
+"Bogʻbon Moa — Bir nechta mayda shakl qoʻshiladi",
+"Моа-садовница — Много мелких фигур",
+"Moa làm vườn — Gắn nhiều hình nhỏ"
+],
+"link": [
+"drawing_lab_11",
+"structure.html#garden"
+],
+"local": false
+},
+{
+"f": "drawing_lab_11_cloak",
+"w": 600,
+"h": 900,
+"name": [
+"별빛 망토의 시아 — 삼각형 하나로 끝낸다",
+"Sia in a starlight cape — One triangle does it all",
+"星光斗篷的西娅 — 用一个三角形搞定",
+"星明かりのマントのシア — 三角形一つで仕上げる",
+"Yulduzli yopinchiqdagi Sia — Bitta uchburchak bilan yakunlanadi",
+"Сия в плаще звёздного света — Всё решает один треугольник",
+"Sia trong áo choàng ánh sao — Gói gọn trong một hình tam giác"
+],
+"link": [
+"drawing_lab_11",
+"structure.html#cloak"
+],
+"local": false
+},
+{
+"f": "drawing_lab_11_flow",
+"w": 600,
+"h": 900,
+"name": [
+"물감을 휘두르는 작화선생 — S자가 몸을 감싼다",
+"The Art Teacher swinging paint — An S wraps around the body",
+"挥洒颜料的作画老师 — S形环绕身体",
+"絵の具を振り回す作画先生 — S字が体を包む",
+"Boʻyoqni silkitayotgan Rassom oʻqituvchi — S shakli tanani oʻraydi",
+"Учительница рисования взмахивает краской — Буква S обвивает тело",
+"Họa sư vung màu — Chữ S quấn quanh cơ thể"
+],
+"link": [
+"drawing_lab_11",
+"structure.html#flow"
+],
+"local": false
+}
+],
+"drawing_lab_12": [
+{
+"f": "drawing_lab_12_stand",
+"w": 600,
+"h": 900,
+"name": [
+"바로 선 작화선생 — 머리 길이로 세는 키",
+"The Art Teacher standing straight — Height counted in head lengths",
+"直立的作画老师 — 用头长来数身高",
+"まっすぐ立った作画先生 — 頭の長さで数える身長",
+"Tik turgan Rassom oʻqituvchi — Boʻyni bosh uzunligi bilan sanash",
+"Учительница рисования стоит прямо — Рост в длинах головы",
+"Họa sư đứng thẳng — Chiều cao đếm bằng chiều dài đầu"
+],
+"link": [
+"drawing_lab_12",
+"structure.html#stand"
+],
+"local": false
+},
+{
+"f": "drawing_lab_12_raise",
+"w": 600,
+"h": 900,
+"name": [
+"한 팔을 든 시아 — 어깨도 함께 오른다",
+"Sia raising one arm — The shoulder rises too",
+"举起一只手臂的西娅 — 肩膀也一起抬起",
+"片腕を上げたシア — 肩も一緒に上がる",
+"Bir qoʻlini koʻtargan Sia — Yelka ham birga koʻtariladi",
+"Сия с поднятой рукой — Плечо поднимается вместе с рукой",
+"Sia giơ một tay — Vai cũng nâng lên theo"
+],
+"link": [
+"drawing_lab_12",
+"structure.html#raise"
+],
+"local": false
+},
+{
+"f": "drawing_lab_12_climb",
+"w": 600,
+"h": 900,
+"name": [
+"옆에서 본 하루 — 허벅지는 수평 가까이",
+"Haru from the side — The thigh is near level",
+"侧面看的Haru — 大腿接近水平",
+"横から見たハル — 太ももは水平に近く",
+"Yondan koʻrilgan Haru — Son gorizontalga yaqin",
+"Хару, вид сбоку — Бедро почти горизонтально",
+"Haru nhìn từ bên cạnh — Đùi gần nằm ngang"
+],
+"link": [
+"drawing_lab_12",
+"structure.html#climb"
+],
+"local": false
+},
+{
+"f": "drawing_lab_12_seat",
+"w": 600,
+"h": 900,
+"name": [
+"앉은 작화선생 — 짧아지는 허벅지",
+"The Art Teacher seated — Shortened thighs",
+"坐着的作画老师 — 变短的大腿",
+"座った作画先生 — 短くなる太もも",
+"Oʻtirgan Rassom oʻqituvchi — Qisqarib koʻringan son",
+"Сидящая Учительница рисования — Укорачивающееся бедро",
+"Họa sư ngồi — Đùi trông ngắn lại"
+],
+"link": [
+"drawing_lab_12",
+"structure.html#seat"
+],
+"local": false
+}
+],
+"drawing_lab_13": [
+{
+"f": "drawing_lab_13_shy",
+"w": 600,
+"h": 900,
+"name": [
+"부끄러움 — 홍조가 콧등을 건너 이어진다",
+"Shyness — blush carries across the bridge of the nose",
+"害羞 — 红晕越过鼻梁连在一起",
+"恥ずかしさ — 赤らみが鼻筋をまたいでつながる",
+"Uyalish — qizarish burun ustidan oʻtib tutashadi",
+"Смущение: румянец тянется через переносицу",
+"Ngượng ngùng — ửng hồng vắt ngang sống mũi"
+],
+"link": [
+"drawing_lab_13",
+"structure.html#shy"
+],
+"local": false
+},
+{
+"f": "drawing_lab_13_sour",
+"w": 600,
+"h": 900,
+"name": [
+"신맛 — 부품이 얼굴 가운데로 모인다",
+"Sourness — parts gather at the face's center",
+"酸味 — 部件向脸中央聚拢",
+"酸っぱさ — 部品が顔の中心に集まる",
+"Nordon taʼm — qismlar yuz oʻrtasiga yigʻiladi",
+"Кислый вкус: детали стягиваются к центру лица",
+"Vị chua — các bộ phận dồn vào giữa mặt"
+],
+"link": [
+"drawing_lab_13",
+"structure.html#sour"
+],
+"local": false
+},
+{
+"f": "drawing_lab_13_sleep",
+"w": 600,
+"h": 900,
+"name": [
+"잠든 얼굴 — 감은 눈이 아래로 둥글다",
+"Sleeping face — closed eyes curve downward",
+"睡脸 — 闭眼向下圆",
+"寝顔 — 閉じた目が下に丸い",
+"Uxlayotgan yuz — yumuq koʻz pastga qarab egilgan",
+"Спящее лицо: закрытые глаза выгнуты вниз",
+"Mặt ngủ — mắt nhắm cong xuống"
+],
+"link": [
+"drawing_lab_13",
+"structure.html#sleep"
+],
+"local": false
+},
+{
+"f": "drawing_lab_13_smug",
+"w": 600,
+"h": 900,
+"name": [
+"우쭐함 — 눈썹 꼬리와 입꼬리가 위로 향한다",
+"Smugness — brow tails and mouth corners point upward",
+"得意 — 眉梢与嘴角向上",
+"得意げさ — 眉尻と口角が上を向く",
+"Magʻrurlik — qosh va lab uchlari yuqoriga qaragan",
+"Гордость: концы бровей и уголки рта направлены вверх",
+"Tự đắc — đuôi mày và khóe miệng hướng lên"
+],
+"link": [
+"drawing_lab_13",
+"structure.html#smug"
+],
+"local": false
+}
+],
+"drawing_lab_14": [
+{
+"f": "drawing_lab_14_reach",
+"w": 600,
+"h": 900,
+"name": [
+"손을 내민 하루 — 앞에 있으면 커진다",
+"Haru reaching out a hand — What's in front gets bigger",
+"伸出手的Haru — 在前面就会变大",
+"手を差し出したハル — 前にあると大きくなる",
+"Qoʻlini uzatgan Haru — Oldinda boʻlsa, kattalashadi",
+"Хару протягивает руку — Что ближе, то крупнее",
+"Haru chìa tay ra — Ở phía trước thì to ra"
+],
+"link": [
+"drawing_lab_14",
+"structure.html#reach"
+],
+"local": false
+},
+{
+"f": "drawing_lab_14_sit",
+"w": 600,
+"h": 900,
+"name": [
+"다리를 꼰 모아 — 겹친 다리 풀기",
+"Moa with legs crossed — Untangling crossed legs",
+"跷着腿的茉雅 — 理清重叠的腿",
+"脚を組んだモア — 重なった脚をほどく",
+"Oyoqlarini chalishtirgan Moa — Ustma-ust oyoqlarni ajratish",
+"Моа, нога на ногу — Разбираем скрещённые ноги",
+"Moa vắt chân — Gỡ đôi chân chồng nhau"
+],
+"link": [
+"drawing_lab_14",
+"structure.html#sit"
+],
+"local": false
+},
+{
+"f": "drawing_lab_14_walk",
+"w": 600,
+"h": 900,
+"name": [
+"걷는 모아 — 엇갈린 두 다리",
+"Moa walking — Two legs crossing",
+"行走的茉雅 — 交错的两条腿",
+"歩くモア — 交差した両脚",
+"Yurayotgan Moa — Kesishgan ikki oyoq",
+"Идущая Моа — Ноги крест-накрест",
+"Moa đang đi bộ — Hai chân bắt chéo"
+],
+"link": [
+"drawing_lab_14",
+"structure.html#walk"
+],
+"local": false
+},
+{
+"f": "drawing_lab_14_stretch",
+"w": 600,
+"h": 900,
+"name": [
+"기지개 켜는 하루 — 팔을 들면 어깨도 오른다",
+"Haru stretching — Raise the arms and the shoulders rise too",
+"伸懒腰的Haru — 举起手臂，肩膀也会抬高",
+"伸びをするハル — 腕を上げると肩も上がる",
+"Kerishayotgan Haru — Qoʻl koʻtarilsa, yelka ham koʻtariladi",
+"Потягивающаяся Хару — Поднимаешь руки — поднимаются плечи",
+"Haru vươn vai — Giơ tay thì vai cũng nâng lên"
+],
+"link": [
+"drawing_lab_14",
+"structure.html#stretch"
+],
+"local": false
+}
+],
+"drawing_lab_15": [
+{
+"f": "drawing_lab_15_yaw",
+"w": 600,
+"h": 900,
+"name": [
+"비스듬히 본 시아 — 카메라가 옆으로 돌았다",
+"Sia at an angle — The camera moved around to the side",
+"斜侧面的西娅 — 镜头绕到了侧面",
+"ななめから見たシア — カメラが横へ回った",
+"Qiya tomondan koʻrilgan Sia — Kamera yonga aylandi",
+"Сия вполоборота — Камера обошла сбоку",
+"Sia nhìn chéo — Máy quay đã vòng sang bên"
+],
+"link": [
+"drawing_lab_15",
+"structure.html#yaw"
+],
+"local": false
+},
+{
+"f": "drawing_lab_15_low",
+"w": 600,
+"h": 900,
+"name": [
+"바닥에서 올려다본 모아 — 구두가 머리보다 크다",
+"Moa seen from the floor — The shoe is bigger than the head",
+"从地面仰视的茉雅 — 鞋子比头还大",
+"床から見上げたモア — 靴が頭より大きい",
+"Poldan yuqoriga qarab koʻrilgan Moa — Tufli boshdan katta",
+"Моа, вид от пола — Туфли крупнее головы",
+"Moa nhìn từ mặt đất lên — Chiếc giày to hơn đầu"
+],
+"link": [
+"drawing_lab_15",
+"structure.html#low"
+],
+"local": false
+},
+{
+"f": "drawing_lab_15_reach",
+"w": 600,
+"h": 900,
+"name": [
+"손을 내민 하루 — 가까운 손이 얼굴만 하다",
+"Haru reaching out a hand — The near hand is as big as the face",
+"伸出手的Haru — 近处的手和脸一样大",
+"手を差し出したハル — 近い手が顔ほど大きい",
+"Qoʻlini uzatgan Haru — Yaqin qoʻl yuzdek katta",
+"Хару протягивает руку — Ближняя кисть размером с лицо",
+"Haru chìa tay ra — Bàn tay ở gần to bằng khuôn mặt"
+],
+"link": [
+"drawing_lab_15",
+"structure.html#reach"
+],
+"local": false
+},
+{
+"f": "drawing_lab_15_top",
+"w": 600,
+"h": 900,
+"name": [
+"위에서 본 모아 — 지평선이 없다",
+"Moa seen from above — There is no horizon",
+"从上方看的茉雅 — 没有地平线",
+"上から見たモア — 地平線がない",
+"Yuqoridan koʻrilgan Moa — Ufq chizigʻi yoʻq",
+"Моа, вид сверху — Горизонта нет",
+"Moa nhìn từ trên xuống — Không có đường chân trời"
+],
+"link": [
+"drawing_lab_15",
+"structure.html#top"
+],
+"local": false
+}
+],
+"drawing_lab_16": [
+{
+"f": "drawing_lab_16_floor",
+"w": 600,
+"h": 900,
+"name": [
+"마루에 선 하루 — 발밑의 그늘이 무게를 만든다",
+"Haru standing on a wooden floor — Shade underfoot creates weight",
+"站在木地板上的Haru — 脚下的暗部带来重量",
+"板の間に立つハル — 足元の陰が重さを作る",
+"Yogʻoch polda turgan Haru — Oyoq ostidagi soya vazn beradi",
+"Хару на деревянном полу — Тень под ступнями создаёт вес",
+"Haru đứng trên sàn gỗ — Phần tối dưới chân tạo ra trọng lượng"
+],
+"link": [
+"drawing_lab_16",
+"structure.html#floor"
+],
+"local": true
+},
+{
+"f": "drawing_lab_16_rim",
+"w": 600,
+"h": 900,
+"name": [
+"밤거리의 시아 — 가장자리 빛이 몸을 떼어 낸다",
+"Sia on a night street — Rim light lifts the body off the background",
+"夜晚街头的西娅 — 轮廓光把身体分离出来",
+"夜の街のシア — 縁の光が体を背景から引き離す",
+"Tungi koʻchadagi Sia — Chekka yorugʻlik tanani fondan ajratadi",
+"Сия на ночной улице — Краевой свет отделяет тело от фона",
+"Sia trên phố đêm — Ánh sáng viền tách cơ thể khỏi nền"
+],
+"link": [
+"drawing_lab_16",
+"structure.html#rim"
+],
+"local": true
+},
+{
+"f": "drawing_lab_16_knit",
+"w": 600,
+"h": 900,
+"name": [
+"팔짱 낀 모아 — 옆에서 온 빛이 짜임을 세운다",
+"Moa with arms crossed — Side light raises the knit",
+"抱着胳膊的茉雅 — 侧光让织纹立起来",
+"腕を組んだモア — 横からの光が編み目を立たせる",
+"Qoʻllarini chalishtirgan Moa — Yondan kelgan yorugʻlik toʻqilishni boʻrttiradi",
+"Моа со скрещёнными руками — Боковой свет проявляет вязку",
+"Moa khoanh tay — Ánh sáng từ bên cạnh làm nổi vân đan"
+],
+"link": [
+"drawing_lab_16",
+"structure.html#knit"
+],
+"local": true
+},
+{
+"f": "drawing_lab_16_gloss",
+"w": 600,
+"h": 900,
+"name": [
+"미소 짓는 모아 — 반짝임은 정해진 자리에만 둔다",
+"Moa smiling softly — Shine goes only where it belongs",
+"微笑的茉雅 — 闪光只放在固定的位置",
+"ほほえむモア — きらめきは決まった場所にだけ置く",
+"Jilmaygan Moa — Yaltirash faqat belgilangan joyda",
+"Улыбающаяся Моа — Блеск только на своих местах",
+"Moa mỉm cười — Chỉ đặt lấp lánh ở chỗ đã định"
+],
+"link": [
+"drawing_lab_16",
+"structure.html#gloss"
+],
+"local": true
+}
+],
+"drawing_lab_17": [
+{
+"f": "drawing_lab_17_shock",
+"w": 600,
+"h": 900,
+"name": [
+"충격 — 이마에 세로줄이 내려온다",
+"Shock — Vertical lines fall on the forehead",
+"震惊 — 额头上垂下竖线",
+"衝撃 — 額に縦線が下りてくる",
+"Zarba — Peshonaga tik chiziqlar tushadi",
+"Шок — По лбу спускаются вертикальные линии",
+"Sốc — Sọc dọc hạ xuống trán"
+],
+"link": [
+"drawing_lab_17",
+"structure.html#shock"
+],
+"local": false
+},
+{
+"f": "drawing_lab_17_trouble",
+"w": 600,
+"h": 900,
+"name": [
+"곤란 — 볼을 긁는 손",
+"Awkward spot — A hand scratching the cheek",
+"为难 — 挠脸颊的手",
+"困惑 — 頬をかく手",
+"Noqulay ahvol — Yonoqni qashigan qoʻl",
+"Неловкость — Рука, почёсывающая щёку",
+"Khó xử — Bàn tay gãi má"
+],
+"link": [
+"drawing_lab_17",
+"structure.html#trouble"
+],
+"local": false
+},
+{
+"f": "drawing_lab_17_loathe",
+"w": 600,
+"h": 900,
+"name": [
+"질색 — 몸은 피하고 눈만 본다",
+"Disgusted recoil — The body avoids, only the eyes look",
+"嫌弃 — 身体躲开，只用眼睛看",
+"うんざり — 体は避け、目だけで見る",
+"Jirkanish — Tana qochadi, faqat koʻz qaraydi",
+"Неприязнь — Тело отстраняется, смотрят только глаза",
+"Ghét bỏ — Người né đi, chỉ mắt nhìn"
+],
+"link": [
+"drawing_lab_17",
+"structure.html#loathe"
+],
+"local": false
+},
+{
+"f": "drawing_lab_17_timid",
+"w": 600,
+"h": 900,
+"name": [
+"겁먹음 — 몸이 작아진다",
+"Scared — The body gets smaller",
+"害怕 — 身体变小",
+"おびえ — 体が小さくなる",
+"Qoʻrqib ketish — Tana kichrayadi",
+"Испуг — Тело сжимается",
+"Sợ hãi co rúm — Cơ thể thu nhỏ lại"
+],
+"link": [
+"drawing_lab_17",
+"structure.html#timid"
+],
+"local": false
+}
+],
+"drawing_lab_19": [
+{
+"f": "drawing_lab_19_kick",
+"w": 900,
+"h": 506,
+"name": [
+"옆차기 — 몸이 기운 만큼 다리가 나간다",
+"Side kick — the leg goes out as far as the body leans",
+"侧踢 — 身体倾斜多少，腿就伸出多少",
+"横蹴り — 体が傾いた分だけ脚が出る",
+"Yon tepki — tana qancha ogʻsa, oyoq shuncha uzayadi",
+"Боковой удар ногой — нога идёт настолько, насколько наклонён корпус",
+"Đá ngang — người nghiêng bao nhiêu, chân vươn bấy nhiêu"
+],
+"link": [
+"drawing_lab_19",
+"structure.html#kick"
+],
+"local": false
+},
+{
+"f": "drawing_lab_19_punch",
+"w": 900,
+"h": 506,
+"name": [
+"실린 주먹 — 뒷발에서 주먹까지 한 길",
+"Loaded punch — one line from the back foot to the fist",
+"带劲的拳 — 从后脚到拳头一条线",
+"乗せた拳 — 後ろ足から拳まで一本の道",
+"Vazn yuklangan musht — orqa oyoqdan mushtgacha bitta yoʻl",
+"Вложенный удар кулаком — один путь от задней ноги до кулака",
+"Cú đấm dồn lực — một đường từ chân sau đến nắm đấm"
+],
+"link": [
+"drawing_lab_19",
+"structure.html#punch"
+],
+"local": false
+},
+{
+"f": "drawing_lab_19_throw",
+"w": 900,
+"h": 506,
+"name": [
+"메치기 — 두 몸의 무게가 발 사이에 떨어진다",
+"Throw — the weight of both bodies falls between the feet",
+"摔投 — 两个身体的重量落在脚之间",
+"投げ — 二人の体の重さが足の間に落ちる",
+"Uloqtirish — ikki tananing ogʻirligi oyoqlar orasiga tushadi",
+"Бросок — вес двух тел падает между ступнями",
+"Quật ngã — sức nặng hai cơ thể rơi vào giữa hai chân"
+],
+"link": [
+"drawing_lab_19",
+"structure.html#throw"
+],
+"local": false
+},
+{
+"f": "drawing_lab_19_staff",
+"w": 900,
+"h": 506,
+"name": [
+"봉 찌르기 — 무기는 아래팔의 연장이다",
+"Staff thrust — the weapon is an extension of the forearm",
+"棒刺 — 武器是小臂的延长",
+"棒突き — 武器は下腕の延長",
+"Tayoq sanchish — qurol bilakning davomi",
+"Выпад шестом — оружие продолжает предплечье",
+"Đâm gậy — vũ khí là phần nối dài của cẳng tay"
+],
+"link": [
+"drawing_lab_19",
+"structure.html#staff"
+],
+"local": false
+}
+],
+"adminmrobo-structure_first_drawing_lab": [
+{
+"f": "structure_first_drawing_lab_box",
+"w": 600,
+"h": 900,
+"name": [
+"서 있는 하루 — 상자 두 개와 원기둥 여덟 개",
+"Haru standing — Two boxes and eight cylinders",
+"站立的Haru — 两个方盒和八个圆柱",
+"立っているハル — 箱二つと円柱八つ",
+"Tik turgan Haru — Ikkita quti va sakkizta silindr",
+"Стоящая Хару — Две коробки и восемь цилиндров",
+"Haru đứng — Hai khối hộp và tám khối trụ"
+],
+"link": [
+"adminmrobo-structure_first_drawing_lab",
+"structure.html#box"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_jump",
+"w": 600,
+"h": 900,
+"name": [
+"뛰어오른 시아 — 그림자가 발에서 떨어진다",
+"Sia jumping — The shadow separates from the feet",
+"跃起的西娅 — 影子离开了脚",
+"跳び上がったシア — 影が足から離れる",
+"Sakragan Sia — Soya oyoqdan ajraladi",
+"Сия в прыжке — Тень отделяется от ступней",
+"Sia nhảy lên — Bóng tách khỏi bàn chân"
+],
+"link": [
+"adminmrobo-structure_first_drawing_lab",
+"structure.html#jump"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_bench",
+"w": 600,
+"h": 900,
+"name": [
+"벤치에 앉은 모아 — 눌린 곳과 꺾인 곳",
+"Moa sitting on a bench — Pressed spots and bent spots",
+"坐在长椅上的茉雅 — 受压处和弯折处",
+"ベンチに座ったモア — 押された所と折れた所",
+"Skameykada oʻtirgan Moa — Bosilgan va bukilgan joylar",
+"Моа на скамейке — Где прижато и где согнуто",
+"Moa ngồi trên ghế dài — Chỗ bị ép và chỗ bị gập"
+],
+"link": [
+"adminmrobo-structure_first_drawing_lab",
+"structure.html#bench"
+],
+"local": false
+},
+{
+"f": "structure_first_drawing_lab_wind",
+"w": 600,
+"h": 900,
+"name": [
+"바람 속의 시아 — 모두 같은 쪽으로 날린다",
+"Sia in the wind — Everything blows the same way",
+"风中的西娅 — 全都朝同一边飘",
+"風の中のシア — すべて同じ側へなびく",
+"Shamoldagi Sia — Hammasi bir tomonga hilpiraydi",
+"Сия на ветру — Всё развевается в одну сторону",
+"Sia trong gió — Tất cả bay về cùng một phía"
+],
+"link": [
+"adminmrobo-structure_first_drawing_lab",
+"structure.html#wind"
+],
+"local": false
+}
+],
+"drawing_lab_18": [
+{
+"f": "drawing_lab_18_c01",
+"w": 600,
+"h": 900,
+"name": "haru",
+"link": [
+"drawing_lab_18",
+"cast.html"
+],
+"local": false
+},
+{
+"f": "drawing_lab_18_c04",
+"w": 600,
+"h": 900,
+"name": "moa",
+"link": [
+"drawing_lab_18",
+"cast.html"
+],
+"local": false
+},
+{
+"f": "drawing_lab_18_c09",
+"w": 600,
+"h": 900,
+"name": "sia",
+"link": [
+"drawing_lab_18",
+"cast.html"
+],
+"local": false
+},
+{
+"f": "drawing_lab_18_c11",
+"w": 600,
+"h": 900,
+"name": "teacher",
+"link": [
+"drawing_lab_18",
+"cast.html"
+],
+"local": false
+}
+],
+"drawing_lab_prompt_design_00": [
+{
+"f": "drawing_lab_prompt_design_00_haru",
+"w": 600,
+"h": 877,
+"name": "haru",
+"link": [
+"drawing_lab_prompt_design_00",
+""
+],
+"local": true
+},
+{
+"f": "drawing_lab_prompt_design_00_moa",
+"w": 600,
+"h": 877,
+"name": "moa",
+"link": [
+"drawing_lab_prompt_design_00",
+""
+],
+"local": true
+},
+{
+"f": "drawing_lab_prompt_design_00_sia",
+"w": 600,
+"h": 877,
+"name": "sia",
+"link": [
+"drawing_lab_prompt_design_00",
+""
+],
+"local": true
+},
+{
+"f": "drawing_lab_prompt_design_00_teacher",
+"w": 600,
+"h": 877,
+"name": "teacher",
+"link": [
+"drawing_lab_prompt_design_00",
+""
+],
+"local": true
+}
+],
+"fruitfly-lab-pose-female-member": [
+{
+"f": "fruitfly-lab-pose-female-member_haru",
+"w": 600,
+"h": 877,
+"name": "haru",
+"link": [
+"fruitfly-lab-pose-female-member",
+""
+],
+"local": true
+},
+{
+"f": "fruitfly-lab-pose-female-member_moa",
+"w": 600,
+"h": 877,
+"name": "moa",
+"link": [
+"fruitfly-lab-pose-female-member",
+""
+],
+"local": true
+},
+{
+"f": "fruitfly-lab-pose-female-member_sia",
+"w": 600,
+"h": 877,
+"name": "sia",
+"link": [
+"fruitfly-lab-pose-female-member",
+""
+],
+"local": true
+},
+{
+"f": "fruitfly-lab-pose-female-member_teacher",
+"w": 600,
+"h": 877,
+"name": "teacher",
+"link": [
+"fruitfly-lab-pose-female-member",
+""
+],
+"local": true
+}
+],
+"drawing_lab_07": [
+{
+"f": "drawing_lab_07_m5_1b",
+"w": 600,
+"h": 900,
+"name": "haru",
+"link": [
+"drawing_lab_07",
+""
+],
+"local": false
+},
+{
+"f": "drawing_lab_07_g5_knight",
+"w": 600,
+"h": 900,
+"name": "moa",
+"link": [
+"drawing_lab_07",
+""
+],
+"local": false
+},
+{
+"f": "drawing_lab_07_g3_sofa",
+"w": 600,
+"h": 900,
+"name": "sia",
+"link": [
+"drawing_lab_07",
+""
+],
+"local": false
+},
+{
+"f": "drawing_lab_07_g3_stand",
+"w": 600,
+"h": 900,
+"name": "sia",
+"link": [
+"drawing_lab_07",
+""
+],
+"local": false
+}
+],
+"fruitfly-lab-expressions": [
+{
+"f": "fruitfly-lab-expressions_haru",
+"w": 600,
+"h": 600,
+"name": "haru",
+"link": [
+"fruitfly-lab-expressions",
+""
+],
+"local": false
+},
+{
+"f": "fruitfly-lab-expressions_moa",
+"w": 600,
+"h": 600,
+"name": "moa",
+"link": [
+"fruitfly-lab-expressions",
+""
+],
+"local": false
+},
+{
+"f": "fruitfly-lab-expressions_sia",
+"w": 600,
+"h": 600,
+"name": "sia",
+"link": [
+"fruitfly-lab-expressions",
+""
+],
+"local": false
+},
+{
+"f": "fruitfly-lab-expressions_teacher",
+"w": 600,
+"h": 600,
+"name": "teacher",
+"link": [
+"fruitfly-lab-expressions",
+""
+],
+"local": false
+}
+]
+}
