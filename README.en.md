@@ -25,7 +25,7 @@ Change the pose, expression, camera and clothes of 3D dolls built from each char
 | Light doll GLB | Roblox Studio | At most 8,000 triangles per part. Checked only in Blender, not yet in Roblox |
 | Scene USDZ, pose OBJ, motion BVH | Houdini, Maya, Nuke, MotionBuilder | Checked in Blender 5.3 |
 | Compositing images, 120 frames | Compositing tools, ControlNet | Color, no background, depth, figure area, lines |
-| 5-second MP4 | Clip to upload to Google Flow and restyle | H.264, 24 fps, 120 frames. Tried nine times in Google Flow |
+| 5-second MP4 | Clip to upload to Google Flow and restyle | H.264, 24 fps, 120 frames. Tried ten times in Google Flow |
 
 ## Files in this repository
 
