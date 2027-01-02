@@ -52,6 +52,7 @@ CSS = """<style>
 .zmap{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;font-size:14px;font-weight:700}.zmap code{font:12.5px/1.5 ui-monospace,Consolas,monospace;font-weight:400;border-radius:4px;padding:3px 7px;overflow-wrap:anywhere;word-break:normal}
 .zno{position:relative}.zno::after{content:"✕";position:absolute;right:4px;top:0;color:#e03131;font-weight:900;font-size:20px;line-height:1.2;text-shadow:0 0 3px #fff,0 0 3px #fff}.zyes::after{content:"✓";color:#2f9e44}.zno figcaption{display:none}
 .zpn .zfg img{aspect-ratio:auto}.zfg{min-width:0}.zq3{grid-template-columns:repeat(3,minmax(0,1fr))}.zsm img.n{max-width:150px;margin:0 auto}.zw7{max-width:640px;min-width:0}.zfg span{overflow-wrap:anywhere}.znote{flex:1;align-self:center;min-width:0;font-weight:700;font-size:17px;line-height:1.5;padding-right:10px}.znote p{margin:0 0 12px;border-left:4px solid #2f9e44;padding-left:12px}.znote p:first-child{border-color:#e03131}
+.zpn.w8{grid-column:span 8}@media(max-width:1000px){.zpn.w8{grid-column:span 12}}
 @media(max-width:640px){.zcrew{grid-template-columns:1fr}.zcrew .zcr{order:2;max-width:330px;margin:0 auto}.zcrew .b{padding:0}.zmap{grid-template-columns:minmax(0,1fr);gap:3px}.zmap code{margin-bottom:6px}.znote{position:static;font-size:14px}.zar:has(.znote){flex-wrap:wrap}.zar:has(.znote) .zpr{flex:1 1 50%}.znote{flex:1 0 100%;order:-1;padding:0 6px}.zar>.zc{max-width:38%}}
 </style>"""
 
