@@ -5,7 +5,7 @@ function W1(w,y){return y<8.5?y:y<48.5?8.5+(y-8.5)*(w.knee-8.5)/40:y<84?w.knee+(
 /* 얼굴 길이: 눈 아래부터 턱 끝까지 고르게 늘이고 목에서 줄여 맞춘다 [늘일 길이, 원래 턱 높이] */
 var CH={moa:[2.5,138.4],sia:[1.1,137.6]};
 return {fit:function(who,wh,k,P,N){if(k==='head'&&CH[who]){var c0=CH[who];for(var h=0;h<P.length/3;h++){var hy=P[3*h+1]/150;if(hy<143&&hy>131)P[3*h+1]-=Math.round(150*c0[0]*(hy>c0[1]?(143-hy)/(143-c0[1]):(hy-131)/(c0[1]-131)))}}if(k==='head'&&wh.h2)for(h=0;h<P.length/3;h++){var jx=P[3*h]/150,jy=P[3*h+1]/150,jz=P[3*h+2]/150,jm=3.55+Math.max(0,jy-137.2)*.95;if(jz<2.2&&jy>132&&jy<141.5&&Math.abs(jx)>jm&&Math.abs(jx)<6.6)P[3*h]=Math.round(150*jm*Math.sign(jx))}   /* 턱 뒤 목이 각지게 튀어나온 곳을 눌러 준다 */
- if(k==='ribbon'){for(h=0;h<P.length/3;h++){P[3*h]+=210;P[3*h+2]+=390}return}   /* 리본을 머리카락 밖으로 1.4cm, 앞으로 2.6cm */
+ if(k==='ribbon'){for(h=0;h<P.length/3;h++){P[3*h]+=90;P[3*h+2]+=390}return}   /* 리본을 머리카락 밖으로 0.6cm, 앞으로 2.6cm */
 var t=T[who]||T[wh.base];if(!t||OFF[k])return;if(k==='hairL'||k==='hairS'){for(var i=0;i<P.length/3;i++){var y=P[3*i+1]/150,z=P[3*i+2]/150,c=function(a,b){var u=Math.max(0,Math.min(1,(a-y)/(a-b)));return u*u*(3-2*u)},g=Math.max(-1,Math.min(1,z/3));P[3*i+2]+=Math.round(150*(g>0?g*t[2][0]*c(128,117):g*t[2][1]*c(118,90)))}return}for(i=0;i<P.length/3;i++){var x=Math.abs(P[3*i]/150),Y=P[3*i+1]/150,Z=P[3*i+2]/150,q=(W1(wh,Y)-74)/2;if(q<=0||q>=t[0].length-1)continue;
  var j=q|0,u=q-j,a=t[Z>0?0:1],s=a[j]*(1-u)+a[j+1]*u,m=1-Math.max(0,Math.min(1,(x-12.5)/4));if(Y<97)m=x>20?0:1;s=1+(s-1)*m;if(s===1)continue;
  P[3*i+2]=Math.round(Z*s*150);var nx=N[4*i],ny=N[4*i+1],nz=N[4*i+2]/s,l=Math.hypot(nx,ny,nz)||1,l0=Math.hypot(N[4*i],N[4*i+1],N[4*i+2]);N[4*i]=Math.round(nx/l*l0);N[4*i+1]=Math.round(ny/l*l0);N[4*i+2]=Math.round(nz/l*l0)}}}})();

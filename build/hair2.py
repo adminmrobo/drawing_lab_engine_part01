@@ -99,18 +99,18 @@ def haru_locks(long=True):
             C,_=dense(top+[(x0*1.08,141,z0-.5),(x0*1.15+j*.3,130,(z0+zb)/2-1.1),(x1*.86+j,115,zb-.7),(x1+j*.4,100 if e<94 else 103,zb-.8),(x1*1.02-j,e,zb-.2)],[],30);L.append((C,lock_w(np.linspace(0,1,30),1.0,.6,.5,1.5),0,dict(arch=.12,thick=.35,m=4)))
     return L
 def front_locks(who):
-    """캐릭터2·3의 앞머리 다발(그림에서 읽은 끝 위치). 옆·뒷머리는 기존 덩어리를 그대로 쓴다."""
+    """캐릭터2·3의 앞머리 다발(그림에서 읽은 끝 위치)."""
     L=[]
-    def bang(th0,th1,tip,w,layer,ridge=0.,y0=159.5,n=22):
+    def bang(th0,th1,tip,w,layer,ridge=0.,y0=159.95,n=24):
         C=[];t=np.linspace(0,1,n)
         for q in t:
-            y=y0+(tip-y0)*q**.9;th=th0+(th1-th0)*q**1.35;lift=.35+.2*layer+.55*q*q;C.append(shell(th,y,lift)+np.array((0,0,-.9*max(0,q-.72)/.28)))
+            y=y0+(tip-y0)*q**.9;th=th0+(th1-th0)*q**1.35;lift=(.35+.2*layer)*min(1,.1+q/.3)+.55*q*q;C.append(shell(th,y,lift)+np.array((0,0,-.9*max(0,q-.72)/.28)))
         L.append((np.array(C),lock_w(t,w),0,dict(ridge=ridge,arch=.15)))
     if who=='moa':   # 가운데에서 살짝 왼쪽 가르마, 눈 위까지 내려오는 고른 앞머리
         bang(-.06,.02,145.9,3.4,3,.1);bang(.02,.10,147.6,1.2,4)
         for s in(-1,1):
             bang(.12*s,.30*s,146.9,3.2,2,.3*s);bang(.22*s,.24*s,147.8,1.2,3.2);bang(.30*s,.58*s,147.2,3.3,1,.3*s);bang(.42*s,.50*s,146.6,1.1,2.6)
-            bang(.52*s,.86*s,146.4,3.0,2,.25*s);bang(.80*s,1.12*s,139.5,3.0,1,.2*s);bang(1.05*s,1.34*s,141.,2.6,0,.1*s,y0=158.6)
+            bang(.52*s,.86*s,146.4,3.0,2,.25*s);bang(.78*s,.96*s,138.4,3.0,1,.2*s);bang(1.0*s,1.2*s,137.,3.,0,.1*s)
     elif who=='teacher':   # 화면 오른쪽 가르마에서 왼쪽으로 크게 쓸어 넘긴 앞머리, 오른쪽은 귀 뒤로 넘김
         bang(.20,-.50,147.6,4.6,3,-.25);bang(.10,-.86,145.2,3.6,2,-.3);bang(.02,-.32,149.,1.3,3.6);bang(-.5,-1.12,141.8,3.0,1,-.2);bang(-1.0,-1.36,141.,2.6,0,-.1,y0=158.6)
         bang(.30,.62,151.,2.4,2,.2);bang(.55,1.0,149.,2.6,1,.2)
@@ -119,9 +119,73 @@ def front_locks(who):
         bang(-.8,-1.14,140.5,3.0,1,-.2);bang(-1.05,-1.36,142.,2.6,0,-.1,y0=158.6)
         bang(.34,.52,150.2,2.2,2,.2);bang(.48,.92,144.6,3.0,2,.25);bang(.82,1.14,140.5,3.0,1,.2);bang(1.05,1.36,142.,2.6,0,.1,y0=158.6)
     return L
+def back_locks(who):
+    """캐릭터2·3·4의 옆머리와 뒷머리 가닥. 기준 그림(겹 나누기 그림·설정 시트)의 길이와 폭에서 읽었다.
+    모아: 밝은 갈색 물결 머리, 시아: 허리까지 곧은 검은 머리, 작화선생: 턱선에서 안으로 모이는 단발"""
+    L=[];rng=np.random.RandomState(7);P=dict(
+        moa=dict(n=17,inner=11,thin=20,x1=17.8,dx=3.4,end=96,rise=7,zb=-12.8,wd=5.4,wave=2.3,zw=1.5),
+        sia=dict(n=19,inner=10,thin=18,x1=13.4,dx=1.2,end=90,rise=12,zb=-11.8,wd=4.2,wave=0.,zw=0.),
+        teacher=dict(n=19,inner=9,thin=16,x1=11.6,dx=.3,end=134.4,rise=.5,zb=-11.2,wd=4.1,wave=0.,zw=0.))[who]
+    def waved(C,ph,side=1.,y0=141.,amp=1.):
+        """물결: 아래로 갈수록 커지고 간격은 15cm 안팎"""
+        if not P['wave']:return C
+        q=np.clip((y0-C[:,1])/30,0,1);a=P['wave']*amp*q**.8;w=(y0-C[:,1])*2*np.pi/15.5+ph
+        return C+np.c_[a*np.sin(w)*side,0*a,P['zw']*q*np.cos(w)*.8]
+    bob=who=='teacher'
+    for kind,n in(('in',P['inner']),('out',P['n']),('thin',P['thin'])):
+        for i in range(n):
+            u=(i/(n-1)-.5)*2*(.97 if kind=='thin' else 1.);
+            if kind=='thin':u=np.clip(u+rng.uniform(-.035,.035),-.98,.98)
+            w=abs(u);alt=(-1)**i;k=.86 if kind=='in' else 1.;dz=1.4 if kind=='in' else 0.;out=.55 if kind=='thin' else 0.
+            x0=8.5*u;x1=(P['x1']+P['dx']*w)*u;z0=-9.6*np.sqrt(max(.05,1-(u*.92)**2))-.6-out+.3*alt;zb=P['zb']+3.4*w*w+.5*alt-out;j=rng.uniform(-.8,.8)
+            e=P['end']+P['rise']*w**1.5+rng.uniform(-.8,.8)*(.45 if bob else 1.)
+            if kind=='in':e+=rng.uniform(1.5,2.4) if bob else rng.uniform(4,8)
+            if kind=='thin':e+=rng.uniform(.6,2.2) if bob else rng.uniform(3,13)
+            lf=.95 if kind=='thin' else .3+.24*(i%2)
+            top=[(x0*.88*k,149,z0*.9*k)] if kind=='in' else [tuple(shell(np.pi-1.5*u*q,yy,lf*g)) for yy,q,g in((159.95,.9,0.),(158.3,.9,.7),(154.5,.96,1.),(148.5,1.,1.))] if not bob else [tuple(shell(np.pi-1.55*u*q,yy,lf*g)) for yy,q,g in((159.95,.9,0.),(158.3,.9,.7),(154.5,.96,1.),(149.5,1.,1.))]
+            if bob:   # 단발: 볼 높이에서 가장 넓고 끝이 목 쪽으로 말린다
+                a=np.pi-1.5*u;R=lambda r,y,zz=0.:(r*np.sin(a)*k,y,(r*1.02*np.cos(a)-1.2)*k+zz);rr=out*.7
+                pts=top+[R(11.5+rr,144.5),R(12.3+rr,140.8),R(12.1+rr+.15*alt,138.),R(10.9+rr*.6+.15*j,e+.9),R(9.9+rr*.6+.15*j,e)]
+            else:
+                pts=top+[(x0*1.1*k,141,(z0-.4)*k+dz*.3),((x0*.75+x1*.38)*k+j*.3,130,((z0+zb)/2-.8)*k+dz),((x1*.9+j)*k,115,(zb-.4)*k+dz),((x1+j*.4)*k,103,(zb-.6)*k+dz),((x1*.96-1.2*u)*k,e,(zb+.5)*k+dz)]
+                if e>101:pts.pop(-2)
+            m=22 if bob else 40;C,_=dense(pts,[],m);C=waved(C,(u+1)*7.2+(2.4 if kind=='in' else .25 if kind=='thin' else 0.),1. if u>=0 else -1.);t=np.linspace(0,1,m)
+            wd={'in':P['wd']*1.15,'out':P['wd'],'thin':.95}[kind]
+            L.append((C,lock_w(t,wd,.55,.5,1.5 if kind=='thin' else 3.2 if bob else 1.9),0,dict(ridge=.35*alt if kind!='thin' else 0.,arch=.1,thick=.4 if kind!='thin' else .35,m=4 if kind=='thin' else 6)))
+    for s in(-1,1):   # 앞으로 내려오는 옆머리
+        if who=='moa':S=[([(8.3*s,151,3.4),(8.9*s,143,4.6),(9.0*s,135,5.6),(9.2*s,126,8.8),(9.6*s,117,12.6),(8.4*s,103,13.6)],3.6,.2,.9,0.),
+                         ([(8.9*s,150,2.4),(10.*s,142,3.2),(10.5*s,133,6.),(11.4*s,122,10.4),(11.9*s,112,12.8),(10.8*s,101,13.2)],3.3,-.2,.7,1.6),
+                         ([(8.0*s,149.5,4.),(8.2*s,142,5.5),(8.*s,134,6.6),(8.*s,126,9.6),(8.2*s,118,13.3),(7.2*s,109,14.2)],1.7,.1,.5,.7),
+                         ([(9.1*s,150,.8),(10.9*s,142,-.6),(13.2*s,133,-4.),(16.6*s,122,-8.8),(18.6*s,111,-9.8),(18.2*s,101,-9.2)],3.6,.2,.7,2.6),
+                         ([(9.0*s,150,-.4),(11.4*s,141,-2.6),(14.4*s,131,-6.4),(18.4*s,119,-10.2),(20.6*s,109,-10.8),(20.*s,99,-10.)],3.2,-.2,.6,3.9),
+                         ([(9.1*s,149,1.6),(10.8*s,140,4.2),(11.8*s,131,7.4),(13.8*s,119,11.4),(14.2*s,107,12.4)],1.3,0.,.4,5.)]
+        elif who=='sia':S=[([(8.0*s,151,4.4),(7.9*s,143,6.6),(8.1*s,135,7.0),(8.4*s,126,9.2),(8.1*s,116,13.0),(7.9*s,106,13.5),(7.2*s,97,12.9)],1.75,.2,.7,0),
+                           ([(8.2*s,150,4.),(8.1*s,142,6.1),(8.4*s,134,6.6),(9.1*s,125,9.6),(8.9*s,116,12.6),(8.7*s,104,13.)],1.0,-.2,.6,0),
+                           ([(7.8*s,149.5,5.),(7.9*s,142,6.9),(7.9*s,134,7.5),(7.9*s,126,9.4),(7.4*s,117,13.4),(7.2*s,109,13.9)],.7,0.,.4,0)]
+        else:S=[([(7.9*s,151,4.6),(8.4*s,146.,5.8),(9.2*s,142.,5.2),(9.4*s,138.6,4.9),(8.4*s,135.4,5.)],3.0,.1,.6,0),
+                ([(8.8*s,151,1.6),(10.1*s,145.5,1.6),(11.*s,141,1.8),(10.6*s,137.4,2.2),(9.2*s,134.8,2.8)],2.7,.2,.7,0),
+                ([(8.5*s,151,2.6),(9.5*s,145.,3.4),(10.1*s,140.5,3.9),(9.5*s,137.,4.3),(8.2*s,135.,4.6)],2.2,-.2,.6,0),
+                ([(8.8*s,150,2.),(10.4*s,144.5,2.5),(10.9*s,140.,2.9),(10.1*s,136.,3.4)],.8,0.,.4,0),
+                ([(8.9*s,151,-.6),(11.*s,145.,-.9),(11.9*s,141,-.9),(11.6*s,137.5,-.6),(10.3*s,134.8,-.2)],2.6,.2,.6,0)]
+        if bob and s>0:S=[S[4]]   # 화면 오른쪽은 귀 뒤로 넘긴다
+        for pts,w,rg,tk,ph in S:
+            a=np.arctan2(pts[0][0],pts[0][2]+1.2);pts=[tuple(shell(a*q,y,lf)) for y,q,lf in((159.9,.8,0.),(158.,.85,.35),(154.6,.94,.45),(150.6,1.,.45))]+pts[1:]
+            C,_=dense(pts,[],40 if not bob else 28);C=waved(C,ph,s,139.,.95);t=np.linspace(0,1,len(C));f={'teacher':.9,'moa':.55,'sia':.1}[who]
+            def nf(p,f=f):
+                n=outward(p);k=np.clip((149-p[1])/4,0,1)*(np.clip((p[1]-126)/8,0,1) if not bob else 1)*(p[2]>-.5);n=n+np.array((0,0,f*k));return n/np.linalg.norm(n)
+            L.append((C,lock_w(t,w,.25 if who=='sia' else .5,.7 if who=='sia' else .45,1.4 if not bob else 2.2),0,dict(ridge=rg*s,arch=.2,thick=tk,nfun=nf)))
+        for a0,a1,ye in((1.28,1.52,146.),(1.45,1.68,144.5),(1.12,1.36,147.)):   # 앞머리와 뒷머리 사이 옆면을 덮는 다발
+            yy=np.linspace(159.9,ye,20);q=(159.9-yy)/(159.9-ye);C=np.array([shell((a0*.8+(a1-a0*.8)*v)*s,y,.25*min(1,v/.2)+.12) for y,v in zip(yy,q)]);L.append((C,lock_w(q,3.1,.5,.5,1.5),0,dict(ridge=.2*s,arch=.12,thick=.4)))
+    return L
+def scalp(P,N,I,y0=141.):
+    """옛 덩어리에서 두피를 덮는 부분만 남기고, 껍질 바깥으로 튀어나온 곳을 껍질에 붙인다."""
+    V=P/150.;up=V[:,1]>y0;J=I[up[I].all(1)];d=V-HC;r=np.sqrt(((d/HR)**2).sum(1));k=np.where(r>1.0,1.0/r,1.);V2=HC+d*k[:,None]
+    u=np.unique(J);m=np.full(len(P),-1);m[u]=np.arange(len(u));n=N[u].copy();o=(V2-HC)/HR**2;o/=np.linalg.norm(o,axis=1,keepdims=True)
+    c=(r>1.)[u]&((n[:,:3]*o[u]).sum(1)>0);n[c,:3]=(o[u][c]*127).round()
+    return (V2[u]*150).round().astype(np.int16),n,m[J]
 def build_front(who):
     V=[];N=[];F=[];W=[];o=0
-    for C,Wd,nv,kw in front_locks(who):
+    for C,Wd,nv,kw in front_locks(who)+back_locks(who):
         v,n,f,t=ribbon(C,Wd,**kw);V.append(v);N.append(n);F.append(f+o);W.append((.04+.41*t).astype(np.float32));o+=len(v)
     return np.vstack(V),np.vstack(N),np.vstack(F),np.concatenate(W)
 def build(long=True):

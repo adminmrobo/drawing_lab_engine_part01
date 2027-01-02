@@ -42,8 +42,8 @@ Sim.prototype.target=function(b){var q=this.g,X=q.X,T=this.T,up=nz(add(mul(b.u,.
  /* 허리 위쪽은 가슴과 함께 굽는다 */
  for(k=0;k<X.length/3;k++)if(this.pin[k]){y=X[3*k+1]-this.hipY;var w=ss(91,107,X[3*k+1]);if(w>0)for(i=0;i<3;i++)T[3*k+i]+=(b.cu[i]-b.u[i])*(y-16)*w}};
 /* 들어 올린 허벅지 쪽의 천은 허벅지에 얹혀 함께 간다(마찰). 반대쪽 천은 그대로 늘어진다 */
-Sim.prototype.ride=function(b){var T=this.T,X=this.g.X,rn=this.rn,n=X.length/3,H=this.H||(this.H=new Float32Array(n)),dr=[nz(sub(b.kL,b.hL)),nz(sub(b.kR,b.hR))],ls=[nz(sub(b.aL,b.kL)),nz(sub(b.aR,b.kR))],hp=[b.hL,b.hR],kn=[b.kL,b.kR],dn=mul(b.u,-1);
- for(var k=0;k<n;k++){H[k]=0;if(this.pin[k])continue;var o=3*k,sx=rn[o],nw=[b.l[0]*rn[o]+b.f[0]*rn[o+2],b.l[1]*rn[o]+b.f[1]*rn[o+2],b.l[2]*rn[o]+b.f[2]*rn[o+2]],wl=ss(-.55,.55,sx),W=0,acc=[0,0,0];
+Sim.prototype.ride=function(b){var T=this.T,X=this.g.X,rn=this.rn,n=X.length/3,H=this.H||(this.H=new Float32Array(n)),dr=[nz(sub(b.kL,b.hL)),nz(sub(b.kR,b.hR))],ls=[nz(sub(b.aL,b.kL)),nz(sub(b.aR,b.kR))],hp=[b.hL,b.hR],kn=[b.kL,b.kR],dn=mul(b.u,-1),df=Math.max(-1,Math.min(1,dot(dr[0],dn)-dot(dr[1],dn)))*.5;   /* 한쪽 다리만 들면 가운데 천도 든 다리를 따라간다 */
+ for(var k=0;k<n;k++){H[k]=0;if(this.pin[k])continue;var o=3*k,sx=rn[o],nw=[b.l[0]*rn[o]+b.f[0]*rn[o+2],b.l[1]*rn[o]+b.f[1]*rn[o+2],b.l[2]*rn[o]+b.f[2]*rn[o+2]],wl=ss(-.55+df,.55+df,sx),W=0,acc=[0,0,0];
   for(var i=0;i<2;i++){var w=i?1-wl:wl;if(w<=0)continue;var q=Math.max(0,dot(dr[i],nw)*1.25+Math.max(0,dot(dr[i],b.f))*.25);q=Math.min(1,q)*w;if(q<=0)continue;
    /* 쉬는 자리를 허벅지 기준으로 옮긴다. 무릎보다 긴 천은 무릎에서 아래로 꺾인다 */
    var rel=sub([b.l[0]*X[o]+b.u[0]*(X[o+1]-this.hipY)+b.f[0]*X[o+2],b.l[1]*X[o]+b.u[1]*(X[o+1]-this.hipY)+b.f[1]*X[o+2],b.l[2]*X[o]+b.u[2]*(X[o+1]-this.hipY)+b.f[2]*X[o+2]],hp[i]),al=dot(rel,dn),side=sub(rel,mul(dn,al)),L=Math.hypot.apply(0,sub(kn[i],hp[i])),t=turn(b.u,dr[i],side),P,lift=Math.max(0,Math.min(1,1-dot(dr[i],dn)));al+=lift*(Math.max(0,dot(side,dr[i]))+5);q*=ss(-4,6,al);var sl=Math.hypot.apply(0,side);if(sl>10.8){var sk=1-lift*(1-10.8/sl);side=mul(side,sk);t=mul(t,sk)}
@@ -60,7 +60,7 @@ Sim.prototype.step=function(b,it,gs,hold){var x=this.x,v=this.v,T=this.T,E=this.
  for(k=0;k<n;k++){if(pin[k]){for(i=0;i<3;i++){p[3*k+i]=T[3*k+i]}continue}for(i=0;i<3;i++)p[3*k+i]=x[3*k+i]+v[3*k+i]*.86;p[3*k+1]-=gs}
  for(j=0;j<it;j++){
   for(var e=0;e<E.length;e+=5){var a=3*E[e],c=3*E[e+1],dx=p[c]-p[a],dy=p[c+1]-p[a+1],dz=p[c+2]-p[a+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,L=E[e+2],s=d>L?E[e+3]:E[e+4];if(!s)continue;var wa=pin[E[e]]?0:1,wc=pin[E[e+1]]?0:1,w=wa+wc;if(!w)continue;var q=s*(d-L)/d/w;if(wa){p[a]+=dx*q;p[a+1]+=dy*q;p[a+2]+=dz*q}if(wc){p[c]-=dx*q;p[c+1]-=dy*q;p[c+2]-=dz*q}}
-  for(k=0;k<n;k++){if(pin[k])continue;var o=3*k;for(i=0;i<3;i++)p[o+i]+=(T[o+i]-p[o+i])*(hold+this.H[k]*.09);
+  for(k=0;k<n;k++){if(pin[k])continue;var o=3*k;for(i=0;i<3;i++)p[o+i]+=(T[o+i]-p[o+i])*(hold+this.H[k]*.14);
    this.hit(p,o,C,D,b);
    if(p[o+1]<fl){p[o+1]=fl}}}
  for(k=0;k<3*n;k++){v[k]=Math.max(-1.1,Math.min(1.1,p[k]-x[k]));x[k]=p[k]}this.nor()};
