@@ -25,7 +25,7 @@ Tác giả: Ahn Sangsun (Giám đốc M-Robo)
 | Búp bê nhẹ GLB | Roblox Studio | Mỗi mảnh tối đa 8 nghìn tam giác. Chỉ kiểm tra trong Blender, chưa mở trong Roblox |
 | Cảnh USDZ, tư thế OBJ, chuyển động BVH | Houdini, Maya, Nuke, MotionBuilder | Đã kiểm tra trong Blender 5.3 |
 | Bộ ảnh ghép, 120 khung hình | Công cụ ghép, ControlNet | Màu, không nền, chiều sâu, vùng nhân vật, nét vẽ |
-| MP4 5 giây | Clip để tải lên Google Flow và đổi vẻ ngoài | H.264, 24 khung/giây, 120 khung. Đã thử tám lần trong Google Flow |
+| MP4 5 giây | Clip để tải lên Google Flow và đổi vẻ ngoài | H.264, 24 khung/giây, 120 khung. Đã thử chín lần trong Google Flow |
 
 ## Các tệp trong kho
 
